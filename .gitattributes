@@ -40,3 +40,17 @@
 *.smspec -text binary
 *.gri   -text binary
 *.roff  -text binary
+# Added with the demos for the formats that followed (2026-09-21). AGS4 is
+# CRLF by its own Rule 2a, and the fixed-width and delimited text ones carry
+# assertions on their exact bytes, so none of them may be normalised.
+*.ags   -text
+*.p111  -text
+*.p211  -text
+*.p611  -text
+*.DATA  -text
+*.data  -text
+*.inc   -text
+*.w     -text
+*.zgy   -text binary
+*.sgz   -text binary
+*.vds   -text binary
