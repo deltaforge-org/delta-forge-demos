@@ -205,7 +205,7 @@ ASSERT VALUE matched_fields = 981
 ASSERT VALUE mismatched_fields = 0
 SELECT COUNT(*)                                                         AS narrowed_fields,
        COUNT(*) FILTER (WHERE n.record_tag <> 'E2,1,0,1')               AS other_tags,
-       COUNT(p.text)                                                    AS matched_fields,
+       COUNT(p.record_tag)                                              AS matched_fields,
        COUNT(*) FILTER (WHERE p.text IS DISTINCT FROM n.text)           AS mismatched_fields
 FROM {{zone_name}}.survey_positioning.network_qc n
 LEFT JOIN {{zone_name}}.survey_positioning.positioning p
