@@ -431,12 +431,12 @@ ASSERT VALUE last_frame = 1637
 SELECT COUNT(*)                                                     AS reissued_frames,
        COUNT(o.frame_number)                                        AS matched_frames,
        COUNT(*) FILTER (WHERE o.frame_number IS NULL
-                           OR r.depth IS DISTINCT FROM o.depth
-                           OR r.gr    IS DISTINCT FROM o.gr
-                           OR r.rdep  IS DISTINCT FROM o.rdep
-                           OR r.rmed  IS DISTINCT FROM o.rmed
-                           OR r.rop   IS DISTINCT FROM o.rop
-                           OR r.bs    IS DISTINCT FROM o.bs)        AS differing_frames,
+                           OR (r.depth IS DISTINCT FROM o.depth)
+                           OR (r.gr    IS DISTINCT FROM o.gr)
+                           OR (r.rdep  IS DISTINCT FROM o.rdep)
+                           OR (r.rmed  IS DISTINCT FROM o.rmed)
+                           OR (r.rop   IS DISTINCT FROM o.rop)
+                           OR (r.bs    IS DISTINCT FROM o.bs))        AS differing_frames,
        MIN(r.frame_number)                                          AS first_frame,
        MAX(r.frame_number)                                          AS last_frame
 FROM {{zone_name}}.petrophysics.lwd_reissue_v2 r

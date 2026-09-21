@@ -280,8 +280,8 @@ SELECT q.source_file,
        COUNT(*) FILTER (WHERE q.salt_samples <> n.salt_samples
                            OR q.zero_samples <> n.zero_samples
                            OR q.no_value_samples <> n.no_value_samples
-                           OR q.min_velocity IS DISTINCT FROM n.min_velocity
-                           OR q.max_velocity IS DISTINCT FROM n.max_velocity)     AS disagreeing_with_none
+                           OR (q.min_velocity IS DISTINCT FROM n.min_velocity)
+                           OR (q.max_velocity IS DISTINCT FROM n.max_velocity))     AS disagreeing_with_none
 FROM {{zone_name}}.velocity_models.trace_qc q
 JOIN {{zone_name}}.velocity_models.trace_qc n
   ON n.inline_no = q.inline_no
