@@ -1,20 +1,9 @@
 [demo]
 id = "segd-field-record-qc"
 name = "Seismic Crew Field Record QC"
-version = "1.0.0"
+version = "1.1.0"
 author = "DeltaForge Team"
-description = """\
-A land seismic crew drops one folder of SEG-D field records per acquisition \
-day. A scheduled loader reads each day's drop in place, with no conversion \
-step, and appends it to a curated Delta table the QC desk works from. The \
-loader keys on the record's own file name, so re-running a day is a no-op \
-rather than a duplicate: the demo runs the 11 March load twice and asserts \
-the trace count did not move. DISCOVER registers the landing folder, \
-recognising SEG-D from its general header rather than from the file \
-extension. Two faults are planted in the second day's drop and the QC \
-queries find both: one record captured 18 of the 24 channels because a \
-receiver line went down, and one came off the crew's second truck still \
-configured for a 2 ms sample interval on channel set 2.
+description = """A land seismic crew drops one folder of SEG-D field records per acquisition day. A scheduled loader reads each day's drop in place, with no conversion step, and merges it into a curated Delta table the QC desk works from, keyed on what SEG-D says makes a trace unique, so re-running a day is a no-op rather than a duplicate: the demo runs the 11 March load twice and asserts the trace count did not move. DISCOVER registers the landing folder, recognising SEG-D from its general header rather than from the file extension. Three days land, in all three revisions of the standard: rev 1 from the main truck, rev 2 from the second truck, and on 13 March rev 3 from the nodal system the crew moved to. Rev 3 is a different file on the inside: a 128-byte storage unit label in front of the headers, the sample count and interval moved into a 96-byte channel set descriptor, a third general header block that states the header size, 24-bit integer samples, and one or two trace header extensions per trace that a reader must skip by count. Two faults are planted in the second day's drop and the QC queries find both: one record captured 18 of the 24 channels because a receiver line went down, and one came off the second truck still configured for a 2 ms sample interval on channel set 2. The 186 traces of the three days end in one QC verdict per record.
 """
 categories = ["subsurface", "energy", "incremental-load"]
 tags = [
@@ -23,6 +12,7 @@ tags = [
     "seismic",
     "acquisition",
     "field-records",
+    "segd-rev3",
     "discover",
     "incremental",
     "idempotent",
@@ -32,7 +22,7 @@ tags = [
     "intermediate",
 ]
 difficulty = "intermediate"
-estimated_time_minutes = 5
+estimated_time_minutes = 6
 
 [demo.variables]
 data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
@@ -41,38 +31,50 @@ zone_name = { description = "Target zone name (defaults to 'external')", require
 [[demo.data_files]]
 path = "data/landing/2026-03-11_fr_1041.segd"
 format = "segd"
-description = "Field record 1041, 24 channels, 512 samples at 4 ms, int16"
-size_bytes = 25120
+description = "Field record 1041, rev 1, 24 channels, 512 samples at 4 ms, 32-bit IEEE float"
+size_bytes = 49696
 
 [[demo.data_files]]
 path = "data/landing/2026-03-11_fr_1042.segd"
 format = "segd"
-description = "Field record 1042, 24 channels, 512 samples at 4 ms, int16"
-size_bytes = 25120
+description = "Field record 1042, rev 1, 24 channels, 512 samples at 4 ms, 32-bit IEEE float"
+size_bytes = 49696
 
 [[demo.data_files]]
 path = "data/landing/2026-03-11_fr_1043.segd"
 format = "segd"
-description = "Field record 1043, 24 channels, 512 samples at 4 ms, int16"
-size_bytes = 25120
+description = "Field record 1043, rev 1, 24 channels, 512 samples at 4 ms, 32-bit IEEE float"
+size_bytes = 49696
 
 [[demo.data_files]]
 path = "data/landing/2026-03-12_fr_1044.segd"
 format = "segd"
-description = "Field record 1044, only 18 channels: a receiver line went down mid-swath"
-size_bytes = 18856
+description = "Field record 1044, rev 1, only 18 channels: a receiver line went down mid-swath"
+size_bytes = 37288
 
 [[demo.data_files]]
 path = "data/landing/2026-03-12_fr_1045.segd"
 format = "segd"
-description = "Field record 1045 from the second truck, 1024 samples at 2 ms on channel set 2"
-size_bytes = 49696
+description = "Field record 1045 from the second truck, rev 2, 1024 samples at 2 ms on channel set 2"
+size_bytes = 98880
 
 [[demo.data_files]]
 path = "data/landing/2026-03-12_fr_1046.segd"
 format = "segd"
-description = "Field record 1046, 24 channels, 512 samples at 4 ms, int16"
-size_bytes = 25120
+description = "Field record 1046, rev 1, 24 channels, 512 samples at 4 ms, 32-bit IEEE float"
+size_bytes = 49696
+
+[[demo.data_files]]
+path = "data/landing/2026-03-13_fr_1047.segd"
+format = "segd"
+description = "Field record 1047 from the nodal system, rev 3: a storage unit label, 96-byte channel set descriptor, one trace header extension, 24-bit integer samples"
+size_bytes = 38432
+
+[[demo.data_files]]
+path = "data/landing/2026-03-13_fr_1048.segd"
+format = "segd"
+description = "Field record 1048 from the nodal system, rev 3, with two trace header extensions per trace"
+size_bytes = 39200
 
 [[demo.target_objects]]
 type = "external_table"
@@ -81,6 +83,10 @@ name = "{{zone_name}}.seismic_acquisition.field_records"
 [[demo.target_objects]]
 type = "external_table"
 name = "{{zone_name}}.seismic_acquisition.record_1043"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.seismic_acquisition.record_1048"
 
 [[demo.target_objects]]
 type = "delta_table"

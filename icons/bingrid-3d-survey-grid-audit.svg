@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="bga" x1="0" y1="80" x2="80" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c4b5fd"/>
+      <stop offset="1" stop-color="#4c1d95"/>
+    </linearGradient>
+  </defs>
+  <!-- Map axes: easting and northing. -->
+  <path d="M10 70h62M10 70V8" stroke="url(#bga)" stroke-width="1.4" opacity=".5"/>
+  <path d="M68 67l4 3-4 3M7 12l3-4 3 4" stroke="url(#bga)" stroke-width="1.4" stroke-linejoin="round" opacity=".5"/>
+  <!-- The rotated bin grid laid over the map. -->
+  <g transform="rotate(-30 42 40)">
+    <rect x="22" y="24" width="40" height="32" rx="1.5" fill="url(#bga)" opacity=".16" stroke="url(#bga)" stroke-width="1.6"/>
+    <path d="M30 24v32M38 24v32M46 24v32M54 24v32M22 32h40M22 40h40M22 48h40" stroke="url(#bga)" stroke-width="1" opacity=".45"/>
+    <circle cx="22" cy="56" r="2.6" fill="url(#bga)"/>
+    <circle cx="62" cy="56" r="1.8" fill="url(#bga)" opacity=".7"/>
+    <circle cx="62" cy="24" r="1.8" fill="url(#bga)" opacity=".7"/>
+    <circle cx="22" cy="24" r="1.8" fill="url(#bga)" opacity=".7"/>
+  </g>
+</svg>

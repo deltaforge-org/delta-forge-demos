@@ -1,0 +1,54 @@
+[demo]
+id = "p2nav-raw-positioning-qc"
+name = "Raw Positioning QC: IOGP P2/11 Sail Lines"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """While a 4D monitor survey is being shot, the onboard QC geophysicist checks each sail line's raw positioning before accepting it. IOGP P2/11 carries what the navigation system recorded before it was adjusted into post-plot positions: the shot events, the per-shot quality of the navigation network solution, and the realtime tide. Two sail lines arrive a day apart, 1751 fields in all. P2/11 defines 61 record types with nothing structurally in common, so the reader returns one row per field, each located by record class, four-part record tag, occurrence and the field number the IOGP 483-2 specification uses, and every pivot in the demo is written straight from that specification. Three properties decide whether a reader gets this right and all three are asserted. The header is data, defining the line, the time system and the record layouts, and it comes back beside the observations. Field numbers are the specification's own. And an Additional Field List is one field: the unit variance, degrees of freedom and misclosure arrive as 1.08;3444;3.29 in field 13 and are split in SQL, not by the reader. A second table narrowed to the E2,1,0,1 quality records joins back to the full one on occurrence, field for field. The QC finds shot point 1037 never fired (the clock shows a 12.5 second interval where every other is 6.25) and six consecutive shots on line 1002 with a unit variance above 2 while a tail buoy was out, so that line goes back for a reshoot.
+"""
+categories = ["subsurface", "energy", "incremental-load"]
+tags = [
+    "subsurface",
+    "p2nav",
+    "iogp",
+    "p2-11",
+    "navigation",
+    "seismic-qc",
+    "long-form",
+    "pivot",
+    "window-functions",
+    "discover",
+    "incremental",
+    "idempotent",
+    "delta",
+    "intermediate",
+]
+difficulty = "intermediate"
+estimated_time_minutes = 6
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/landing/2026-08-03_hw26m_1001.p211"
+format = "p2nav"
+description = "Sail line HW26M-1001: 59 shot events for shot points 1001 to 1060, their network quality records and six tide readings"
+size_bytes = 7270
+
+[[demo.data_files]]
+path = "data/landing/2026-08-04_hw26m_1002.p211"
+format = "p2nav"
+description = "Sail line HW26M-1002: 50 shot events, six of them with a degraded network solution, and five tide readings"
+size_bytes = 6213
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.survey_positioning.positioning"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.survey_positioning.network_qc"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.survey_positioning.shot_qc"

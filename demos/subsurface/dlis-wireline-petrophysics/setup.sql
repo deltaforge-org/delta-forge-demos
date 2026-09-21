@@ -22,9 +22,13 @@
 -- inch in two of the files and in millimetres in the third, and every channel
 -- uses -999.25 for a reading that was not taken.
 --
+--   13 March   A re-issue of the 15/9-F-11 LWD composite from the logging
+--              contractor's new delivery software, which writes RP66 V2.
+--
 --   1. lwd_composite       external, DISCOVER over the LWD drop
 --   2. wireline_composite  external, DISCOVER over the wireline drop
---   3. well_logs           DELTA, the curated target, depths in metres
+--   3. lwd_reissue_v2      external, DISCOVER over the RP66 V2 re-issue
+--   4. well_logs           DELTA, the curated target, depths in metres
 -- ============================================================================
 
 -- ----------------------------------------------------------------------------
@@ -65,7 +69,24 @@ DISCOVER {{zone_name}}.petrophysics.wireline_composite
 
 
 -- ----------------------------------------------------------------------------
--- STEP 3: The curated Delta target
+-- STEP 3: The RP66 V2 re-issue
+-- ----------------------------------------------------------------------------
+-- RP66 V2 keeps V1's logical content and widens the envelopes around it: a
+-- twelve-byte visible record header where V1 has four, a four-byte trailer
+-- V1 does not have, and a six-byte segment header where V1 has four. The
+-- revision is recognised from the record itself, by where the 0xFF marker
+-- sits after the length field, so it does not depend on the label.
+-- ----------------------------------------------------------------------------
+
+DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.petrophysics.lwd_reissue_v2;
+
+DISCOVER {{zone_name}}.petrophysics.lwd_reissue_v2
+    PATH '{{data_subdir}}/landing/reissue'
+    WITH (FILE_METADATA = true);
+
+
+-- ----------------------------------------------------------------------------
+-- STEP 4: The curated Delta target
 -- ----------------------------------------------------------------------------
 -- Created with the LWD channel set only, because on 11 March that is all
 -- there is. The wireline columns are added in queries.sql at the point the

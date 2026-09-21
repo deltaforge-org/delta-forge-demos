@@ -42,6 +42,7 @@ terms as well as OSDU's:
 | `dlis-wireline-petrophysics` | `landing/lwd/2026-03-11_15_9-F-9_WLC_COMPOSITE_1.dlis` | `open-test-data/v2019-09-13/1-data/2-wip/volve/Well Logs/15_9-F-9 WLC_COMPOSITE_1.DLIS` |
 | `dlis-wireline-petrophysics` | `landing/lwd/2026-03-11_15_9-F-11_WLC_COMPOSITE_1.dlis` | `open-test-data/v2019-09-13/1-data/2-wip/volve/Well Logs/15_9-F-11 WLC_COMPOSITE_1.DLIS` |
 | `dlis-wireline-petrophysics` | `landing/wireline/2026-03-12_15_9-F-15C_WLC_COMPOSITE_2.dlis` | `open-test-data/v2019-09-13/1-data/2-wip/volve/Well Logs/15_9-F-15 C WLC_COMPOSITE_2.DLIS` |
+| `dlis-wireline-petrophysics` | `landing/reissue/2026-03-13_15_9-F-11_WLC_COMPOSITE_1_V2.dlis` | DERIVED from the 15/9-F-11 composite above by `generate_v2_reissue.py`, which rewraps every logical record segment byte for byte in RP66 V2 envelopes. Same Volve data and licence; no real V2 file exists to ship. |
 | `lis-tape-archive-recovery` | `landing/volve/2026-03-11_15_9-F-4_WLC_COMPOSITE_1.lis` | `open-test-data/v2019-09-13/1-data/2-wip/volve/Well Logs/15_9-F-4 WLC_COMPOSITE_1.LIS` |
 | `segy-2d-survey-index` | `landing/2026-03-11_ST0299-05005_MIG_FIN.segy` | `s3://osdu-seismic-test-data/volve/seismic/st0299/ST0299-05005+MIG_FIN.segy` |
 | `segy-2d-survey-index` | `landing/2026-03-12_ST0299-15010_MIG_FIN.segy` | `s3://osdu-seismic-test-data/volve/seismic/st0299/ST0299-15010+MIG_FIN.segy` |
@@ -228,7 +229,19 @@ where the injection is. Exactly one event at magnitude 4.0 or above.
 
 SEG-D, ECLIPSE binary, ZMAP+, WITSML, PRODML and GeoTIFF currently ship data
 written by a generator committed beside them. GRDECL, Shapefile and GeoJSON no
-longer do; see the Norne, BOEM and USGS sections. For the rest:
+longer do; see the Norne, BOEM and USGS sections.
+
+The nine demos added on 2026-09-21 for the formats that followed ship written
+data too, each with its generator and an independent `compute_proofs.py`
+beside it: the ECLIPSE `.DATA` deck, the RMS well, AGS4, IOGP P6/11, P2/11 and
+P1/11 (with a P1/90 base survey), ZGY, SGZ (with its SEG-Y original) and VDS.
+Their layouts are taken from the standards and, for the volume formats, from
+the library fixtures that were read back by the reference implementations
+(OpenZGY, seismic-zfp, OpenVDS); the SGZ proofs decode every block with
+`zfpy`, LLNL's reference ZFP library. No open corpus was searched for them in
+this pass, so for these formats the question below is open, not answered.
+
+For the formats examined so far:
 
 | Format | Candidate source | Licence | Status |
 |---|---|---|---|

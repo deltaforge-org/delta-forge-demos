@@ -1,0 +1,75 @@
+[demo]
+id = "sgz-compressed-cube-fidelity"
+name = "Compressed Cube Fidelity: SGZ Against Its SEG-Y Original"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A geophysicist is taking the Hild West near-stack cube offshore on a laptop, converted from SEG-Y to SGZ, Equinor's ZFP-compressed seismic format. SGZ keeps the SEG-Y geometry and trace headers and compresses the amplitudes at a fixed rate, so a file at n bits per sample is n/32 of the float32 original. Before choosing a rate, the team measures what each one costs: the original SEG-Y and four SGZ copies, at 16, 8 and 4 bits in the default layout plus 8 bits in the 16 x 16 x 16 cube layout, are joined sample by sample across 262144 samples. Four properties of SGZ decide whether a reader gets it right and all four are asserted. Every 4096-byte disk block is ZFP at the file's own rate, found by one addressing formula in any layout. The loss follows the rate: 104.9 dB signal to noise at 16 bits, 56.8 at 8 and 32.8 at 4, where the worst sample is out by 0.621. The two 8-bit layouts decode to the same 262144 samples bit for bit, because ZFP encodes every 4 x 4 x 4 block on its own. And the trace headers survive as columns: CDP X and Y as the centimetre integers the SEG-Y stored, which match the SEG-Y coordinates on all 2048 traces once scaled. Every expected value was decoded with zfpy, LLNL's reference ZFP library. The demo found a defect in the ZFP encoder the SGZ fixtures are written with, now fixed, and every disk block here is byte identical to what zfpy produces.
+"""
+categories = ["subsurface", "energy", "incremental-load"]
+tags = [
+    "subsurface",
+    "sgz",
+    "segy",
+    "seismic",
+    "zfp",
+    "compression",
+    "fidelity",
+    "signal-to-noise",
+    "discover",
+    "incremental",
+    "idempotent",
+    "delta",
+    "advanced",
+]
+difficulty = "advanced"
+estimated_time_minutes = 8
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/landing/segy/hild_west_nearstack.segy"
+format = "segy"
+description = "The original near-stack cube, SEG-Y rev 1 with IEEE float samples: 512 traces of 512 samples at 4 ms"
+size_bytes = 1175056
+
+[[demo.data_files]]
+path = "data/landing/sgz/hild_west_nearstack_16bit.sgz"
+format = "sgz"
+description = "The cube compressed to 16 bits per sample, disk blocks of 4 x 4 x 128 samples"
+size_bytes = 540672
+
+[[demo.data_files]]
+path = "data/landing/sgz/hild_west_nearstack_8bit.sgz"
+format = "sgz"
+description = "The cube compressed to 8 bits per sample, disk blocks of 4 x 4 x 256 samples"
+size_bytes = 278528
+
+[[demo.data_files]]
+path = "data/landing/sgz/hild_west_nearstack_8bit_cube.sgz"
+format = "sgz"
+description = "The cube compressed to 8 bits per sample in the cube layout, disk blocks of 16 x 16 x 16 samples"
+size_bytes = 278528
+
+[[demo.data_files]]
+path = "data/landing/sgz/hild_west_nearstack_4bit.sgz"
+format = "sgz"
+description = "The cube compressed to 4 bits per sample, disk blocks of 4 x 4 x 512 samples"
+size_bytes = 147456
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.seismic_compression.original"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.seismic_compression.compressed"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.seismic_compression.compressed_traces"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.seismic_compression.trace_fidelity"

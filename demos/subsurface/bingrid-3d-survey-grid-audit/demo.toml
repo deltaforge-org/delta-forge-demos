@@ -1,0 +1,56 @@
+[demo]
+id = "bingrid-3d-survey-grid-audit"
+name = "3D Survey Bin Grid Audit: IOGP P6/11"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A 3D seismic survey is interpreted in its bin grid, the coordinate system that says where bin (I, J) sits on the earth, and before the Hild West 3D interpretation project is built the data management team audits every copy of the grid definition it holds. Three IOGP P6/11 files describe the same grid: the acquisition contractor's release, the processing contractor's re-export, and a legacy copy recovered from the 2019 archive. A P6/11 position record gives each point in two coordinate reference systems at once, and the standard explicitly declines to fix which comes first. The acquisition copy puts the bin grid first, the processing copy puts the map first, and the legacy copy does not type its systems at all. Three properties decide whether a reader gets this right and all three are asserted. The order is resolved from the header's CRS type codes rather than assumed, so all 214 positions keep their bin indices between 1000 and 2080 and none carries an easting of 455000 as bin I. The processing copy writes two nodes per record followed by an extension field, and the header's extension count is what stops that field being read as a third position. And the legacy copy's order is the standard's convention, which the reader reports on every row rather than claiming it read the answer. All three copies agree node for node to the centimetre, the nodes imply 125 m and 250 m steps on a 120 degree bearing, and the perimeter closes on 2.5 square kilometres.
+"""
+categories = ["subsurface", "energy", "incremental-load"]
+tags = [
+    "subsurface",
+    "bingrid",
+    "iogp",
+    "p6-11",
+    "seismic",
+    "bin-grid",
+    "coordinate-reference-systems",
+    "geodesy",
+    "window-functions",
+    "discover",
+    "incremental",
+    "idempotent",
+    "delta",
+    "intermediate",
+]
+difficulty = "intermediate"
+estimated_time_minutes = 6
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/landing/2026-07-06_hild_west_3d_acquisition.p611"
+format = "bingrid"
+description = "The acquisition contractor's release: 99 bin nodes and 4 perimeter vertices, bin grid CRS first"
+size_bytes = 5255
+
+[[demo.data_files]]
+path = "data/landing/2026-07-20_hild_west_3d_processing.p611"
+format = "bingrid"
+description = "The processing contractor's re-export: the same 99 nodes two to a record with a trailing node-status extension, map CRS first"
+size_bytes = 5062
+
+[[demo.data_files]]
+path = "data/landing/2026-07-21_hild_west_3d_legacy_2019.p611"
+format = "bingrid"
+description = "A legacy archive copy: the four corner nodes and the perimeter, with CRS records that do not state their types"
+size_bytes = 858
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.seismic_geodesy.grid_positions"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.seismic_geodesy.bin_grid_nodes"

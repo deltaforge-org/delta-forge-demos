@@ -1,0 +1,50 @@
+[demo]
+id = "p111-4d-source-repeatability"
+name = "4D Source Repeatability: P1/90 Base, P1/11 Monitor"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A 4D survey measures how a reservoir changed between two surveys shot along the same lines, and the difference only means something where the sources fired in the same place both times. The base survey of preplot line 1001 was shot in 1998 and delivered in UKOOA P1/90, a fixed-width card image with packed degrees. The 2026 monitor survey was delivered in IOGP P1/11, which is comma separated and uses decimal degrees. USING UKOOA reads both, and one DISCOVER over the folder registers them as one table, because the dialect is decided per file from its own bytes. Three properties decide whether a reader gets this right and all three are asserted. The dialect is detected rather than assumed: a P1/11 file read as a card image is nonsense, and a P1/90 file read as comma separated is one field per line. P1/11 degrees are decimal: read through the packed parser, 61.24171231 becomes 61 degrees 24 minutes, eighteen kilometres north, and still looks like a place. And one schema serves both dialects, with the record identifier kept as each writes it (S in one, S1 and P1 in the other) and the P1/11 object name null where the card has no field for it. The base and monitor sources join on shot point. Their grid and geographic separations agree to within 0.1 m, 35 of 40 shots repeat within the 10 m a 4D contract accepts, and a crosscurrent pushed shots 1021 to 1025 up to 21.54 m off line.
+"""
+categories = ["subsurface", "energy", "incremental-load"]
+tags = [
+    "subsurface",
+    "ukooa",
+    "p1-11",
+    "p1-90",
+    "iogp",
+    "navigation",
+    "4d-seismic",
+    "repeatability",
+    "mixed-dialects",
+    "discover",
+    "incremental",
+    "idempotent",
+    "delta",
+    "intermediate",
+]
+difficulty = "intermediate"
+estimated_time_minutes = 6
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/landing/1998-06-14_hw98_base_1001.p190"
+format = "ukooa"
+description = "The 1998 base survey of line 1001 in UKOOA P1/90: 40 source positions on the 80-column card, degrees packed as DDMMSS.SSH"
+size_bytes = 4193
+
+[[demo.data_files]]
+path = "data/landing/2026-08-03_hw26m_monitor_1001.p111"
+format = "ukooa"
+description = "The 2026 monitor survey of the same line in IOGP P1/11: 40 S1 source records and 4 P1 navigation reference point records, comma separated, degrees decimal"
+size_bytes = 6754
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.four_d_monitoring.navigation"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.four_d_monitoring.source_positions"

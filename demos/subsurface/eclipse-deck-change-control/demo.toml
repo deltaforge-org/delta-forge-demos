@@ -1,0 +1,80 @@
+[demo]
+id = "eclipse-deck-change-control"
+name = "Simulation Deck Change Control: ECLIPSE .DATA Revisions"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A reservoir engineering team archives every revision of its history-match deck into the lake as it is issued, so "which wells did revision B add, and which rate limits did it change" is a query rather than a diff over a dozen text files. Two revisions of the Nordland Ridge sector deck land a week apart, each stitched together from four or five files by INCLUDE, and revision B's schedule includes a further file of its own. The deck is read in long form, one row per item: 172 items in revision A, 194 in revision B. Five properties decide whether a reader gets a deck right and all five are asserted. Keywords with no data are still facts, including WBHP followed by a bare slash, a vector for every well whose only record is empty. HYSTER under SATOPTS sits at column 1 and looks exactly like a keyword until the slash on its line says it is a record. A nested INCLUDE resolves beside the file that names it, not beside the deck. A run-length group such as 300*0.28 stays one row with a repeat count, so the repeat counts sum back to the 1200 cells DIMENS declares. And a shut-in parked below END never reaches the archive. The archive then answers the review: B-3H added from infill.inc, B-2H cut from 2000 to 1500 sm3/d, the forecast doubled from 365 to 730 days, and a pore volume of 23.15 million cubic metres computed from four run-length rows without expanding an array.
+"""
+categories = ["subsurface", "energy", "incremental-load"]
+tags = [
+    "subsurface",
+    "eclipsedeck",
+    "eclipse",
+    "reservoir-simulation",
+    "include",
+    "run-length-encoding",
+    "change-control",
+    "long-form",
+    "pivot",
+    "discover",
+    "incremental",
+    "idempotent",
+    "delta",
+    "intermediate",
+]
+difficulty = "intermediate"
+estimated_time_minutes = 6
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/landing/2026-03-02_nordland_rev_a.DATA"
+format = "eclipsedeck"
+description = "Revision A of the Nordland Ridge history-match deck: two producers, one injector, a twelve month run, and a shut-in parked below END"
+size_bytes = 778
+
+[[demo.data_files]]
+path = "data/landing/2026-03-09_nordland_rev_b.DATA"
+format = "eclipsedeck"
+description = "Revision B of the same deck, pointing at the revision B schedule"
+size_bytes = 681
+
+[[demo.data_files]]
+path = "data/landing/include/grid.inc"
+format = "eclipsedeck"
+description = "Grid geometry and static properties shared by both revisions, one run-length group per layer"
+size_bytes = 393
+
+[[demo.data_files]]
+path = "data/landing/include/props.inc"
+format = "eclipsedeck"
+description = "Fluid and rock properties shared by both revisions, including a SWOF table that spans six lines as one record"
+size_bytes = 300
+
+[[demo.data_files]]
+path = "data/landing/include/schedule_r1.inc"
+format = "eclipsedeck"
+description = "Revision A well schedule"
+size_bytes = 568
+
+[[demo.data_files]]
+path = "data/landing/include/schedule_r2.inc"
+format = "eclipsedeck"
+description = "Revision B well schedule, which includes wells/infill.inc relative to itself"
+size_bytes = 742
+
+[[demo.data_files]]
+path = "data/landing/include/wells/infill.inc"
+format = "eclipsedeck"
+description = "The infill producer B-3H, pulled in by the revision B schedule"
+size_bytes = 162
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.reservoir_simulation.decks"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.reservoir_simulation.deck_archive"

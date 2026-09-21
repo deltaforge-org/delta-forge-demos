@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="zia" x1="0" y1="80" x2="80" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fcd34d"/>
+      <stop offset="1" stop-color="#92400e"/>
+    </linearGradient>
+  </defs>
+  <!-- A bricked cube, drawn in isometric: two bricks across, three down. -->
+  <path d="M14 26 40 14l26 12-26 12z" fill="url(#zia)" opacity=".3" stroke="url(#zia)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M14 26v30l26 12V38z" fill="url(#zia)" opacity=".18" stroke="url(#zia)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M66 26v30L40 68V38z" fill="url(#zia)" opacity=".42" stroke="url(#zia)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M27 32v30M14 36l26 12M14 46l26 12M53 32v30M66 36 40 48M66 46 40 58M27 20l26 12" stroke="url(#zia)" stroke-width="1" opacity=".6"/>
+  <!-- Seismic wiggles on the front face. -->
+  <path d="M46 42c2 3-2 5 0 8s-2 5 0 8" stroke="url(#zia)" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M58 36c2 3-2 5 0 8s-2 5 0 8" stroke="url(#zia)" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- The decimated pyramid above. -->
+  <path d="M60 8h10v10H60z" fill="url(#zia)" opacity=".5" stroke="url(#zia)" stroke-width="1.2"/>
+  <path d="M71 4h5v5h-5z" fill="url(#zia)" opacity=".7"/>
+</svg>

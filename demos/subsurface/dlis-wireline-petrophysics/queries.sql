@@ -409,6 +409,43 @@ WHERE well = '15/9-F-15 C'
 
 
 -- ============================================================================
+-- 21. THE RP66 V2 RE-ISSUE CARRIES THE SAME LOG
+-- ============================================================================
+-- On 13 March the contractor re-issues the 15/9-F-11 LWD composite from new
+-- delivery software that writes RP66 V2. It may only replace the original if
+-- it is the same log, so every frame of the re-issue is joined to the V1
+-- original by frame number and compared channel by channel.
+--
+-- 1637 frames, every one matched, not one value different in any of the
+-- seven columns. The re-issue is 87 KB where the original is 57 KB: every
+-- one of its 1649 logical record segments sits in its own twelve-byte visible
+-- record header and four-byte trailer. A reader that forgot the trailer would
+-- walk four bytes into the next record and lose every frame after the first.
+
+ASSERT ROW_COUNT = 1
+ASSERT VALUE reissued_frames = 1637
+ASSERT VALUE matched_frames = 1637
+ASSERT VALUE differing_frames = 0
+ASSERT VALUE first_frame = 1
+ASSERT VALUE last_frame = 1637
+SELECT COUNT(*)                                                     AS reissued_frames,
+       COUNT(o.frame_number)                                        AS matched_frames,
+       COUNT(*) FILTER (WHERE o.frame_number IS NULL
+                           OR r.depth IS DISTINCT FROM o.depth
+                           OR r.gr    IS DISTINCT FROM o.gr
+                           OR r.rdep  IS DISTINCT FROM o.rdep
+                           OR r.rmed  IS DISTINCT FROM o.rmed
+                           OR r.rop   IS DISTINCT FROM o.rop
+                           OR r.bs    IS DISTINCT FROM o.bs)        AS differing_frames,
+       MIN(r.frame_number)                                          AS first_frame,
+       MAX(r.frame_number)                                          AS last_frame
+FROM {{zone_name}}.petrophysics.lwd_reissue_v2 r
+LEFT JOIN {{zone_name}}.petrophysics.lwd_composite o
+  ON o.frame_number = r.frame_number
+ AND o.df_file_name = '2026-03-11_15_9-F-11_WLC_COMPOSITE_1.dlis';
+
+
+-- ============================================================================
 -- VERIFY: All Checks
 -- ============================================================================
 -- One row per delivered file with everything the load promised: the frames

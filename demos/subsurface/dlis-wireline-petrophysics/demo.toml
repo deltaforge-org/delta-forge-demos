@@ -1,7 +1,7 @@
 [demo]
 id = "dlis-wireline-petrophysics"
 name = "Volve Composite Log Ingestion"
-version = "1.0.0"
+version = "1.1.0"
 author = "DeltaForge Team"
 description = """\
 Real Volve DLIS composite logs, ingested incrementally into an \
@@ -18,7 +18,11 @@ millimetres in the third, and every channel writes -999.25 where no reading \
 was taken. The loader resolves all three on the way in, keys on the source \
 file so re-running a delivery is a no-op, and the evaluation at the end \
 finds 280 net pay samples between 3126 and 3220 m, which is the Hugin \
-Formation. The data is Equinor's Volve release as redistributed by the OSDU \
+Formation. A third delivery re-issues the 15/9-F-11 composite in RP66 V2, \
+the revision with wider envelopes that almost no real file uses; it is made \
+from the real V1 file by rewrapping every segment byte for byte, and the \
+demo accepts it only after all 1637 frames match the original channel for \
+channel. The data is Equinor's Volve release as redistributed by the OSDU \
 Forum; see ATTRIBUTION.md.
 """
 categories = ["subsurface", "energy", "incremental-load"]
@@ -26,6 +30,7 @@ tags = [
     "subsurface",
     "dlis",
     "rp66",
+    "rp66-v2",
     "well-logs",
     "petrophysics",
     "volve",
@@ -71,6 +76,16 @@ name = "{{zone_name}}.petrophysics.lwd_composite"
 [[demo.target_objects]]
 type = "external_table"
 name = "{{zone_name}}.petrophysics.wireline_composite"
+
+[[demo.data_files]]
+path = "data/landing/reissue/2026-03-13_15_9-F-11_WLC_COMPOSITE_1_V2.dlis"
+format = "dlis"
+description = "The 15/9-F-11 LWD composite re-issued in RP66 V2, made from the real V1 file by rewrapping every segment byte for byte"
+size_bytes = 87044
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.petrophysics.lwd_reissue_v2"
 
 [[demo.target_objects]]
 type = "delta_table"

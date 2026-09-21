@@ -1,0 +1,80 @@
+-- Nordland Ridge sector model, history match deck.
+-- Issued under change control; see the revision in TITLE.
+RUNSPEC
+
+TITLE
+   Nordland Ridge sector model, history match rev A
+
+DIMENS
+  20 15 4 /
+
+OIL
+WATER
+GAS
+DISGAS
+
+METRIC
+
+START
+  1 'JAN' 2025 /
+
+WELLDIMS
+  8 50 2 8 /
+
+TABDIMS
+  1 1 20 20 /
+
+SATOPTS
+HYSTER  /
+
+ENDSCALE
+NODIR   REVERS /
+
+EQLDIMS
+  1 1*  20 /   one equilibration region, the rest defaulted
+
+UNIFOUT
+
+GRID
+
+INCLUDE
+  'include/grid.inc' /
+
+PROPS
+
+INCLUDE
+  'include/props.inc' /
+
+REGIONS
+
+SATNUM
+  1200*1 /
+
+SOLUTION
+
+EQUIL
+  2100 210 2150 0 1950 0 1 1 0 /
+
+SUMMARY
+
+FOPR
+FWPR
+FGPR
+FOPT
+FWCT
+WBHP
+/
+WOPR
+/
+
+SCHEDULE
+
+INCLUDE
+  'include/schedule_r1.inc' /
+
+END
+
+-- Parked while testing a shut-in scenario. Not part of the run.
+WCONPROD
+  'B-1H'  'SHUT'  /
+/

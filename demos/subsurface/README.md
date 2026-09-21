@@ -1,8 +1,8 @@
 # Subsurface and energy demos
 
 Upstream energy formats read in place: seismic, well logs, reservoir models,
-simulation decks, survey navigation and geospatial rasters. Fifteen formats are
-supported, and each is getting a demo of its own.
+simulation decks, survey navigation, geotechnical data and geospatial rasters.
+Twenty-five formats are supported, and every one has a demo of its own.
 
 Almost every demo here is an **incremental load**, not a read. A landing
 folder receives one delivery per day, `DISCOVER` registers it from the file's
@@ -20,9 +20,9 @@ only one.
 
 | Demo | Format | Data | What it shows |
 | --- | --- | --- | --- |
-| [dlis-wireline-petrophysics](dlis-wireline-petrophysics/) | DLIS | **real Volve** | Two deliveries, the second six channels wider, so the load widens the table. Depth in two different units across one drop; the -999.25 sentinel becomes a real NULL. Ends on net pay in the Hugin Formation. |
+| [dlis-wireline-petrophysics](dlis-wireline-petrophysics/) | DLIS RP66 V1, V2 | **real Volve** | Two deliveries, the second six channels wider, so the load widens the table. Depth in two different units across one drop; the -999.25 sentinel becomes a real NULL. Ends on net pay in the Hugin Formation. A third delivery re-issues one log in RP66 V2, made from the real file, and is accepted only once all 1637 frames match. |
 | [lis-tape-archive-recovery](lis-tape-archive-recovery/) | LIS-79 | **real Volve** plus one written tape | Tape Image Format stripped, the curve list found in record type 64, a specification split across two physical records rejoined. The real tape has no null convention and carries a density correction of minus 57338, so the load applies physical validity rules. |
-| [segd-field-record-qc](segd-field-record-qc/) | SEG-D | written for the demo | A crew's daily field records, with two planted faults the QC finds: one record short six channels, one recorded at the wrong sample interval. Binary-coded-decimal headers throughout. |
+| [segd-field-record-qc](segd-field-record-qc/) | SEG-D rev 1, 2, 3 | written for the demo | A crew's daily field records, with two planted faults the QC finds: one record short six channels, one recorded at the wrong sample interval. Three days in all three revisions; the rev 3 records carry a storage unit label, 96-byte channel set descriptors, 24-bit samples and trace header extensions a reader must skip by count. |
 | [segy-2d-survey-index](segy-2d-survey-index/) | SEG-Y | **real Volve** | A 2D survey delivered line by line into a CDP index. 12 MB per line, read as 240 bytes per trace. 186 traces carry no source coordinate and the loader nulls them once. |
 | [ukooa-survey-navigation](ukooa-survey-navigation/) | UKOOA P1/90 | **real Volve** | Navigation delivered per line into a shot-point database. Found two reader bugs: C records dropped as comments, and right-justified degrees parsed from the left. |
 | [las-version-data-room](las-version-data-room/) | LAS 1.2, 2.0, 3.0 | written for the demo | Six wells in a divestment data room, logged 1979 to 2024 across three versions of the standard. LAS 1.2 writes a well entry's label before the colon and its value after, so read as 2.0 the two oldest wells are both called `WELL`, silently. LAS 3.0 names its sections by topic, delimits with a comma or a tab, declares a text curve with `{S}`, and ships a core table in the same file at a different grain. |
@@ -35,7 +35,18 @@ only one.
 | [geotiff-raster-catalog](geotiff-raster-catalog/) | GeoTIFF | written for the demo | Six tiles catalogued from their tag directories without reading a pixel. Overview pyramids give three rows per file; finds a tile in the wrong UTM zone and one at half resolution. |
 | [resqml-model-handover](resqml-model-handover/) | RESQML | written for the demo | Two .epc model versions audited for what they depend on. The reader records the HDF5 arrays an object names without following them, so a missing companion file is a row rather than a grid with no geometry. |
 | [zmap-depth-surfaces](zmap-depth-surfaces/) | ZMAP+ | written for the demo | Two depth-conversion iterations and a base surface. Asserts the column-major node order and the 1e30 sentinel, then computes two billion cubic metres of gross rock volume. |
+| [roff-geomodel-export-audit](roff-geomodel-export-audit/) | ROFF | written for the demo | The model RMS keeps, against the GRDECL it exports. Byte order read from the file's own byteswap test, K on the fastest axis, and code names carried beside the discrete codes. |
+| [irap-rms-horizon-handover](irap-rms-horizon-handover/) | Irap | written for the demo | One horizon in both Irap containers, binary and classic ASCII, checked node for node. X fastest, the ASCII header in a different field order, a per-container undefined threshold, row zero at the south edge. Ends on gross rock volume. |
 | [grdecl-static-model](grdecl-static-model/) | GRDECL | Norne field, `OPM/opm-data` (ODbL) + written | Two decks written in opposite styles. The real Norne model spends 5.7 MB on 453,376 values with no repeats and one wholly inactive layer; a coarse sector deck writes 36,000 values as 62 tokens, so a reader that skips the run-length expansion returns 62 cells and no error. |
+| [eclipse-deck-change-control](eclipse-deck-change-control/) | ECLIPSE `.DATA` deck | written for the demo | Two revisions of a history-match deck archived under change control. INCLUDE followed, a nested one resolved beside the file that names it; `HYSTER  /` at column 1 read as a record; `WBHP` then a bare slash kept as a marker row; run-length groups kept compressed. Ends on what revision B changed. |
+| [rmswell-blocked-well-handover](rmswell-blocked-well-handover/) | RMS well | written for the demo | Blocked wells from two RMS projects. Well names with spaces parsed from the right, a missing kelly bushing, and facies codes that mean different rocks in each project: counted by code, one well's net-to-gross falls from 72.7 to 27.3 percent. |
+| [ags4-wind-farm-site-investigation](ags4-wind-farm-site-investigation/) | AGS4 | written for the demo | An offshore wind site investigation in two campaigns. Eight groups per file, read long form and pivoted per group; quoted commas and doubled inch marks; a borehole `0412` that stays text; SPT refusals as the AGS null. Ends on the bearing sand. |
+| [bingrid-3d-survey-grid-audit](bingrid-3d-survey-grid-audit/) | IOGP P6/11 | written for the demo | Three copies of one bin grid, with the coordinate systems in opposite orders and one copy that does not type them. Resolved from the header, two positions per record read past a trailing extension field, 2.5 square kilometres agreed by all three. |
+| [p2nav-raw-positioning-qc](p2nav-raw-positioning-qc/) | IOGP P2/11 | written for the demo | Raw positioning QC for two sail lines, long form with the specification's own field numbers. Additional Field Lists kept whole; a skipped shot found in the clock; six shots with a degraded network sent back for a reshoot. |
+| [p111-4d-source-repeatability](p111-4d-source-repeatability/) | IOGP P1/11 and UKOOA P1/90 | written for the demo | A 1998 base survey in P1/90 and its 2026 monitor in P1/11, one DISCOVER, one table. Packed against decimal degrees; 35 of 40 shots repeat within 10 m and a crosscurrent pushes five off line. |
+| [zgy-interpretation-volume-audit](zgy-interpretation-volume-audit/) | ZGY | written for the demo | An int16 and a float32 copy of one bricked cube. Coarsest level first, K fastest, constant and never-written bricks; storage zero reads 0.000122, and clipping moves the brightest trace to a different bin. |
+| [sgz-compressed-cube-fidelity](sgz-compressed-cube-fidelity/) | SGZ and SEG-Y | written for the demo, decoded with `zfpy` | A SEG-Y cube and four ZFP copies at 16, 8 and 4 bits. 104.9, 56.8 and 32.8 dB against the original; two layouts at one rate identical to the bit. Found and fixed a defect in the ZFP encoder the fixtures use. |
+| [vds-velocity-model-ingest](vds-velocity-model-ingest/) | VDS | written for the demo | A velocity model ingested to OSDU three times, uncompressed, RLE and Zip, all decoding identically. A constant salt chunk, no-value chunks outside the aperture, and one chunk never written that reads as zero velocity. |
 | [north-sea-field](north-sea-field/) | SEG-Y, LAS, ZMAP+, GRDECL, UKOOA P1/90 | written for the demo | The cross-format integration demo: five formats over one field, joined on real coordinates. |
 
 ## Where the data comes from
@@ -56,7 +67,9 @@ the remaining formats, but other open corpora do cover several of them:
 | GeoJSON | USGS earthquake catalogue | US public domain |
 
 SEG-D, ECLIPSE binary, ZMAP+, WITSML, PRODML and GeoTIFF still ship data
-written by a generator committed beside them. Each generator names the real
+written by a generator committed beside them, as do the nine demos for the
+formats that followed (the ECLIPSE deck, RMS well, AGS4, the three IOGP
+formats, ZGY, SGZ and VDS), each with an independent `compute_proofs.py`. Each generator names the real
 scenario it reproduces and the specification behaviour it exercises.
 ATTRIBUTION.md records which open sources were examined for these and why the
 ones that exist were or were not adopted, including the one that is blocked on

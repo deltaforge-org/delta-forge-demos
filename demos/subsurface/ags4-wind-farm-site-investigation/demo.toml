@@ -1,0 +1,63 @@
+[demo]
+id = "ags4-wind-farm-site-investigation"
+name = "Wind Farm Site Investigation: AGS4 Ground Data"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """An offshore wind developer is designing monopile foundations for a North Sea array, and a geotechnical contractor delivers the ground investigation in AGS4, the UK transfer format for boreholes, strata and in-situ tests, one file per drilling campaign. Two campaigns cover six turbine positions, including a legacy borehole from the 2004 site survey. An AGS4 file looks like CSV and is not one: each holds eight groups (PROJ, TRAN, LOCA, GEOL, ISPT, ABBR, TYPE and UNIT), every one a table of its own with its own headings, units and types. The demo reads each delivery two ways: in long form, one row per field across every group (627 fields), and pivoted with the group option into boreholes, strata and SPT tests. Four properties of AGS4 decide whether a reader gets it right and all four are asserted. The column set changes at every GROUP row. Every element is quoted and an embedded quote doubled, and every stratum description contains a comma, so a split on commas shifts every column after it. The TYPE row decides what is a number, so the legacy borehole 0412 stays text and keeps its leading zero. And the AGS null is an empty pair of quotes: four SPT tests that refused in the dense sand have no N value, and read as zero they would put the densest sand on the site down as the loosest. The curated ground model joins strata to their SPT results and closes on the bearing layer: 80.7 m of Egmond Ground sand with a mean N of 47.7, in 207.4 m drilled.
+"""
+categories = ["subsurface", "energy", "incremental-load"]
+tags = [
+    "subsurface",
+    "ags4",
+    "geotechnical",
+    "offshore-wind",
+    "boreholes",
+    "spt",
+    "multi-table-file",
+    "long-form",
+    "pivot",
+    "null-handling",
+    "discover",
+    "incremental",
+    "idempotent",
+    "delta",
+    "intermediate",
+]
+difficulty = "intermediate"
+estimated_time_minutes = 6
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/landing/2026-06-02_wtg_campaign_a.ags"
+format = "ags4"
+description = "Campaign A: boreholes WTG-01 to WTG-03, 12 strata and 24 SPT tests across eight AGS4 groups"
+size_bytes = 4978
+
+[[demo.data_files]]
+path = "data/landing/2026-06-16_wtg_campaign_b.ags"
+format = "ags4"
+description = "Campaign B: WTG-04, WTG-05 and the legacy borehole 0412, 12 strata and 23 SPT tests"
+size_bytes = 4905
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.site_investigation.ags_fields"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.site_investigation.locations"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.site_investigation.strata"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.site_investigation.spt_tests"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.site_investigation.ground_model"

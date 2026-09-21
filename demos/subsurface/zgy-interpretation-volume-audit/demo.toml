@@ -1,0 +1,57 @@
+[demo]
+id = "zgy-interpretation-volume-audit"
+name = "Interpretation Volume Audit: ZGY Bricked Seismic"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """Before an interpretation project goes live, the geophysics team audits the ZGY volumes the interpretation software will work from. ZGY is the bricked form a SEG-Y survey takes once it is in use: the amplitudes are cut into 32-sample cubes so a crossline section costs what an inline one does, with a decimated pyramid above so a zoomed-out view does not read the whole cube. Two copies of the Hild West full-stack cube arrive, an int16 copy quantised to a (-8, 8) coding range and the float32 master. Each is 40 inlines by 30 crosslines by 70 samples on the Hild West bin grid, read one row per trace, one row per sample, and at level of detail 1. Four properties of ZGY decide whether a reader gets it right and all four are asserted. The lookup table runs coarsest level first and K varies fastest inside a brick, so all 21000 level-1 samples match the full-resolution samples they were decimated from. A lookup entry is a status as well as an address: the muted water column is one constant brick carried in its entry, and one deep brick was never written. A never-written brick reads as whatever storage zero scales to, so in the int16 copy not one sample is exactly zero and 9121 read 0.000122. And an integral copy is only as good as its coding range: 2744 samples sit at the int16 limit, so the brightest trace moves from inline 1024 / crossline 2014 in the master to 1025 / 2016 in the copy, and 421 traces change RMS by more than 0.01.
+"""
+categories = ["subsurface", "energy", "incremental-load"]
+tags = [
+    "subsurface",
+    "zgy",
+    "seismic",
+    "bricked-volume",
+    "quantisation",
+    "level-of-detail",
+    "amplitude-qc",
+    "window-functions",
+    "discover",
+    "incremental",
+    "idempotent",
+    "delta",
+    "advanced",
+]
+difficulty = "advanced"
+estimated_time_minutes = 8
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/landing/2026-09-01_hild_west_fullstack_int16.zgy"
+format = "zgy"
+description = "The Hild West full stack as a 16-bit ZGY, quantised to a (-8, 8) coding range, with three levels of detail"
+size_bytes = 524288
+
+[[demo.data_files]]
+path = "data/landing/2026-09-01_hild_west_fullstack_float32.zgy"
+format = "zgy"
+description = "The same cube as a 32-bit float ZGY, the master the int16 copy was made from"
+size_bytes = 1048576
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.seismic_interpretation.volumes"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.seismic_interpretation.samples"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.seismic_interpretation.overview"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.seismic_interpretation.trace_attributes"

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="scf" x1="0" y1="80" x2="80" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#bef264"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <!-- The full cube, and the same cube pressed into a smaller one. -->
+  <path d="M8 24 24 16l16 8-16 8z" fill="url(#scf)" opacity=".28" stroke="url(#scf)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M8 24v26l16 8V32z" fill="url(#scf)" opacity=".16" stroke="url(#scf)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M40 24v26l-16 8V32z" fill="url(#scf)" opacity=".38" stroke="url(#scf)" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M44 38h8M49 34l4 4-4 4" stroke="url(#scf)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 34 66 30l8 4-8 4z" fill="url(#scf)" opacity=".4" stroke="url(#scf)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M58 34v12l8 4V38z" fill="url(#scf)" opacity=".3" stroke="url(#scf)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M74 34v12l-8 4V38z" fill="url(#scf)" opacity=".55" stroke="url(#scf)" stroke-width="1.2" stroke-linejoin="round"/>
+  <!-- The original trace and the decoded one laid over it. -->
+  <path d="M8 68c4 0 5-6 8-6s4 10 8 10 5-8 8-8 4 4 8 4 5-3 8-3 4 3 8 3 5-2 8-2 4 2 8 2" stroke="url(#scf)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M8 68c4 0 5-5 8-5s4 9 8 9 5-7 8-7 4 3 8 3 5-3 8-3 4 3 8 3 5-2 8-2 4 2 8 2" stroke="url(#scf)" stroke-width="1" stroke-dasharray="2 2" opacity=".6"/>
+</svg>

@@ -1,0 +1,56 @@
+[demo]
+id = "rmswell-blocked-well-handover"
+name = "Blocked Well Handover: RMS Wells from Two Projects"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A geomodelling team hands its blocked wells to petrophysics for a net-to-gross review of the Hugin reservoir. The wells come out of RMS in its own ASCII well format, which is what a LAS log becomes once it has been loaded into a project, blocked, zoned and given facies. Two wells arrive from the current project on 11 May and one from the 2019 legacy project the next day: 310 samples, one row each, with the well head on every row so the table groups by well without a join. Four properties of the format decide whether a reader gets it right and all four are asserted. The head line is parsed from the right, because Norwegian well names such as NO 15/9-F-11 T2 contain spaces and a slash, and a reader that takes the first token as the name tries to parse 15/9-F-11 as an easting. The kelly bushing height is optional, and the legacy well has none. A coded log carries its own code table on its definition line and that table belongs to the file: the two projects number their facies differently, so code 1 is Channel in one and Shale in the other, and counting net pay by code puts the legacy well at 27.3 percent net where by label it is 72.7. And -999.0 is undefined for a measured and a coded log alike. The curated table keeps only labels, and closes on Hugin net pay per well: 31, 26 and 24 metres.
+"""
+categories = ["subsurface", "energy", "incremental-load"]
+tags = [
+    "subsurface",
+    "rmswell",
+    "rms",
+    "well-logs",
+    "blocked-wells",
+    "net-to-gross",
+    "code-tables",
+    "schema-union",
+    "null-handling",
+    "discover",
+    "incremental",
+    "idempotent",
+    "delta",
+    "intermediate",
+]
+difficulty = "intermediate"
+estimated_time_minutes = 6
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/landing/2026-05-11_hugin_v7_f-11_t2.w"
+format = "rmswell"
+description = "NO 15/9-F-11 T2 from the current project: 120 samples, zone, facies, porosity and permeability, a head line whose name has spaces"
+size_bytes = 6525
+
+[[demo.data_files]]
+path = "data/landing/2026-05-11_hugin_v7_f-12.w"
+format = "rmswell"
+description = "NO 15/9-F-12 from the current project: 100 samples, the last five below the zonation"
+size_bytes = 5479
+
+[[demo.data_files]]
+path = "data/landing/2026-05-12_hugin_2019_f-14.w"
+format = "rmswell"
+description = "NO 15/9-F-14 from the 2019 legacy project: no kelly bushing, no permeability log, and a facies code table numbered differently"
+size_bytes = 4302
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.geomodel_wells.well_logs"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.geomodel_wells.blocked_wells"

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="rbw" x1="0" y1="80" x2="80" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a3e635"/>
+      <stop offset="1" stop-color="#3f6212"/>
+    </linearGradient>
+  </defs>
+  <!-- Zones as bands the well passes through. -->
+  <rect x="8" y="24" width="64" height="12" fill="url(#rbw)" opacity=".12"/>
+  <rect x="8" y="36" width="64" height="16" fill="url(#rbw)" opacity=".28"/>
+  <rect x="8" y="52" width="64" height="12" fill="url(#rbw)" opacity=".18"/>
+  <path d="M8 24h64M8 36h64M8 52h64M8 64h64" stroke="url(#rbw)" stroke-width="1" opacity=".5"/>
+  <!-- Wellhead and the deviated path, sampled as points rather than depths. -->
+  <path d="M20 10v6" stroke="url(#rbw)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M16 10h8" stroke="url(#rbw)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M20 16c2 14 10 30 30 52" stroke="url(#rbw)" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="22.5" cy="28" r="2" fill="url(#rbw)"/>
+  <circle cx="27" cy="40" r="2" fill="url(#rbw)"/>
+  <circle cx="33" cy="50" r="2" fill="url(#rbw)"/>
+  <circle cx="41" cy="59" r="2" fill="url(#rbw)"/>
+  <!-- Blocked cells beside the path. -->
+  <rect x="54" y="38" width="10" height="5" rx="1" fill="url(#rbw)" opacity=".7"/>
+  <rect x="54" y="45" width="10" height="5" rx="1" fill="url(#rbw)" opacity=".45"/>
+</svg>

@@ -3,6 +3,64 @@
   "generatedAt": "2026-03-29T12:00:00Z",
   "demos": [
     {
+      "id": "ags4-wind-farm-site-investigation",
+      "path": "demos/subsurface/ags4-wind-farm-site-investigation",
+      "iconPath": "icons/ags4-wind-farm-site-investigation.svg",
+      "name": "Wind Farm Site Investigation: AGS4 Ground Data",
+      "summary": "An offshore wind developer is designing monopile foundations for a North Sea array, and a geotechnical contractor delivers the ground investigation in AGS4, the UK transfer format for boreholes, strata and in-situ tests, one file per drilling campaign. Two campaigns cover six turbine positions, including a legacy borehole from the 2004 site survey. An AGS4 file looks like CSV and is not one: each holds eight groups (PROJ, TRAN, LOCA, GEOL, ISPT, ABBR, TYPE and UNIT), every one a table of its own with its own headings, units and types. The demo reads each delivery two ways: in long form, one row per field across every group (627 fields), and pivoted with the group option into boreholes, strata and SPT tests. Four properties of AGS4 decide whether a reader gets it right and all four are asserted. The column set changes at every GROUP row. Every element is quoted and an embedded quote doubled, and every stratum description contains a comma, so a split on commas shifts every column after it. The TYPE row decides what is a number, so the legacy borehole 0412 stays text and keeps its leading zero. And the AGS null is an empty pair of quotes: four SPT tests that refused in the dense sand have no N value, and read as zero they would put the densest sand on the site down as the loosest. The curated ground model joins strata to their SPT results and closes on the bearing layer: 80.7 m of Egmond Ground sand with a mean N of 47.7, in 207.4 m drilled.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "incremental-load"
+      ],
+      "tags": [
+        "subsurface",
+        "ags4",
+        "geotechnical",
+        "offshore-wind",
+        "boreholes",
+        "spt",
+        "multi-table-file",
+        "long-form",
+        "pivot",
+        "null-handling",
+        "discover",
+        "incremental",
+        "idempotent",
+        "delta",
+        "intermediate"
+      ],
+      "difficulty": "intermediate",
+      "estimatedTimeMinutes": 6,
+      "dataSizeBytes": 9883,
+      "fileCount": 2,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-09-21T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.site_investigation.ags_fields"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.site_investigation.locations"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.site_investigation.strata"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.site_investigation.spt_tests"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.site_investigation.ground_model"
+        }
+      ]
+    },
+    {
       "id": "ai-support-ticket-intelligence",
       "path": "demos/ai/support-ticket-intelligence",
       "iconPath": "icons/ai-support-ticket-intelligence.svg",
@@ -666,6 +724,51 @@
         {
           "objectType": "external_table",
           "name": "{{zone_name}}.avro.readings_sample"
+        }
+      ]
+    },
+    {
+      "id": "bingrid-3d-survey-grid-audit",
+      "path": "demos/subsurface/bingrid-3d-survey-grid-audit",
+      "iconPath": "icons/bingrid-3d-survey-grid-audit.svg",
+      "name": "3D Survey Bin Grid Audit: IOGP P6/11",
+      "summary": "A 3D seismic survey is interpreted in its bin grid, the coordinate system that says where bin (I, J) sits on the earth, and before the Hild West 3D interpretation project is built the data management team audits every copy of the grid definition it holds. Three IOGP P6/11 files describe the same grid: the acquisition contractor's release, the processing contractor's re-export, and a legacy copy recovered from the 2019 archive. A P6/11 position record gives each point in two coordinate reference systems at once, and the standard explicitly declines to fix which comes first. The acquisition copy puts the bin grid first, the processing copy puts the map first, and the legacy copy does not type its systems at all. Three properties decide whether a reader gets this right and all three are asserted. The order is resolved from the header's CRS type codes rather than assumed, so all 214 positions keep their bin indices between 1000 and 2080 and none carries an easting of 455000 as bin I. The processing copy writes two nodes per record followed by an extension field, and the header's extension count is what stops that field being read as a third position. And the legacy copy's order is the standard's convention, which the reader reports on every row rather than claiming it read the answer. All three copies agree node for node to the centimetre, the nodes imply 125 m and 250 m steps on a 120 degree bearing, and the perimeter closes on 2.5 square kilometres.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "incremental-load"
+      ],
+      "tags": [
+        "subsurface",
+        "bingrid",
+        "iogp",
+        "p6-11",
+        "seismic",
+        "bin-grid",
+        "coordinate-reference-systems",
+        "geodesy",
+        "window-functions",
+        "discover",
+        "incremental",
+        "idempotent",
+        "delta",
+        "intermediate"
+      ],
+      "difficulty": "intermediate",
+      "estimatedTimeMinutes": 6,
+      "dataSizeBytes": 11175,
+      "fileCount": 3,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-09-21T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.seismic_geodesy.grid_positions"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.seismic_geodesy.bin_grid_nodes"
         }
       ]
     },
@@ -5437,7 +5540,7 @@
       "path": "demos/subsurface/dlis-wireline-petrophysics",
       "iconPath": "icons/dlis-wireline-petrophysics.svg",
       "name": "Volve Composite Log Ingestion",
-      "summary": "Real Volve DLIS composite logs, ingested incrementally into an analysis-ready Delta table. Two deliveries: LWD composites for 15/9-F-9 (1204 frames) and 15/9-F-11 (1637 frames) on 11 March, then the wireline composite for 15/9-F-15 C (19791 frames) on 12 March, which is six channels wider and forces an ALTER TABLE ADD COLUMN before it can land. DISCOVER registers each drop, recognising DLIS from its storage unit label rather than its extension; the channel names come from the CHANNEL and FRAME sets inside the file, which is the only place a DLIS frame's meaning is written down. Three real properties of the data drive the demo: the second delivery is wider than the first, DEPTH is recorded in tenths of an inch in two files and millimetres in the third, and every channel writes -999.25 where no reading was taken. The loader resolves all three on the way in and keys on the source file, so the demo runs one delivery twice and asserts the count did not move. Finishes with a petrophysical evaluation: 280 net pay samples between 3126 and 3220 m, which is the Hugin Formation. Data from the OSDU Forum open test data; see ATTRIBUTION.md.",
+      "summary": "Real Volve DLIS composite logs, ingested incrementally into an analysis-ready Delta table. The logs arrive in two deliveries: LWD composites for 15/9-F-9 and 15/9-F-11 on 11 March (six channels each), then the wireline composite for 15/9-F-15 C on 12 March, which is six channels wider and forces the curated table to grow. DISCOVER registers each drop, recognising DLIS from its storage unit label rather than its extension, and the channel names come from the CHANNEL and FRAME sets inside the file, which is the only place a DLIS frame's meaning is written down. Three real properties of this data drive the demo: the wireline delivery is wider than the LWD one, DEPTH is recorded in tenths of an inch in two files and in millimetres in the third, and every channel writes -999.25 where no reading was taken. The loader resolves all three on the way in, keys on the source file so re-running a delivery is a no-op, and the evaluation at the end finds 280 net pay samples between 3126 and 3220 m, which is the Hugin Formation. A third delivery re-issues the 15/9-F-11 composite in RP66 V2, the revision with wider envelopes that almost no real file uses; it is made from the real V1 file by rewrapping every segment byte for byte, and the demo accepts it only after all 1637 frames match the original channel for channel. The data is Equinor's Volve release as redistributed by the OSDU Forum; see ATTRIBUTION.md.",
       "categories": [
         "subsurface",
         "energy",
@@ -5447,6 +5550,7 @@
         "subsurface",
         "dlis",
         "rp66",
+        "rp66-v2",
         "well-logs",
         "petrophysics",
         "volve",
@@ -5462,11 +5566,11 @@
       ],
       "difficulty": "intermediate",
       "estimatedTimeMinutes": 6,
-      "dataSizeBytes": 1259634,
-      "fileCount": 3,
+      "dataSizeBytes": 1346678,
+      "fileCount": 4,
       "author": "DeltaForge Team",
-      "version": "1.0.0",
-      "updatedAt": "2026-08-24T12:00:00Z",
+      "version": "1.1.0",
+      "updatedAt": "2026-09-21T12:00:00Z",
       "targetObjects": [
         {
           "objectType": "external_table",
@@ -5477,8 +5581,57 @@
           "name": "{{zone_name}}.petrophysics.wireline_composite"
         },
         {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.petrophysics.lwd_reissue_v2"
+        },
+        {
           "objectType": "delta_table",
           "name": "{{zone_name}}.petrophysics.well_logs"
+        }
+      ]
+    },
+    {
+      "id": "eclipse-deck-change-control",
+      "path": "demos/subsurface/eclipse-deck-change-control",
+      "iconPath": "icons/eclipse-deck-change-control.svg",
+      "name": "Simulation Deck Change Control: ECLIPSE .DATA Revisions",
+      "summary": "A reservoir engineering team archives every revision of its history-match deck into the lake as it is issued, so \"which wells did revision B add, and which rate limits did it change\" is a query rather than a diff over a dozen text files. Two revisions of the Nordland Ridge sector deck land a week apart, each stitched together from four or five files by INCLUDE, and revision B's schedule includes a further file of its own. The deck is read in long form, one row per item: 172 items in revision A, 194 in revision B. Five properties decide whether a reader gets a deck right and all five are asserted. Keywords with no data are still facts, including WBHP followed by a bare slash, a vector for every well whose only record is empty. HYSTER under SATOPTS sits at column 1 and looks exactly like a keyword until the slash on its line says it is a record. A nested INCLUDE resolves beside the file that names it, not beside the deck. A run-length group such as 300*0.28 stays one row with a repeat count, so the repeat counts sum back to the 1200 cells DIMENS declares. And a shut-in parked below END never reaches the archive. The archive then answers the review: B-3H added from infill.inc, B-2H cut from 2000 to 1500 sm3/d, the forecast doubled from 365 to 730 days, and a pore volume of 23.15 million cubic metres computed from four run-length rows without expanding an array.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "incremental-load"
+      ],
+      "tags": [
+        "subsurface",
+        "eclipsedeck",
+        "eclipse",
+        "reservoir-simulation",
+        "include",
+        "run-length-encoding",
+        "change-control",
+        "long-form",
+        "pivot",
+        "discover",
+        "incremental",
+        "idempotent",
+        "delta",
+        "intermediate"
+      ],
+      "difficulty": "intermediate",
+      "estimatedTimeMinutes": 6,
+      "dataSizeBytes": 3624,
+      "fileCount": 7,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-09-21T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.reservoir_simulation.decks"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.reservoir_simulation.deck_archive"
         }
       ]
     },
@@ -10470,6 +10623,100 @@
       ]
     },
     {
+      "id": "p111-4d-source-repeatability",
+      "path": "demos/subsurface/p111-4d-source-repeatability",
+      "iconPath": "icons/p111-4d-source-repeatability.svg",
+      "name": "4D Source Repeatability: P1/90 Base, P1/11 Monitor",
+      "summary": "A 4D survey measures how a reservoir changed between two surveys shot along the same lines, and the difference only means something where the sources fired in the same place both times. The base survey of preplot line 1001 was shot in 1998 and delivered in UKOOA P1/90, a fixed-width card image with packed degrees. The 2026 monitor survey was delivered in IOGP P1/11, which is comma separated and uses decimal degrees. USING UKOOA reads both, and one DISCOVER over the folder registers them as one table, because the dialect is decided per file from its own bytes. Three properties decide whether a reader gets this right and all three are asserted. The dialect is detected rather than assumed: a P1/11 file read as a card image is nonsense, and a P1/90 file read as comma separated is one field per line. P1/11 degrees are decimal: read through the packed parser, 61.24171231 becomes 61 degrees 24 minutes, eighteen kilometres north, and still looks like a place. And one schema serves both dialects, with the record identifier kept as each writes it (S in one, S1 and P1 in the other) and the P1/11 object name null where the card has no field for it. The base and monitor sources join on shot point. Their grid and geographic separations agree to within 0.1 m, 35 of 40 shots repeat within the 10 m a 4D contract accepts, and a crosscurrent pushed shots 1021 to 1025 up to 21.54 m off line.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "incremental-load"
+      ],
+      "tags": [
+        "subsurface",
+        "ukooa",
+        "p1-11",
+        "p1-90",
+        "iogp",
+        "navigation",
+        "4d-seismic",
+        "repeatability",
+        "mixed-dialects",
+        "discover",
+        "incremental",
+        "idempotent",
+        "delta",
+        "intermediate"
+      ],
+      "difficulty": "intermediate",
+      "estimatedTimeMinutes": 6,
+      "dataSizeBytes": 10947,
+      "fileCount": 2,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-09-21T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.four_d_monitoring.navigation"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.four_d_monitoring.source_positions"
+        }
+      ]
+    },
+    {
+      "id": "p2nav-raw-positioning-qc",
+      "path": "demos/subsurface/p2nav-raw-positioning-qc",
+      "iconPath": "icons/p2nav-raw-positioning-qc.svg",
+      "name": "Raw Positioning QC: IOGP P2/11 Sail Lines",
+      "summary": "While a 4D monitor survey is being shot, the onboard QC geophysicist checks each sail line's raw positioning before accepting it. IOGP P2/11 carries what the navigation system recorded before it was adjusted into post-plot positions: the shot events, the per-shot quality of the navigation network solution, and the realtime tide. Two sail lines arrive a day apart, 1751 fields in all. P2/11 defines 61 record types with nothing structurally in common, so the reader returns one row per field, each located by record class, four-part record tag, occurrence and the field number the IOGP 483-2 specification uses, and every pivot in the demo is written straight from that specification. Three properties decide whether a reader gets this right and all three are asserted. The header is data, defining the line, the time system and the record layouts, and it comes back beside the observations. Field numbers are the specification's own. And an Additional Field List is one field: the unit variance, degrees of freedom and misclosure arrive as 1.08;3444;3.29 in field 13 and are split in SQL, not by the reader. A second table narrowed to the E2,1,0,1 quality records joins back to the full one on occurrence, field for field. The QC finds shot point 1037 never fired (the clock shows a 12.5 second interval where every other is 6.25) and six consecutive shots on line 1002 with a unit variance above 2 while a tail buoy was out, so that line goes back for a reshoot.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "incremental-load"
+      ],
+      "tags": [
+        "subsurface",
+        "p2nav",
+        "iogp",
+        "p2-11",
+        "navigation",
+        "seismic-qc",
+        "long-form",
+        "pivot",
+        "window-functions",
+        "discover",
+        "incremental",
+        "idempotent",
+        "delta",
+        "intermediate"
+      ],
+      "difficulty": "intermediate",
+      "estimatedTimeMinutes": 6,
+      "dataSizeBytes": 13483,
+      "fileCount": 2,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-09-21T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.survey_positioning.positioning"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.survey_positioning.network_qc"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.survey_positioning.shot_qc"
+        }
+      ]
+    },
+    {
       "id": "parquet-flight-delays",
       "path": "demos/parquet/flight-delays",
       "iconPath": "icons/parquet-flight-delays.svg",
@@ -10911,6 +11158,51 @@
       ]
     },
     {
+      "id": "rmswell-blocked-well-handover",
+      "path": "demos/subsurface/rmswell-blocked-well-handover",
+      "iconPath": "icons/rmswell-blocked-well-handover.svg",
+      "name": "Blocked Well Handover: RMS Wells from Two Projects",
+      "summary": "A geomodelling team hands its blocked wells to petrophysics for a net-to-gross review of the Hugin reservoir. The wells come out of RMS in its own ASCII well format, which is what a LAS log becomes once it has been loaded into a project, blocked, zoned and given facies. Two wells arrive from the current project on 11 May and one from the 2019 legacy project the next day: 310 samples, one row each, with the well head on every row so the table groups by well without a join. Four properties of the format decide whether a reader gets it right and all four are asserted. The head line is parsed from the right, because Norwegian well names such as NO 15/9-F-11 T2 contain spaces and a slash, and a reader that takes the first token as the name tries to parse 15/9-F-11 as an easting. The kelly bushing height is optional, and the legacy well has none. A coded log carries its own code table on its definition line and that table belongs to the file: the two projects number their facies differently, so code 1 is Channel in one and Shale in the other, and counting net pay by code puts the legacy well at 27.3 percent net where by label it is 72.7. And -999.0 is undefined for a measured and a coded log alike. The curated table keeps only labels, and closes on Hugin net pay per well: 31, 26 and 24 metres.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "incremental-load"
+      ],
+      "tags": [
+        "subsurface",
+        "rmswell",
+        "rms",
+        "well-logs",
+        "blocked-wells",
+        "net-to-gross",
+        "code-tables",
+        "schema-union",
+        "null-handling",
+        "discover",
+        "incremental",
+        "idempotent",
+        "delta",
+        "intermediate"
+      ],
+      "difficulty": "intermediate",
+      "estimatedTimeMinutes": 6,
+      "dataSizeBytes": 16306,
+      "fileCount": 3,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-09-21T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.geomodel_wells.well_logs"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.geomodel_wells.blocked_wells"
+        }
+      ]
+    },
+    {
       "id": "roff-geomodel-export-audit",
       "path": "demos/subsurface/roff-geomodel-export-audit",
       "iconPath": "icons/roff-geomodel-export-audit.svg",
@@ -11011,7 +11303,7 @@
       "path": "demos/subsurface/segd-field-record-qc",
       "iconPath": "icons/segd-field-record-qc.svg",
       "name": "Seismic Crew Field Record QC",
-      "summary": "A land seismic crew drops one folder of SEG-D field records per acquisition day, and a scheduled loader reads each day's drop in place and appends it to a curated Delta table the QC desk works from. Six records, 138 traces across two acquisition days. DISCOVER registers the landing folder, recognising SEG-D from its general header rather than its extension, and passes include_samples = false through so a QC pass over a whole day never touches the sample payload. The loader keys on the record's own file name, so the demo runs the 11 March load twice and asserts the trace count did not move. Two faults are planted in the second day's drop and the QC queries find both: one record captured 18 of the 24 channels because a receiver line went down, and one came off the crew's second truck still configured for a 2 ms sample interval on channel set 2. SEG-D headers are binary-coded decimal, so file number 1041 is stored as the bytes 0x10 0x41 and reads as 4161 to anything treating them as an integer, which one query asserts against directly.",
+      "summary": "A land seismic crew drops one folder of SEG-D field records per acquisition day. A scheduled loader reads each day's drop in place, with no conversion step, and merges it into a curated Delta table the QC desk works from, keyed on what SEG-D says makes a trace unique, so re-running a day is a no-op rather than a duplicate: the demo runs the 11 March load twice and asserts the trace count did not move. DISCOVER registers the landing folder, recognising SEG-D from its general header rather than from the file extension. Three days land, in all three revisions of the standard: rev 1 from the main truck, rev 2 from the second truck, and on 13 March rev 3 from the nodal system the crew moved to. Rev 3 is a different file on the inside: a 128-byte storage unit label in front of the headers, the sample count and interval moved into a 96-byte channel set descriptor, a third general header block that states the header size, 24-bit integer samples, and one or two trace header extensions per trace that a reader must skip by count. Two faults are planted in the second day's drop and the QC queries find both: one record captured 18 of the 24 channels because a receiver line went down, and one came off the second truck still configured for a 2 ms sample interval on channel set 2. The 186 traces of the three days end in one QC verdict per record.",
       "categories": [
         "subsurface",
         "energy",
@@ -11023,6 +11315,7 @@
         "seismic",
         "acquisition",
         "field-records",
+        "segd-rev3",
         "discover",
         "incremental",
         "idempotent",
@@ -11032,12 +11325,12 @@
         "intermediate"
       ],
       "difficulty": "intermediate",
-      "estimatedTimeMinutes": 5,
-      "dataSizeBytes": 169032,
-      "fileCount": 6,
+      "estimatedTimeMinutes": 6,
+      "dataSizeBytes": 412584,
+      "fileCount": 8,
       "author": "DeltaForge Team",
-      "version": "1.0.0",
-      "updatedAt": "2026-08-24T12:00:00Z",
+      "version": "1.1.0",
+      "updatedAt": "2026-09-21T12:00:00Z",
       "targetObjects": [
         {
           "objectType": "external_table",
@@ -11046,6 +11339,10 @@
         {
           "objectType": "external_table",
           "name": "{{zone_name}}.seismic_acquisition.record_1043"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.seismic_acquisition.record_1048"
         },
         {
           "objectType": "delta_table",
@@ -11097,6 +11394,58 @@
         {
           "objectType": "delta_table",
           "name": "{{zone_name}}.seismic_survey.cdp_index"
+        }
+      ]
+    },
+    {
+      "id": "sgz-compressed-cube-fidelity",
+      "path": "demos/subsurface/sgz-compressed-cube-fidelity",
+      "iconPath": "icons/sgz-compressed-cube-fidelity.svg",
+      "name": "Compressed Cube Fidelity: SGZ Against Its SEG-Y Original",
+      "summary": "A geophysicist is taking the Hild West near-stack cube offshore on a laptop, converted from SEG-Y to SGZ, Equinor's ZFP-compressed seismic format. SGZ keeps the SEG-Y geometry and trace headers and compresses the amplitudes at a fixed rate, so a file at n bits per sample is n/32 of the float32 original. Before choosing a rate, the team measures what each one costs: the original SEG-Y and four SGZ copies, at 16, 8 and 4 bits in the default layout plus 8 bits in the 16 x 16 x 16 cube layout, are joined sample by sample across 262144 samples. Four properties of SGZ decide whether a reader gets it right and all four are asserted. Every 4096-byte disk block is ZFP at the file's own rate, found by one addressing formula in any layout. The loss follows the rate: 104.9 dB signal to noise at 16 bits, 56.8 at 8 and 32.8 at 4, where the worst sample is out by 0.621. The two 8-bit layouts decode to the same 262144 samples bit for bit, because ZFP encodes every 4 x 4 x 4 block on its own. And the trace headers survive as columns: CDP X and Y as the centimetre integers the SEG-Y stored, which match the SEG-Y coordinates on all 2048 traces once scaled. Every expected value was decoded with zfpy, LLNL's reference ZFP library. The demo found a defect in the ZFP encoder the SGZ fixtures are written with, now fixed, and every disk block here is byte identical to what zfpy produces.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "incremental-load"
+      ],
+      "tags": [
+        "subsurface",
+        "sgz",
+        "segy",
+        "seismic",
+        "zfp",
+        "compression",
+        "fidelity",
+        "signal-to-noise",
+        "discover",
+        "incremental",
+        "idempotent",
+        "delta",
+        "advanced"
+      ],
+      "difficulty": "advanced",
+      "estimatedTimeMinutes": 8,
+      "dataSizeBytes": 2420240,
+      "fileCount": 5,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-09-21T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.seismic_compression.original"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.seismic_compression.compressed"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.seismic_compression.compressed_traces"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.seismic_compression.trace_fidelity"
         }
       ]
     },
@@ -11195,6 +11544,54 @@
         {
           "objectType": "delta_table",
           "name": "{{zone_name}}.survey_navigation.shot_point_index"
+        }
+      ]
+    },
+    {
+      "id": "vds-velocity-model-ingest",
+      "path": "demos/subsurface/vds-velocity-model-ingest",
+      "iconPath": "icons/vds-velocity-model-ingest.svg",
+      "name": "Velocity Model Ingest Audit: VDS in OSDU",
+      "summary": "A depth-imaging team publishes the Hild West PSDM interval velocity model to OSDU, where volumes live as VDS. The ingestion service was run three times while its storage settings were chosen, so the same model exists in three VDS files, one per lossless compression method: None, RLE and Zip. Before the model is released to imaging, the team audits that all three decode to the same velocities and that the model carries no impossible values. A .vds file is an object store with a JSON descriptor inside it, and the volume is 72 depth samples by 40 crosslines by 36 inlines in twelve 32-sample chunks, clipped at every far edge. Four properties of VDS decide whether a reader gets it right and all four are asserted. Depth is the fastest axis, inside a chunk and in the chunk index alike, so probe samples land on the right trace at the right depth. Chunks are clipped to the volume rather than padded. A chunk with no bytes on disk may still carry its whole contents in its metadata: the salt body is one constant chunk of 4480 m/s, and three chunks outside the model aperture read as the channel's declared no-value, -999.25. Only the chunk an ingestion worker never wrote reads as zero, and no rock has a velocity of zero. And compression belongs to the layer: the RLE and Zip copies match the uncompressed one on all 103680 samples, though RLE saves nothing on a model that changes at every depth sample while Zip is ten times smaller. The audit sends the model back with 256 traces carrying zero velocities.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "incremental-load"
+      ],
+      "tags": [
+        "subsurface",
+        "vds",
+        "osdu",
+        "velocity-model",
+        "bricked-volume",
+        "compression",
+        "no-value",
+        "data-quality",
+        "discover",
+        "incremental",
+        "idempotent",
+        "delta",
+        "advanced"
+      ],
+      "difficulty": "advanced",
+      "estimatedTimeMinutes": 7,
+      "dataSizeBytes": 562423,
+      "fileCount": 3,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-09-21T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.velocity_models.models"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.velocity_models.velocities"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.velocity_models.trace_qc"
         }
       ]
     },
@@ -11413,6 +11810,58 @@
       "author": "DeltaForge Team",
       "version": "1.0.0",
       "updatedAt": "2026-03-01T12:00:00Z"
+    },
+    {
+      "id": "zgy-interpretation-volume-audit",
+      "path": "demos/subsurface/zgy-interpretation-volume-audit",
+      "iconPath": "icons/zgy-interpretation-volume-audit.svg",
+      "name": "Interpretation Volume Audit: ZGY Bricked Seismic",
+      "summary": "Before an interpretation project goes live, the geophysics team audits the ZGY volumes the interpretation software will work from. ZGY is the bricked form a SEG-Y survey takes once it is in use: the amplitudes are cut into 32-sample cubes so a crossline section costs what an inline one does, with a decimated pyramid above so a zoomed-out view does not read the whole cube. Two copies of the Hild West full-stack cube arrive, an int16 copy quantised to a (-8, 8) coding range and the float32 master. Each is 40 inlines by 30 crosslines by 70 samples on the Hild West bin grid, read one row per trace, one row per sample, and at level of detail 1. Four properties of ZGY decide whether a reader gets it right and all four are asserted. The lookup table runs coarsest level first and K varies fastest inside a brick, so all 21000 level-1 samples match the full-resolution samples they were decimated from. A lookup entry is a status as well as an address: the muted water column is one constant brick carried in its entry, and one deep brick was never written. A never-written brick reads as whatever storage zero scales to, so in the int16 copy not one sample is exactly zero and 9121 read 0.000122. And an integral copy is only as good as its coding range: 2744 samples sit at the int16 limit, so the brightest trace moves from inline 1024 / crossline 2014 in the master to 1025 / 2016 in the copy, and 421 traces change RMS by more than 0.01.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "incremental-load"
+      ],
+      "tags": [
+        "subsurface",
+        "zgy",
+        "seismic",
+        "bricked-volume",
+        "quantisation",
+        "level-of-detail",
+        "amplitude-qc",
+        "window-functions",
+        "discover",
+        "incremental",
+        "idempotent",
+        "delta",
+        "advanced"
+      ],
+      "difficulty": "advanced",
+      "estimatedTimeMinutes": 8,
+      "dataSizeBytes": 1572864,
+      "fileCount": 2,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-09-21T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.seismic_interpretation.volumes"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.seismic_interpretation.samples"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.seismic_interpretation.overview"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.seismic_interpretation.trace_attributes"
+        }
+      ]
     },
     {
       "id": "zmap-depth-surfaces",
