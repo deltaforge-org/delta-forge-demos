@@ -65,7 +65,9 @@ def read_p111(path):
             rows.append({'record_type': f[0], 'line_name': f[2], 'point_number': int(f[4]),
                          'latitude': float(f[15]), 'longitude': float(f[16]),
                          'easting': float(f[12]), 'northing': float(f[13]),
-                         'water_depth': float(f[14]) if f[14] else None,
+                         # Field 15 is the object's own depth, not water depth.
+                         'water_depth': None,
+                         'vertical_coordinate': float(f[14]) if f[14] else None,
                          'day_of_year': int(f[7].split(':')[1]), 'object_name': f[9] or None})
     return rows
 
@@ -100,6 +102,7 @@ def main():
     show('base SP1001 lat/lon (raw)', (repr(b1['latitude']), repr(b1['longitude'])))
     show('base water depth min/max', (min(r['water_depth'] for r in base), max(r['water_depth'] for r in base)))
     show('monitor water depth non-null', sum(1 for r in monitor if r['water_depth'] is not None))
+    show('monitor vertical coordinate non-null', sum(1 for r in monitor if r['vertical_coordinate'] is not None))
 
     print('Q4  both coordinate pairs tell the same story')
     ms = {r['point_number']: r for r in monitor if r['record_type'] == 'S1'}
