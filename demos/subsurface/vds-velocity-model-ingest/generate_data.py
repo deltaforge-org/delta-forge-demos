@@ -48,8 +48,9 @@ axis (clipped to 8 and to 4). Twelve chunks, of which:
     crosslines 2032 to 2039, lie outside the model aperture: no-value chunks,
     which read as the channel's declared no-value, -999.25.
   - chunk 5, the deepest brick under crosslines 2032 to 2039 and inlines 1000
-    to 1031, was never written: an ingestion worker failed on it. A missing
-    chunk reads as zero, and zero is not a velocity rock has.
+    to 1031, was never written: an ingestion worker failed on it. OpenVDS
+    reads a missing chunk as the channel's no-value, so it is told from the
+    aperture by the traces that stop short at it.
 """
 import json
 import math

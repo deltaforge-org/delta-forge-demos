@@ -67,7 +67,6 @@ CREATE DELTA TABLE IF NOT EXISTS {{zone_name}}.velocity_models.trace_qc (
     samples             BIGINT,
     salt_samples        BIGINT,
     no_value_samples    BIGINT,
-    zero_samples        BIGINT,
     min_velocity        DOUBLE,
     max_velocity        DOUBLE
 ) LOCATION '{{data_subdir}}/curated/trace_qc';

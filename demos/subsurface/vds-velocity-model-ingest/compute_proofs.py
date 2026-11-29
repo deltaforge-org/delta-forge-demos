@@ -3,8 +3,9 @@
 A SECOND reader that parses the bytes on disk: the HueDataStore header and
 file table, the VolumeDataLayout JSON, the layer's index page, and each chunk.
 Chunk metadata of all ones is a no-value chunk, 0x01010101 in the high word a
-constant chunk with its value in the low word, an empty chunk anything else is
-absent and reads as zero; a stored chunk is a 24-byte block descriptor and
+constant chunk with its value in the low word, an empty chunk anything else was
+never written and reads as the no-value, as OpenVDS 3.4 reads it (or as zero, where
+the channel has none); a stored chunk is a 24-byte block descriptor and
 its linear payload, raw, zlib, or run-length encoded in 4-byte units as
 OpenVDS's Rle.cpp does. DIM0 is the fastest axis in a chunk and in the index.
 
@@ -81,7 +82,7 @@ def read(path):
         elif chunk_hash >> 32 == 0x01010101:
             kind, fill = 'constant', struct.unpack('<f', struct.pack('<I', chunk_hash & 0xFFFFFFFF))[0]
         elif ln == 0:
-            kind, fill = 'absent', 0.0
+            kind, fill = 'absent', channel['noValue'] if channel['useNoValue'] else 0.0
         else:
             kind, fill = 'stored', None
         kinds[c] = (kind, b, ext)
@@ -135,9 +136,10 @@ def main():
     for (i0, i1, i2), x in base.items():
         traces.setdefault((i1, i2), []).append(x)
     show('traces wholly no-value', sum(1 for t in traces.values() if all(x == -999.25 for x in t)))
-    show('traces with any zero', sum(1 for t in traces.values() if any(x == 0.0 for x in t)))
+    show('traces incomplete', sum(1 for t in traces.values() if any(x == -999.25 for x in t)
+                                  and not all(x == -999.25 for x in t)))
     show('traces through salt', sum(1 for t in traces.values() if any(x == 4480.0 for x in t)))
-    show('clean traces', sum(1 for t in traces.values() if all(x not in (0.0, -999.25) for x in t)))
+    show('clean traces', sum(1 for t in traces.values() if all(x != -999.25 for x in t)))
     # A depth slice at 2000 m (sample 40).
     k = int((2000.0 - axes[0]['coordinateMin']) / 25.0)
     sl = [base[(k, j, i)] for j in range(first['sizes'][1]) for i in range(first['sizes'][2])]

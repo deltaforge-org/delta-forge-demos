@@ -33,19 +33,19 @@ zone_name = { description = "Target zone name (defaults to 'external')", require
 path = "data/landing/2026-07-06_hild_west_3d_acquisition.p611"
 format = "bingrid"
 description = "The acquisition contractor's release: 99 bin nodes and 4 perimeter vertices, bin grid CRS first"
-size_bytes = 5255
+size_bytes = 5375
 
 [[demo.data_files]]
 path = "data/landing/2026-07-20_hild_west_3d_processing.p611"
 format = "bingrid"
 description = "The processing contractor's re-export: the same 99 nodes two to a record with a node-status extension after each, map CRS first"
-size_bytes = 5062
+size_bytes = 5248
 
 [[demo.data_files]]
 path = "data/landing/2026-07-21_hild_west_3d_legacy_2019.p611"
 format = "bingrid"
 description = "A legacy archive copy: the four corner nodes and the perimeter, with CRS records that do not state their types"
-size_bytes = 858
+size_bytes = 883
 
 [[demo.target_objects]]
 type = "external_table"
