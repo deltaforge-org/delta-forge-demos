@@ -113,9 +113,15 @@ specification agree with each other:
 - **Two Volve DLIS composites record depth in different units**, tenths of an
   inch and millimetres, three orders of magnitude apart with nothing in the
   numbers saying so.
-- **The Volve LIS tape has no null convention.** All 21505 frames claim a
-  density and 4808 are physically possible, and 1114 density corrections are
-  below -1 g/cc with the worst at -57338.
+- **The Volve LIS tape declares its absent value**, -999.25, in entry block 12
+  of its specification record. Of 21505 frames 4808 carry a density.
+
+  **Correction.** This entry used to say the tape had no null convention and
+  carried density corrections down to -57338 g/cc. It does not. Both the engine
+  and the independent reader that agreed with it decoded a negative LIS float
+  as a sign and a magnitude, where LIS uses two's complement, so -999.25 came
+  out as noise. `dlisio` reads the tape correctly and the demo now asserts its
+  numbers. A second reader written by the same hand is not a second opinion.
 
 ## Norne, and what a real reservoir model brought with it
 

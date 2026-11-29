@@ -15,9 +15,9 @@ plausible nonsense from a reader that stops at the first piece. Three things \
 have to be right for the frame arithmetic to close with nothing left over: \
 the tape framing is stripped, the curve list is found in logical record type \
 64 rather than 34, and the split specification is rejoined. The real tape \
-also has no null convention, so a curve the tool was not running reads as a \
-number, and 1114 of its density-correction readings are below minus one \
-gram per cubic centimetre with the worst at minus 57338. The loader applies \
+declares -999.25 as its absent value, which is read as null, and stores its \
+negative readings in two's complement: the density correction runs from \
+-0.098 to 0.418 grams per cubic centimetre. The loader applies \
 one physical validity rule per curve, keys on the source file so re-running \
 a batch is a no-op, and the evaluation at the end finds 1096 net pay frames \
 between 2772 and 3423 m. See ATTRIBUTION.md for provenance.

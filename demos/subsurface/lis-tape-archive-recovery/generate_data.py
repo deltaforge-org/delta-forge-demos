@@ -105,7 +105,6 @@ def lis_float(value):
     an encoder that assumes a hidden bit is out by a factor of two."""
     if value == 0.0:
         return struct.pack('>I', 0)
-    sign = 0x80000000 if value < 0 else 0
     magnitude = abs(value)
     exponent = 0
     while magnitude >= 1.0:
@@ -115,7 +114,13 @@ def lis_float(value):
         magnitude *= 2.0
         exponent -= 1
     fraction = int(round(magnitude * 8388608.0)) & 0x007FFFFF
-    return struct.pack('>I', sign | ((exponent + 128) << 23) | fraction)
+    biased = exponent + 128
+    if value < 0:
+        # A negative holds its fraction in two's complement and its exponent
+        # in one's.
+        return struct.pack('>I', 0x80000000 | ((255 - biased) << 23)
+                           | ((0x00800000 - fraction) & 0x007FFFFF))
+    return struct.pack('>I', (biased << 23) | fraction)
 
 
 def datum_block(mnemonic, unit, code=REPR_LIS_FLOAT, size=4, samples=1):
@@ -174,8 +179,8 @@ def tape_image(blocks):
         out += struct.pack('<III', 0, previous, nxt)
         out += block
         previous = start
-    # The end of tape: two markers, type 1 then type 2.
-    for kind in (1, 2):
+    # The end of tape: two end-of-file markers in a row.
+    for kind in (1, 1):
         start = len(out)
         out += struct.pack('<III', kind, previous, start + TIF_LENGTH)
         previous = start
@@ -187,7 +192,7 @@ def main():
 
     spec = bytearray()
     spec += bytes([1, 1, 66, 0])      # one entry block
-    spec += bytes([0, 0, 0])          # entry block terminator
+    spec += bytes([0, 0, 66])         # entry block terminator
     for mnemonic, unit, _, _, _ in CURVES:
         spec += datum_block(mnemonic, unit)
 

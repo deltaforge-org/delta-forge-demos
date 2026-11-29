@@ -15,11 +15,10 @@
 --
 -- The first tape is real. It is Equinor's Volve 15/9-F-4 composite log as the
 -- OSDU Forum redistributes it, byte for byte; see ATTRIBUTION.md in the
--- parent folder. Its awkwardness is real too, and the load has to deal with
--- it: the tape has no null convention, so a curve the tool was not recording
--- reads as a number indistinguishable from zero, and one of its density
--- correction readings is minus fifty-seven thousand grams per cubic
--- centimetre.
+-- parent folder. Its awkwardness is real too: the specification record
+-- declares -999.25 as the absent value, so a curve the tool was not recording
+-- carries that number on every frame, and a quarter of its density correction
+-- readings are negative, which LIS stores in a form of its own.
 --
 -- The second tape is written by generate_data.py, because no open corpus
 -- publishes a second LIS tape. It carries the shape the real one does not: a
@@ -78,10 +77,10 @@ DISCOVER {{zone_name}}.log_archive.reprocessed_composite
 -- measurements, and a curated table that grew a column every time a vendor
 -- shipped one would be unusable within a year.
 --
--- Every curve here is nullable and the loader means it. On these tapes a
--- reading the tool did not take is written as a number, so the load's job is
--- to decide which numbers are measurements and null the rest. The rules it
--- applies are in queries.sql, stated rather than buried.
+-- Every curve here is nullable and the loader means it. A reading the tool did
+-- not take is null where the tape declares an absent value, and the load also
+-- applies one physical rule per curve for the tape that declares none. The
+-- rules are in queries.sql, stated rather than buried.
 -- ----------------------------------------------------------------------------
 
 CREATE DELTA TABLE IF NOT EXISTS {{zone_name}}.log_archive.tape_archive (

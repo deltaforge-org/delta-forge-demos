@@ -6,9 +6,8 @@
 --   2026-03-11  15/9-F-4    Volve composite, 12 curves, 21505 frames
 --   2026-03-12  15/9-F-4 A  reprocessed,     26 curves,   640 frames
 --
--- Every count below was decoded from the tapes by a second, independent
--- LIS-79 reader before the engine saw them, so a disagreement here is a
--- finding rather than a drifted literal.
+-- The Volve counts below are dlisio's reading of the same tape, so a
+-- disagreement here is a finding rather than a drifted literal.
 --
 -- Three things about LIS make this worth doing in place rather than through a
 -- conversion service, and all three are visible in the queries:
@@ -65,52 +64,58 @@ FROM {{zone_name}}.log_archive.reprocessed_composite;
 
 
 -- ============================================================================
--- 4. THE TAPE HAS NO WAY TO SAY "NOT RECORDED"
+-- 4. THE TAPE SAYS WHAT WAS NOT RECORDED
 -- ============================================================================
--- Every one of the 21505 frames carries a number in every curve, including
--- the intervals where the tool was not run. Those read as values a hair away
--- from zero, which is a number, and averages over them are meaningless.
+-- Entry block 12 of the specification record declares the absent value, and on
+-- this tape it is -999.25. Every frame carries that number in every curve over
+-- the intervals where the tool was not run, and it is read as a null.
 --
--- Density is the clearest case: it exists on 4808 frames and the tape claims
--- a value on all 21505.
+-- Density is the clearest case: 21505 frames, and the tool was recording on
+-- 4808 of them. Every one of those is a density rock can have.
 
 ASSERT ROW_COUNT = 1
 ASSERT VALUE frames = 21505
-ASSERT VALUE den_claimed = 21505
+ASSERT VALUE den_recorded = 4808
 ASSERT VALUE den_physical = 4808
 SELECT COUNT(*)                                            AS frames,
-       COUNT(*) FILTER (WHERE den IS NOT NULL)             AS den_claimed,
+       COUNT(*) FILTER (WHERE den IS NOT NULL)             AS den_recorded,
        COUNT(*) FILTER (WHERE den >= 1.0 AND den <= 3.5)   AS den_physical
 FROM {{zone_name}}.log_archive.volve_composite;
 
 
 -- ============================================================================
--- 5. AND IT CARRIES READINGS THAT CANNOT EXIST
+-- 5. A NEGATIVE READING IS A READING
 -- ============================================================================
--- 1114 of the density correction readings are below minus one gram per cubic
--- centimetre, and the worst is minus 57338 at 2840 m. No correction is that.
--- This is what a forty-year-old tape actually holds, and it is the reason the
--- curated table applies validity rules rather than trusting the bytes.
+-- The density correction is negative wherever the tool read through a thin
+-- mudcake, and 1127 of its 4808 readings are. LIS does not store a negative
+-- the way it stores a positive: the fraction is in two's complement and the
+-- exponent in one's, so a reader that takes the sign bit for a sign and the
+-- rest for a magnitude gets every positive value right and every negative one
+-- wildly wrong. The correction runs from -0.098 to 0.418 g/cc, which is what
+-- a correction looks like.
 
 ASSERT ROW_COUNT = 1
-ASSERT VALUE impossible_denc = 1114
-ASSERT VALUE worst_denc = -57338
-SELECT COUNT(*)                                  AS impossible_denc,
-       CAST(ROUND(MIN(denc)) AS BIGINT)          AS worst_denc,
-       CAST(ROUND(MIN(dept)) AS BIGINT)          AS shallowest_m,
-       CAST(ROUND(MAX(dept)) AS BIGINT)          AS deepest_m
-FROM {{zone_name}}.log_archive.volve_composite
-WHERE denc < -1.0;
+ASSERT VALUE readings = 4808
+ASSERT VALUE negative = 1127
+ASSERT VALUE impossible = 0
+ASSERT VALUE lowest_milli = -98
+ASSERT VALUE highest_milli = 418
+SELECT COUNT(denc)                                 AS readings,
+       COUNT(*) FILTER (WHERE denc < 0)            AS negative,
+       COUNT(*) FILTER (WHERE denc < -1.0)         AS impossible,
+       CAST(ROUND(MIN(denc) * 1000) AS BIGINT)     AS lowest_milli,
+       CAST(ROUND(MAX(denc) * 1000) AS BIGINT)     AS highest_milli
+FROM {{zone_name}}.log_archive.volve_composite;
 
 
--- The depth the worst one sits at, which is inside the logged section rather
--- than off the end of the tape. It is a bad reading, not a framing error.
+-- The depth the lowest one sits at, which is inside the logged section.
 
 ASSERT ROW_COUNT = 1
-ASSERT VALUE depth_m = 2840
+ASSERT VALUE depth_m = 3423
 SELECT CAST(ROUND(dept) AS BIGINT) AS depth_m,
-       CAST(ROUND(denc) AS BIGINT) AS denc
+       denc
 FROM {{zone_name}}.log_archive.volve_composite
+WHERE denc IS NOT NULL
 ORDER BY denc ASC
 LIMIT 1;
 
@@ -121,7 +126,9 @@ LIMIT 1;
 -- The loader projects the tape onto the nine core curves and applies one
 -- validity rule per curve. The rules are physical, not statistical: a caliper
 -- under an inch is not a small hole, a sonic under ten microseconds per foot
--- is not a fast formation, and a density outside 1.0 to 3.5 is not rock.
+-- is not a fast formation, and a density outside 1.0 to 3.5 is not rock. The
+-- Volve tape breaks none of them once its absent value is read as absent; the
+-- rules are there for the tape that does.
 --
 -- NOT EXISTS on source_file is the watermark, so re-running a batch is a
 -- no-op rather than a duplicate.
@@ -362,9 +369,8 @@ ORDER BY bs;
 -- gAPI; density porosity is the standard sandstone transform, (2.65 - rhob)
 -- over (2.65 - 1.0). 1096 frames qualify, between 2772 and 3423 m.
 --
--- Without the validity rules from step 6 this query would have returned the
--- whole well, because the unlogged intervals read as a density near zero and
--- a density near zero is a porosity of 1.6.
+-- This rests on the absent value being absent. Taken as a density of -999.25
+-- it is a porosity of 607, and the whole well is pay.
 
 ASSERT ROW_COUNT = 1
 ASSERT VALUE net_reservoir = 3627
