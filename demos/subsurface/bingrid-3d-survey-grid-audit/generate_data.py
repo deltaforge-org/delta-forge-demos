@@ -25,10 +25,10 @@ standard declines to fix which comes first:
   - The acquisition release puts the bin grid first, as the standard expects.
   - The processing re-export puts the projected CRS first. A reader that
     assumed the order would read easting 455000 as bin I, with no error.
-  - The processing re-export also writes TWO node positions per B6 record
-    (fields 4 onwards may repeat) and one extension field after them, a node
-    status its software adds. The header's extension count is what tells the
-    trailing field apart from the start of a third position.
+  - The processing re-export also writes TWO node positions per B6 record.
+    Fields 4 onwards may repeat, which is seven of them: six coordinates and
+    the extension fields, here a node status its software adds. A reader that
+    repeated the six would take the status for the start of the next position.
   - The legacy copy declares no CRS types at all, so the order cannot be
     resolved from its header. It follows the standard's expectation, and a
     reader has to say it assumed rather than read the answer.
@@ -76,6 +76,11 @@ def tuple_for(i, j, grid_first):
     return grid + world if grid_first else world + grid
 
 
+# A B6 is three fields and then seven for each position: six coordinates and
+# the extension fields, which keep their delimiter when there are none.
+NODE_STATUS = '100;;Node status;'
+
+
 def header(project_date, crs_lines, extensions):
     return [
         'HC,0,0,0,Format Identification,P6/11,1.0',
@@ -83,33 +88,34 @@ def header(project_date, crs_lines, extensions):
         'HC,1,0,0,Unit Definition...,1,metre,9001',
     ] + crs_lines + [
         'H6,0,1,0,Bin Grid Definition...,Hild West 3D,12.5,25.0,120.0',
-        'H6,1,0,0,Bin Node Position Record Definition...,1,1,2,%d' % extensions,
-        'H6,2,0,0,Survey Perimeter Position Record Definition...,1,1,2,0',
+        'H6,1,0,0,Bin Node Position Record Definition...,1,1,2,%d' % len(extensions)
+        + ''.join(',' + definition for definition in extensions),
+        'H6,2,0,0,Survey Perimeter Definition...,1,Total Coverage,1,2,2,Total Coverage,0,',
     ]
 
 
 def perimeter(grid_first):
-    return [','.join(['M6', '0', '1', '1', str(point), '1'] + tuple_for(i, j, grid_first))
+    return [','.join(['M6', '0', '1', '1', str(point), '1'] + tuple_for(i, j, grid_first) + [''])
             for point, (i, j) in enumerate(CORNERS, start=1)]
 
 
 def acquisition():
-    lines = header('2026:07:06', [CRS_BIN_GRID % 1, CRS_PROJECTED % 2], 0)
+    lines = header('2026:07:06', [CRS_BIN_GRID % 1, CRS_PROJECTED % 2], [])
     for i in NODES_I:
         for j in NODES_J:
-            lines.append(','.join(['B6', '0', '1'] + tuple_for(i, j, True)))
+            lines.append(','.join(['B6', '0', '1'] + tuple_for(i, j, True) + ['']))
     return lines + perimeter(True)
 
 
 def processing():
     # Projected CRS first: slot 1 is the map, slot 2 the bin grid.
-    lines = header('2026:07:20', [CRS_PROJECTED % 1, CRS_BIN_GRID % 2], 1)
+    lines = header('2026:07:20', [CRS_PROJECTED % 1, CRS_BIN_GRID % 2], [NODE_STATUS])
     nodes = [(i, j) for i in NODES_I for j in NODES_J]
     for start in range(0, len(nodes), 2):
         pair = nodes[start:start + 2]
-        sets = [value for i, j in pair for value in tuple_for(i, j, False)]
-        # One extension field, a node status, after the position sets.
-        lines.append(','.join(['B6', '0', '1'] + sets + ['OK']))
+        # One extension field, a node status, after each position.
+        sets = [value for i, j in pair for value in tuple_for(i, j, False) + ['OK']]
+        lines.append(','.join(['B6', '0', '1'] + sets))
     return lines + perimeter(False)
 
 
@@ -117,9 +123,9 @@ def legacy():
     # The archive copy carries the four corner nodes only, and its CRS
     # records name the systems without typing them.
     lines = header('2019:05:14', [CRS_UNTYPED % (1, 'Hild West 3D bin grid'),
-                                  CRS_UNTYPED % (2, 'ED50 / UTM zone 31N')], 0)
+                                  CRS_UNTYPED % (2, 'ED50 / UTM zone 31N')], [])
     for i, j in CORNERS:
-        lines.append(','.join(['B6', '0', '1'] + tuple_for(i, j, True)))
+        lines.append(','.join(['B6', '0', '1'] + tuple_for(i, j, True) + ['']))
     return lines + perimeter(True)
 
 

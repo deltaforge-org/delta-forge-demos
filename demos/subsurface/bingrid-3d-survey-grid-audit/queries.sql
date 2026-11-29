@@ -4,8 +4,8 @@
 -- Three P6/11 copies of the Hild West 3D bin grid:
 --
 --   2026-07-06  acquisition   99 nodes, 4 perimeter vertices, bin grid first
---   2026-07-20  processing    99 nodes in 50 records, map first, one
---                             extension field per node record
+--   2026-07-20  processing    99 nodes in 50 records, map first, with the
+--                             extension fields after each
 --   2026-07-21  legacy 2019   the 4 corner nodes, CRS types not stated
 --
 -- The grid: inline 1000 to 1100 and crossline 2000 to 2080, a node every 10
@@ -17,8 +17,8 @@
 --   1. The order of the two coordinate systems is resolved from the header,
 --      not assumed. Assumed, the processing copy puts easting 455000 in the
 --      bin I column, with no error.
---   2. A record may repeat its position set, and the header's extension
---      count is what tells a trailing field apart from another position.
+--   2. A record may repeat its position, which is seven fields: the six
+--      coordinates and the extension fields after them.
 --   3. When the header cannot settle the order, the reader says so.
 --
 -- Every expected value was computed by compute_proofs.py, a second P6/11
@@ -41,8 +41,8 @@ DISCOVER {{zone_name}}.seismic_geodesy.grid_positions
 -- ============================================================================
 -- 99 bin nodes in the acquisition and processing copies alike, even though
 -- the processing copy writes them two to a record: 49 of its node rows are a
--- record's SECOND position set. Its one extension field per record, a node
--- status, is not read as the start of a third.
+-- record's SECOND position set. The node status after each is not read as
+-- the start of the next.
 
 ASSERT ROW_COUNT = 6
 ASSERT VALUE positions = 99 WHERE df_file_name = '2026-07-06_hild_west_3d_acquisition.p611' AND record_type = 'B6'

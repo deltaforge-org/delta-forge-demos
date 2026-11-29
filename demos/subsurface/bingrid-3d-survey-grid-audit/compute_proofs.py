@@ -7,11 +7,11 @@ rather than from the engine's `bingrid.rs`:
     1 is projected and 6 is engineering. A seismic bin grid is an engineering
     CRS; the map is a projected one.
   - H6,1,0,0 names the CRS numbers of the two coordinate tuples in a B6
-    record (fields 7 and 8) and the count of extension fields (field 9).
-    H6,2,0,0 does the same for M6.
-  - B6 coordinates start at field 4, M6 at field 7 (after perimeter, point
-    group, point number and segment method), and a record may repeat its six
-    coordinates before the extension fields.
+    record, in fields 7 and 8. H6,2,0,0 does for the M6 records of a perimeter,
+    in fields 8 and 9, after its name.
+  - A B6 position is seven fields from field 4 on: six coordinates and the
+    extension fields. An M6 one is nine from field 5 on: the point number and
+    the segment method before them. Either may repeat.
 
 Standard library only. Run from this directory:
 
@@ -35,16 +35,17 @@ def num(text):
 def read(path):
     with open(path, encoding='ascii') as handle:
         records = [line.strip().split(',') for line in handle if line.strip()]
-    types, slots, ext = {}, None, {'B6': 0, 'M6': 0}
+    types, slots = {}, {}
     for f in records:
         if f[0] == 'HC' and f[1:4] == ['1', '4', '0'] and f[5] and len(f) > 7 and f[7]:
             types[int(f[5])] = int(f[7])
         if f[0] == 'H6' and f[1:4] == ['1', '0', '0']:
-            slots = (int(f[6]), int(f[7]))
-            ext['B6'] = int(f[8])
+            slots['B6'] = (int(f[6]), int(f[7]))
         if f[0] == 'H6' and f[1:4] == ['2', '0', '0']:
-            ext['M6'] = int(f[8])
-    a, b = types.get(slots[0]), types.get(slots[1])
+            slots['M6'] = (int(f[7]), int(f[8]))
+    # These files have both kinds of position in the same two systems.
+    assert slots['B6'] == slots['M6']
+    a, b = (types.get(crs) for crs in slots['B6'])
     if a == 6 or b == 1:
         grid_first, resolved = True, True
     elif a == 1 or b == 6:
@@ -56,14 +57,14 @@ def read(path):
     for f in records:
         if f[0] not in ('B6', 'M6'):
             continue
-        start = 3 if f[0] == 'B6' else 6
-        body = f[start:len(f) - ext[f[0]]]
-        for s in range(0, len(body) // 6):
-            t = body[s * 6:(s + 1) * 6]
-            first, second = t[:3], t[3:]
+        start, stride, before = (3, 7, 0) if f[0] == 'B6' else (4, 9, 2)
+        assert (len(f) - start) % stride == 0, f
+        for s in range(0, (len(f) - start) // stride):
+            t = f[start + s * stride + before:start + (s + 1) * stride]
+            first, second = t[:3], t[3:6]
             grid, world = (first, second) if grid_first else (second, first)
             rows.append({'record_type': f[0], 'set_index': s,
-                         'point_number': int(f[4]) if f[0] == 'M6' else None,
+                         'point_number': int(f[start + s * stride]) if f[0] == 'M6' else None,
                          'bin_i': num(grid[0]), 'bin_j': num(grid[1]),
                          'easting': num(world[0]), 'northing': num(world[1]),
                          'crs_resolved': resolved})
