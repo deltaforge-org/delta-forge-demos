@@ -71,11 +71,11 @@ DISCOVER {{zone_name}}.petrophysics.wireline_composite
 -- ----------------------------------------------------------------------------
 -- STEP 3: The RP66 V2 re-issue
 -- ----------------------------------------------------------------------------
--- RP66 V2 keeps V1's logical content and widens the envelopes around it: a
--- twelve-byte visible record header where V1 has four, a four-byte trailer
--- V1 does not have, and a six-byte segment header where V1 has four. The
--- revision is recognised from the record itself, by where the 0xFF marker
--- sits after the length field, so it does not depend on the label.
+-- RP66 V2 widened every envelope, tagged the sets with their schema, moved
+-- the well out of ORIGIN into an object of its own and writes frames in
+-- blocks, a channel at a time. The revision is recognised from the record
+-- itself, by where the 0xFF marker and the version after it sit, so it does
+-- not depend on the label.
 -- ----------------------------------------------------------------------------
 
 DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.petrophysics.lwd_reissue_v2;

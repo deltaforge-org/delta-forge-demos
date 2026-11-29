@@ -19,10 +19,10 @@ was taken. The loader resolves all three on the way in, keys on the source \
 file so re-running a delivery is a no-op, and the evaluation at the end \
 finds 280 net pay samples between 3126 and 3220 m, which is the Hugin \
 Formation. A third delivery re-issues the 15/9-F-11 composite in RP66 V2, \
-the revision with wider envelopes that almost no real file uses; it is made \
-from the real V1 file by rewrapping every segment byte for byte, and the \
-demo accepts it only after all 1637 frames match the original channel for \
-channel. The data is Equinor's Volve release as redistributed by the OSDU \
+the revision almost no real file uses, which writes frames in blocks, a \
+channel at a time; it is made from the real V1 file, every sample the same \
+bytes, and the demo accepts it only after all 1637 frames match the original \
+channel for channel. The data is Equinor's Volve release as redistributed by the OSDU \
 Forum; see ATTRIBUTION.md.
 """
 categories = ["subsurface", "energy", "incremental-load"]
@@ -80,8 +80,8 @@ name = "{{zone_name}}.petrophysics.wireline_composite"
 [[demo.data_files]]
 path = "data/landing/reissue/2026-03-13_15_9-F-11_WLC_COMPOSITE_1_V2.dlis"
 format = "dlis"
-description = "The 15/9-F-11 LWD composite re-issued in RP66 V2, made from the real V1 file by rewrapping every segment byte for byte"
-size_bytes = 87044
+description = "The 15/9-F-11 LWD composite re-issued in RP66 V2, made from the real V1 file with every sample the same bytes"
+size_bytes = 49088
 
 [[demo.target_objects]]
 type = "external_table"

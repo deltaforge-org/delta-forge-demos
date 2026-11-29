@@ -42,7 +42,7 @@ terms as well as OSDU's:
 | `dlis-wireline-petrophysics` | `landing/lwd/2026-03-11_15_9-F-9_WLC_COMPOSITE_1.dlis` | `open-test-data/v2019-09-13/1-data/2-wip/volve/Well Logs/15_9-F-9 WLC_COMPOSITE_1.DLIS` |
 | `dlis-wireline-petrophysics` | `landing/lwd/2026-03-11_15_9-F-11_WLC_COMPOSITE_1.dlis` | `open-test-data/v2019-09-13/1-data/2-wip/volve/Well Logs/15_9-F-11 WLC_COMPOSITE_1.DLIS` |
 | `dlis-wireline-petrophysics` | `landing/wireline/2026-03-12_15_9-F-15C_WLC_COMPOSITE_2.dlis` | `open-test-data/v2019-09-13/1-data/2-wip/volve/Well Logs/15_9-F-15 C WLC_COMPOSITE_2.DLIS` |
-| `dlis-wireline-petrophysics` | `landing/reissue/2026-03-13_15_9-F-11_WLC_COMPOSITE_1_V2.dlis` | DERIVED from the 15/9-F-11 composite above by `generate_v2_reissue.py`, which rewraps every logical record segment byte for byte in RP66 V2 envelopes. Same Volve data and licence; no real V2 file exists to ship. |
+| `dlis-wireline-petrophysics` | `landing/reissue/2026-03-13_15_9-F-11_WLC_COMPOSITE_1_V2.dlis` | DERIVED from the 15/9-F-11 composite above by `generate_v2_reissue.py`, which writes its sets and frames as RP66 V2, every sample the same bytes. Same Volve data and licence; no V2 file by another producer was found to ship. |
 | `lis-tape-archive-recovery` | `landing/volve/2026-03-11_15_9-F-4_WLC_COMPOSITE_1.lis` | `open-test-data/v2019-09-13/1-data/2-wip/volve/Well Logs/15_9-F-4 WLC_COMPOSITE_1.LIS` |
 | `segy-2d-survey-index` | `landing/2026-03-11_ST0299-05005_MIG_FIN.segy` | `s3://osdu-seismic-test-data/volve/seismic/st0299/ST0299-05005+MIG_FIN.segy` |
 | `segy-2d-survey-index` | `landing/2026-03-12_ST0299-15010_MIG_FIN.segy` | `s3://osdu-seismic-test-data/volve/seismic/st0299/ST0299-15010+MIG_FIN.segy` |

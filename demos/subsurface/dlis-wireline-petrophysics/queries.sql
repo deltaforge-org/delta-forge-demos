@@ -417,10 +417,11 @@ WHERE well = '15/9-F-15 C'
 -- original by frame number and compared channel by channel.
 --
 -- 1637 frames, every one matched, not one value different in any of the
--- seven columns. The re-issue is 87 KB where the original is 57 KB: every
--- one of its 1649 logical record segments sits in its own twelve-byte visible
--- record header and four-byte trailer. A reader that forgot the trailer would
--- walk four bytes into the next record and lose every frame after the first.
+-- seven columns, from a file laid out quite differently. V1 writes a record
+-- for each frame. V2 writes a block of them, here 25, and in a block every
+-- sample of the first channel comes before the first sample of the second, so
+-- a reader that took the block for a frame would find depths where the gamma
+-- ray is. The re-issue is 49 KB where the original is 57 KB.
 
 ASSERT ROW_COUNT = 1
 ASSERT VALUE reissued_frames = 1637
