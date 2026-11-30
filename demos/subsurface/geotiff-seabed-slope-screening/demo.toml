@@ -1,0 +1,75 @@
+[demo]
+id = "geotiff-seabed-slope-screening"
+name = "Seabed Slope Screening"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """An export cable is to cross a survey area, and where the seabed is steeper than five degrees it cannot be laid. The bathymetry arrives as four GeoTIFF tiles stored four ways: float32 under deflate with the floating point predictor, int16 centimetres under LZW with the difference predictor, Zstandard with a corner nobody surveyed, and an uncompressed BigTIFF. pixels = true reads the values rather than the tags, a row a pixel with the coordinate of its centre, so 16384 soundings make one seabed of 128 by 128 cells with none twice and the 64 unsurveyed ones null. Probes pin a pixel of every tile, which a predictor undone in the wrong order or a tile laid out as a strip would move. Across the seam between the tiles neighbours differ by at most 1.67 m once the datum of the int16 tile is applied, and by 7092 as stored. Slopes are worked out in SQL from each cell's four neighbours: 1011 of 15876 cells are too steep, and they are the sides of a channel. A three band backscatter raster is joined to the soundings on where its pixels are. The files were written with GDAL and every expected value was computed by GDAL and DuckDB."""
+categories = ["subsurface", "energy", "geospatial"]
+tags = [
+    "subsurface",
+    "geotiff",
+    "raster",
+    "pixels",
+    "bathymetry",
+    "compression",
+    "predictor",
+    "bigtiff",
+    "nodata",
+    "slope",
+    "spatial-join",
+    "idempotent",
+    "delta",
+    "advanced",
+]
+difficulty = "advanced"
+estimated_time_minutes = 7
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/landing/2026-05-18_seabed_nw.tif"
+format = "geotiff"
+description = "North west tile, float32, deflate with the floating point predictor, tiled 32 x 32"
+size_bytes = 5251
+
+[[demo.data_files]]
+path = "data/landing/2026-05-18_seabed_ne.tif"
+format = "geotiff"
+description = "North east tile, int16 centimetres above a 400 m datum, LZW with the difference predictor, strips"
+size_bytes = 1371
+
+[[demo.data_files]]
+path = "data/landing/2026-05-18_seabed_sw.tif"
+format = "geotiff"
+description = "South west tile, float32, Zstandard, 64 unsurveyed pixels"
+size_bytes = 3684
+
+[[demo.data_files]]
+path = "data/landing/2026-05-18_seabed_se.tif"
+format = "geotiff"
+description = "South east tile, float32, uncompressed, BigTIFF"
+size_bytes = 16918
+
+[[demo.data_files]]
+path = "data/backscatter/2026-05-18_backscatter_nw.tif"
+format = "geotiff"
+description = "Backscatter over the north west tile, three bands of eight bits"
+size_bytes = 12660
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.cable_route.soundings"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.cable_route.backscatter"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.cable_route.tile_index"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.cable_route.steep_cells"

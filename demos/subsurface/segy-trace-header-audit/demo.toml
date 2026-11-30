@@ -1,0 +1,63 @@
+[demo]
+id = "segy-trace-header-audit"
+name = "Land Seismic Header Audit"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """Three lines of a land vibroseis crew land on three days as field SEG-Y, and a processing contractor audits the headers before accepting them. headers = all makes a column of every field of every trace header, so elevations, datum, weathering velocity, source and receiver statics, sweep, filters and clock are there beside the coordinates, each with its scalar applied: the elevations were written in centimetres and unscaled would be 43 km. The reel option reads the textual header out of EBCDIC and the binary header one value a row, where the datum and the replacement velocity are. One line was cut inside its 301st trace by a transfer that stopped, and on_damage = stop reads the 300 before it where the default refuses the file. Dead channels are identification code 2 in the header, and the demo proves from the samples that 45 traces and 5400 samples of them are zero. A line recorded with a 40 ms delay has its first sample at 40 ms; taken for zero, every reflection of it would be 40 ms shallow. 1068 traces, 128160 samples, 45 shots loaded once. The files were written with segyio and every expected value was computed by segyio and DuckDB."""
+categories = ["subsurface", "energy", "data-quality"]
+tags = [
+    "subsurface",
+    "segy",
+    "seismic",
+    "trace-headers",
+    "reel-headers",
+    "statics",
+    "ebcdic",
+    "damaged-files",
+    "on-damage",
+    "recording-delay",
+    "data-quality",
+    "idempotent",
+    "delta",
+    "advanced",
+]
+difficulty = "advanced"
+estimated_time_minutes = 8
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/landing/2026-02-11_TS-01.sgy"
+format = "segy"
+description = "Line TS-01, 20 shots of 24 channels, 480 traces of 120 samples"
+size_bytes = 349200
+
+[[demo.data_files]]
+path = "data/landing/2026-02-12_TS-02.sgy"
+format = "segy"
+description = "Line TS-02, sent with 20 shots and cut inside its 301st trace"
+size_bytes = 219940
+
+[[demo.data_files]]
+path = "data/landing/2026-02-13_TS-03.sgy"
+format = "segy"
+description = "Line TS-03, 12 shots, recorded with a delay of 40 ms"
+size_bytes = 210960
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.land_seismic.trace_headers"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.land_seismic.reel_headers"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.land_seismic.samples"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.land_seismic.shot_qc"

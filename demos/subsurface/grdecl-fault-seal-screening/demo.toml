@@ -1,0 +1,41 @@
+[demo]
+id = "grdecl-fault-seal-screening"
+name = "Fault Seal Screening"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A fault block has two sands with a shale between them, and whether the fault leaks depends on what it has put against what. That is in the geometry of the grid and nowhere else, because the properties are the same on both sides. corners = true reads the corner points of a GRDECL grid, eight to a cell out of COORD and ZCORN together, and include_inactive keeps the cells ACTNUM switches off, because a fault does not care. From 288 cells the demo finds the fault in SQL, after the sixth column, with a throw of 14 m at every one of 24 pairs, and then what is face to face: the lower sand in the west and the upper in the east, by 6 m in all eight rows, 4800 square metres of sand against sand. One cell is pinned corner by corner, and the rock volume of each layer worked out from the corners is what xtgeo says it is. The grid was written with xtgeo and every expected value was computed by xtgeo and DuckDB."""
+categories = ["subsurface", "energy", "reservoir-modelling"]
+tags = [
+    "subsurface",
+    "grdecl",
+    "corner-point",
+    "reservoir-model",
+    "geometry",
+    "faults",
+    "fault-seal",
+    "arrays",
+    "self-join",
+    "idempotent",
+    "delta",
+    "advanced",
+]
+difficulty = "advanced"
+estimated_time_minutes = 6
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/model/fault_block.grdecl"
+format = "grdecl"
+description = "Corner-point grid of 12 x 8 x 3 cells with a fault, ACTNUM, porosity and permeability"
+size_bytes = 26571
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.fault_seal.cells"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.fault_seal.fault_pairs"

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="ldarx" x1="0" y1="80" x2="80" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fef08a"/>
+      <stop offset="1" stop-color="#92400e"/>
+    </linearGradient>
+  </defs>
+  <!-- A log strip with a tear across it. -->
+  <path d="M22 10h30v26l-5 5 4 4-6 5 3 5H22z" fill="url(#ldarx)" opacity=".22" stroke="url(#ldarx)" stroke-width="1.5"/>
+  <path d="M22 70h30V60l-5-4-6 6-5-5-6 5-8-4z" fill="url(#ldarx)" opacity=".35" stroke="url(#ldarx)" stroke-width="1.5"/>
+  <!-- The curve that goes on after it. -->
+  <path d="M34 14c8 5-6 9 2 14s-5 8 1 13" stroke="url(#ldarx)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M36 62c5 2-2 4 1 7" stroke="url(#ldarx)" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Remarks in the margin. -->
+  <path d="M58 18h12M58 24h9M58 30h12M58 36h6" stroke="url(#ldarx)" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+  <circle cx="63" cy="56" r="7" fill="url(#ldarx)" opacity=".3" stroke="url(#ldarx)" stroke-width="1.4"/>
+  <path d="M60 56l2.4 2.6L66.5 53" stroke="url(#ldarx)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

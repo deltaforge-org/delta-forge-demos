@@ -1,0 +1,61 @@
+[demo]
+id = "lis-run-record-forensics"
+name = "Logging Run Forensics"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A neutron log is being argued about and the only witness is the tape, of which there are two copies: one read whole and one from a drive that gave up in the middle. The tape is LIS-79, whose curves are only one kind of record. layout picks the main pass or the repeat section, records reads the well site data, the tool string and the remarks, values reads every value of every layout, and on_damage reads the damaged copy as far as it goes, 120 of 180 frames that agree to the last bit. The tool string table gives the neutron tool the status DISA and the pass has a neutron curve all the same; the curve is missing for four frames where a remark says the pad stuck; and the repeat gamma is 0.5 API above the main pass at all 60 depths they share, which is a calibration and not noise. Every expected value was computed by dlisio and DuckDB from the files the demo ships."""
+categories = ["subsurface", "energy", "data-quality"]
+tags = [
+    "subsurface",
+    "lis",
+    "lis-79",
+    "well-logs",
+    "tape",
+    "records",
+    "layouts",
+    "tool-string",
+    "damaged-files",
+    "on-damage",
+    "data-quality",
+    "idempotent",
+    "delta",
+    "advanced",
+]
+difficulty = "advanced"
+estimated_time_minutes = 7
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/landing/2026-03-09_norddemo4_run2.lis"
+format = "lis"
+description = "The run: well site data, tool string, two remarks, a main pass of 180 frames and a repeat of 60"
+size_bytes = 4823
+
+[[demo.data_files]]
+path = "data/landing/2026-03-10_norddemo4_run2_copy.lis"
+format = "lis"
+description = "The same tape as far as a failing drive read it, 120 whole frames of the main pass"
+size_bytes = 3115
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.run_forensics.main_pass"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.run_forensics.repeat_pass"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.run_forensics.tape_records"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.run_forensics.all_values"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.run_forensics.run_evidence"

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="wrlcx" x1="0" y1="80" x2="80" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fca5a5"/>
+      <stop offset="1" stop-color="#7c2d12"/>
+    </linearGradient>
+  </defs>
+  <!-- A derrick. -->
+  <path d="M18 68L30 16h6l12 52" stroke="url(#wrlcx)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M27 30h12M24 43h18M21 56h24M27 30l15 13M39 30L24 43M24 43l21 13M42 43L21 56" stroke="url(#wrlcx)" stroke-width="1.1" opacity=".7"/>
+  <rect x="28" y="10" width="10" height="6" rx="1" fill="url(#wrlcx)" opacity=".6"/>
+  <!-- The stream of curves leaving it. -->
+  <path d="M52 24c5-4 8 4 13 0s4-2 7 0" stroke="url(#wrlcx)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M52 36c5-4 8 4 13 0s4-2 7 0" stroke="url(#wrlcx)" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+  <path d="M52 48c5-4 8 4 13 0s4-2 7 0" stroke="url(#wrlcx)" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+  <!-- Text inside an element. -->
+  <path d="M56 58l-5 5 5 5M68 58l5 5-5 5" stroke="url(#wrlcx)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

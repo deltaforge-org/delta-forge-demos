@@ -1,0 +1,79 @@
+[demo]
+id = "eclipse-vendor-output-crosscheck"
+name = "Simulator Output Crosscheck"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A reservoir team changes simulators and runs one model on the old one, on the new one and through a converter, and the restart output arrives three ways: a unified big-endian binary file, the same as formatted text, and one little-endian file for each report step. They should be one answer and the demo asserts that they are: 1500 cells by four steps by three properties, 18000 elements of the text and 18000 of the little-endian files against the binary, and not one that differs. A file a step has no SEQNUM to say which step it is, so the step is the number in its name and df_file_name is part of the join. Names, dates, doubles and logicals come out of the text as they do out of the binary, pressure falls step by step to 276.2553, and gas comes out of solution in 315 cells. The files were written with resfo, the little-endian ones by turning the bytes of its words, and every expected value was computed by resfo and DuckDB."""
+categories = ["subsurface", "energy", "data-quality"]
+tags = [
+    "subsurface",
+    "eclipse",
+    "reservoir-simulation",
+    "restart",
+    "formatted-output",
+    "byte-order",
+    "little-endian",
+    "cross-validation",
+    "data-quality",
+    "idempotent",
+    "delta",
+    "advanced",
+]
+difficulty = "advanced"
+estimated_time_minutes = 6
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/unified/BRAGE_A.UNRST"
+format = "eclipse"
+description = "Unified restart file, big-endian binary, four report steps of 1500 cells"
+size_bytes = 75104
+
+[[demo.data_files]]
+path = "data/formatted/BRAGE_A.FUNRST"
+format = "eclipse"
+description = "The same restart output as formatted text"
+size_bytes = 321504
+
+[[demo.data_files]]
+path = "data/numbered/BRAGE_A.X0000"
+format = "eclipse"
+description = "Report step 0 as a file of its own, little-endian"
+size_bytes = 18740
+
+[[demo.data_files]]
+path = "data/numbered/BRAGE_A.X0010"
+format = "eclipse"
+description = "Report step 10 as a file of its own, little-endian"
+size_bytes = 18740
+
+[[demo.data_files]]
+path = "data/numbered/BRAGE_A.X0020"
+format = "eclipse"
+description = "Report step 20 as a file of its own, little-endian"
+size_bytes = 18740
+
+[[demo.data_files]]
+path = "data/numbered/BRAGE_A.X0030"
+format = "eclipse"
+description = "Report step 30 as a file of its own, little-endian"
+size_bytes = 18740
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.simulator_output.unified"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.simulator_output.formatted"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.simulator_output.numbered"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.simulator_output.cell_state"

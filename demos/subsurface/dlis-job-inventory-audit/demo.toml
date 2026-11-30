@@ -1,0 +1,70 @@
+[demo]
+id = "dlis-job-inventory-audit"
+name = "Wireline Job Inventory Audit"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A logging contractor delivers a job as one DLIS file per well, and one file is several: a logical file for every pass and in each a frame for every sampling rate. Two jobs arrive for the Kvitebjorn Vest wells, one with three passes and one whose transfer stopped at two thirds of the file, and they are audited before anyone interprets a curve. Reading the first logical file and calling it the delivery finds 400 of 2560 frames and no error, which is what the audit exists for. The inventory lists four logical files with their frames, channels and records and says which file is damaged and where; the metadata sets give the well, run, mud density, tool serial number, zone and remark of each pass without a frame being read; frame and logical_file choose one pass; waveforms stay arrays of sixteen; and values reads every value of every frame of every pass, 46399 of them, so the cased hole pass nobody registered is still there. The repeat pass reads the same gamma ray as the main pass at all 150 depths and a density out of specification at 143, so it is the density tool and not the cable. on_damage reads the cut file up to the damage: all 320 depths of its curves and 527 of 960 waveforms, which is what dlisio indexes. The files were written with dliswriter and every expected value was computed by dlisio and DuckDB."""
+categories = ["subsurface", "energy", "data-quality"]
+tags = [
+    "subsurface",
+    "dlis",
+    "rp66",
+    "well-logs",
+    "logical-files",
+    "metadata",
+    "inventory",
+    "waveforms",
+    "arrays",
+    "damaged-files",
+    "on-damage",
+    "data-quality",
+    "idempotent",
+    "delta",
+    "advanced",
+]
+difficulty = "advanced"
+estimated_time_minutes = 8
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/landing/2026-04-05_34_11-A-7.dlis"
+format = "dlis"
+description = "Three logical files, main, repeat and cased hole, each with a frame of five curves and one of waveforms"
+size_bytes = 162342
+
+[[demo.data_files]]
+path = "data/landing/2026-04-09_34_11-A-9.dlis"
+format = "dlis"
+description = "One logical file, cut short by a transfer that stopped in the waveforms"
+size_bytes = 53580
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.wireline_jobs.job_inventory"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.wireline_jobs.job_metadata"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.wireline_jobs.main_pass"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.wireline_jobs.repeat_pass"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.wireline_jobs.waveforms"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.wireline_jobs.all_values"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.wireline_jobs.job_audit"

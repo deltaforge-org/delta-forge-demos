@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="gfssx" x1="0" y1="80" x2="80" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fca5a5"/>
+      <stop offset="1" stop-color="#365314"/>
+    </linearGradient>
+  </defs>
+  <!-- Layers broken by a fault. -->
+  <path d="M8 24l30 6v10L8 34z" fill="url(#gfssx)" opacity=".5"/>
+  <path d="M8 34l30 6v6L8 40z" fill="url(#gfssx)" opacity=".18"/>
+  <path d="M8 40l30 6v12L8 52z" fill="url(#gfssx)" opacity=".5"/>
+  <path d="M44 44l28 6v10l-28-6z" fill="url(#gfssx)" opacity=".5"/>
+  <path d="M44 54l28 6v6l-28-6z" fill="url(#gfssx)" opacity=".18"/>
+  <path d="M8 24l30 6M8 34l30 6M8 40l30 6M8 52l30 6M44 44l28 6M44 54l28 6M44 60l28 6" stroke="url(#gfssx)" stroke-width="1.3"/>
+  <!-- The fault, and the window through it. -->
+  <path d="M37 12l8 58" stroke="url(#gfssx)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M30 50h18M44 46l5 4-5 4" stroke="url(#gfssx)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

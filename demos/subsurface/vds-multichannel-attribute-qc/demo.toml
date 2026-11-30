@@ -1,0 +1,60 @@
+[demo]
+id = "vds-multichannel-attribute-qc"
+name = "Seismic Attribute Channel QC"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A processing contractor delivers a stack to OSDU as one VDS, and one VDS is three volumes over the same geometry: the amplitudes, the fold behind every one of them, and a flag for each trace. A reader that opens the file and reads a volume has read the first and has not been told there are two more. The channel option reads each: float32 amplitudes with a declared no-value, eight bit fold without one, and a per-trace flag that is not a sample at all. The QC joins the three and finds they tell one story, no amplitude and no fold at any sample of the 48 traces under a platform and 33600 amplitudes with fold 625150 everywhere else, with probes pinned in both volumes at four depths. A second VDS has four axes: prestack gathers, where the offset is a column beside the inline and the crossline, the RMS falls from 21.5 to 13.3 over it and one gather is asserted value by value. The files were written with OpenVDS, the format's reference implementation, and every expected value was computed by OpenVDS and DuckDB."""
+categories = ["subsurface", "energy", "data-quality"]
+tags = [
+    "subsurface",
+    "vds",
+    "osdu",
+    "seismic",
+    "multi-channel",
+    "fold",
+    "prestack",
+    "gathers",
+    "no-value",
+    "data-quality",
+    "idempotent",
+    "delta",
+    "advanced",
+]
+difficulty = "advanced"
+estimated_time_minutes = 7
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/stack/2026-07-02_hild_stack.vds"
+format = "vds"
+description = "A stack of 24 by 30 traces of 50 samples in three channels: amplitude, fold and a flag for each trace"
+size_bytes = 91524
+
+[[demo.data_files]]
+path = "data/gathers/2026-07-03_hild_gathers.vds"
+format = "vds"
+description = "Prestack gathers, four axes: 10 inlines, 8 crosslines, 4 offsets, 40 samples"
+size_bytes = 69119
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.attribute_qc.amplitudes"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.attribute_qc.fold"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.attribute_qc.live_flags"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.attribute_qc.gathers"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.attribute_qc.trace_qc"

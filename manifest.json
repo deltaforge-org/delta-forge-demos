@@ -773,6 +773,72 @@
       ]
     },
     {
+      "id": "dlis-job-inventory-audit",
+      "path": "demos/subsurface/dlis-job-inventory-audit",
+      "iconPath": "icons/dlis-job-inventory-audit.svg",
+      "name": "Wireline Job Inventory Audit",
+      "summary": "A logging contractor delivers a job as one DLIS file per well, and one file is several: a logical file for every pass and in each a frame for every sampling rate. Two jobs arrive for the Kvitebjorn Vest wells, one with three passes and one whose transfer stopped at two thirds of the file, and they are audited before anyone interprets a curve. Reading the first logical file and calling it the delivery finds 400 of 2560 frames and no error, which is what the audit exists for. The inventory lists four logical files with their frames, channels and records and says which file is damaged and where; the metadata sets give the well, run, mud density, tool serial number, zone and remark of each pass without a frame being read; frame and logical_file choose one pass; waveforms stay arrays of sixteen; and values reads every value of every frame of every pass, 46399 of them, so the cased hole pass nobody registered is still there. The repeat pass reads the same gamma ray as the main pass at all 150 depths and a density out of specification at 143, so it is the density tool and not the cable. on_damage reads the cut file up to the damage: all 320 depths of its curves and 527 of 960 waveforms, which is what dlisio indexes. The files were written with dliswriter and every expected value was computed by dlisio and DuckDB.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "data-quality"
+      ],
+      "tags": [
+        "subsurface",
+        "dlis",
+        "rp66",
+        "well-logs",
+        "logical-files",
+        "metadata",
+        "inventory",
+        "waveforms",
+        "arrays",
+        "damaged-files",
+        "on-damage",
+        "data-quality",
+        "idempotent",
+        "delta",
+        "advanced"
+      ],
+      "difficulty": "advanced",
+      "estimatedTimeMinutes": 8,
+      "dataSizeBytes": 215922,
+      "fileCount": 2,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-30T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.wireline_jobs.job_inventory"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.wireline_jobs.job_metadata"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.wireline_jobs.main_pass"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.wireline_jobs.repeat_pass"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.wireline_jobs.waveforms"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.wireline_jobs.all_values"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.wireline_jobs.job_audit"
+        }
+      ]
+    },
+    {
       "id": "chart-gallery",
       "path": "demos/chart",
       "iconPath": "icons/chart-gallery.svg",
@@ -5680,6 +5746,57 @@
       ]
     },
     {
+      "id": "eclipse-vendor-output-crosscheck",
+      "path": "demos/subsurface/eclipse-vendor-output-crosscheck",
+      "iconPath": "icons/eclipse-vendor-output-crosscheck.svg",
+      "name": "Simulator Output Crosscheck",
+      "summary": "A reservoir team changes simulators and runs one model on the old one, on the new one and through a converter, and the restart output arrives three ways: a unified big-endian binary file, the same as formatted text, and one little-endian file for each report step. They should be one answer and the demo asserts that they are: 1500 cells by four steps by three properties, 18000 elements of the text and 18000 of the little-endian files against the binary, and not one that differs. A file a step has no SEQNUM to say which step it is, so the step is the number in its name and df_file_name is part of the join. Names, dates, doubles and logicals come out of the text as they do out of the binary, pressure falls step by step to 276.2553, and gas comes out of solution in 315 cells. The files were written with resfo, the little-endian ones by turning the bytes of its words, and every expected value was computed by resfo and DuckDB.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "data-quality"
+      ],
+      "tags": [
+        "subsurface",
+        "eclipse",
+        "reservoir-simulation",
+        "restart",
+        "formatted-output",
+        "byte-order",
+        "little-endian",
+        "cross-validation",
+        "data-quality",
+        "idempotent",
+        "delta",
+        "advanced"
+      ],
+      "difficulty": "advanced",
+      "estimatedTimeMinutes": 6,
+      "dataSizeBytes": 471568,
+      "fileCount": 6,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-30T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.simulator_output.unified"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.simulator_output.formatted"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.simulator_output.numbered"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.simulator_output.cell_state"
+        }
+      ]
+    },
+    {
       "id": "edi-850-purchase-orders-aliased",
       "path": "demos/edi/850-purchase-orders-aliased",
       "iconPath": "icons/edi-850-purchase-orders-aliased.svg",
@@ -6809,6 +6926,53 @@
       ]
     },
     {
+      "id": "geojson-vessel-track-sequences",
+      "path": "demos/subsurface/geojson-vessel-track-sequences",
+      "iconPath": "icons/geojson-vessel-track-sequences.svg",
+      "name": "Survey Fleet Track Feeds",
+      "summary": "Four vessels work a seismic survey and a tracking service publishes where they are as GeoJSON that is never finished, a feature to a line with no collection around it. One day is newline-delimited and the next has the record separators of RFC 8142, and one table reads both: 168 position reports and four sail lines. A guard vessel lost its fix four times, and a report without a fix is a feature whose geometry is null, kept as a row because that it was not known where the vessel was is the most important thing about it. Vessel names carry a Scandinavian letter and quotation marks, a line of twenty points stays one value, and the reports are joined to the sail lines on the vessel and the day in the file name. The files were written with GDAL and every expected value was computed by GDAL and DuckDB.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "geospatial"
+      ],
+      "tags": [
+        "subsurface",
+        "geojson",
+        "geojsonseq",
+        "ndjson",
+        "rfc8142",
+        "vessel-tracking",
+        "null-geometry",
+        "geospatial",
+        "unicode",
+        "idempotent",
+        "delta",
+        "intermediate"
+      ],
+      "difficulty": "intermediate",
+      "estimatedTimeMinutes": 5,
+      "dataSizeBytes": 35382,
+      "fileCount": 4,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-30T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.fleet_tracking.positions"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.fleet_tracking.sail_lines"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.fleet_tracking.fleet_log"
+        }
+      ]
+    },
+    {
       "id": "geotiff-raster-catalog",
       "path": "demos/subsurface/geotiff-raster-catalog",
       "iconPath": "icons/geotiff-raster-catalog.svg",
@@ -6851,6 +7015,102 @@
         {
           "objectType": "delta_table",
           "name": "{{zone_name}}.raster_survey.raster_catalog"
+        }
+      ]
+    },
+    {
+      "id": "geotiff-seabed-slope-screening",
+      "path": "demos/subsurface/geotiff-seabed-slope-screening",
+      "iconPath": "icons/geotiff-seabed-slope-screening.svg",
+      "name": "Seabed Slope Screening",
+      "summary": "An export cable is to cross a survey area, and where the seabed is steeper than five degrees it cannot be laid. The bathymetry arrives as four GeoTIFF tiles stored four ways: float32 under deflate with the floating point predictor, int16 centimetres under LZW with the difference predictor, Zstandard with a corner nobody surveyed, and an uncompressed BigTIFF. pixels = true reads the values rather than the tags, a row a pixel with the coordinate of its centre, so 16384 soundings make one seabed of 128 by 128 cells with none twice and the 64 unsurveyed ones null. Probes pin a pixel of every tile, which a predictor undone in the wrong order or a tile laid out as a strip would move. Across the seam between the tiles neighbours differ by at most 1.67 m once the datum of the int16 tile is applied, and by 7092 as stored. Slopes are worked out in SQL from each cell's four neighbours: 1011 of 15876 cells are too steep, and they are the sides of a channel. A three band backscatter raster is joined to the soundings on where its pixels are. The files were written with GDAL and every expected value was computed by GDAL and DuckDB.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "geospatial"
+      ],
+      "tags": [
+        "subsurface",
+        "geotiff",
+        "raster",
+        "pixels",
+        "bathymetry",
+        "compression",
+        "predictor",
+        "bigtiff",
+        "nodata",
+        "slope",
+        "spatial-join",
+        "idempotent",
+        "delta",
+        "advanced"
+      ],
+      "difficulty": "advanced",
+      "estimatedTimeMinutes": 7,
+      "dataSizeBytes": 39884,
+      "fileCount": 5,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-30T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.cable_route.soundings"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.cable_route.backscatter"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.cable_route.tile_index"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.cable_route.steep_cells"
+        }
+      ]
+    },
+    {
+      "id": "grdecl-fault-seal-screening",
+      "path": "demos/subsurface/grdecl-fault-seal-screening",
+      "iconPath": "icons/grdecl-fault-seal-screening.svg",
+      "name": "Fault Seal Screening",
+      "summary": "A fault block has two sands with a shale between them, and whether the fault leaks depends on what it has put against what. That is in the geometry of the grid and nowhere else, because the properties are the same on both sides. corners = true reads the corner points of a GRDECL grid, eight to a cell out of COORD and ZCORN together, and include_inactive keeps the cells ACTNUM switches off, because a fault does not care. From 288 cells the demo finds the fault in SQL, after the sixth column, with a throw of 14 m at every one of 24 pairs, and then what is face to face: the lower sand in the west and the upper in the east, by 6 m in all eight rows, 4800 square metres of sand against sand. One cell is pinned corner by corner, and the rock volume of each layer worked out from the corners is what xtgeo says it is. The grid was written with xtgeo and every expected value was computed by xtgeo and DuckDB.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "reservoir-modelling"
+      ],
+      "tags": [
+        "subsurface",
+        "grdecl",
+        "corner-point",
+        "reservoir-model",
+        "geometry",
+        "faults",
+        "fault-seal",
+        "arrays",
+        "self-join",
+        "idempotent",
+        "delta",
+        "advanced"
+      ],
+      "difficulty": "advanced",
+      "estimatedTimeMinutes": 6,
+      "dataSizeBytes": 26571,
+      "fileCount": 1,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-30T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.fault_seal.cells"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.fault_seal.fault_pairs"
         }
       ]
     },
@@ -9974,6 +10234,60 @@
       ]
     },
     {
+      "id": "las-damaged-archive-rescue",
+      "path": "demos/subsurface/las-damaged-archive-rescue",
+      "iconPath": "icons/las-damaged-archive-rescue.svg",
+      "name": "Damaged Log Archive Rescue",
+      "summary": "A licence changes hands and its log archive comes with it on whatever the last owner had: a ZIP of three wells with an inventory beside them, one file compressed on its own, a copy off a diskette with two lines damaged and a copy off a tape that lost one. Six LAS 2.0 wells in Windows-1251, 1215 steps written and 1212 that can be read. LAS cannot say what its text is in, so read as anything else every well is called something it is not called; the encoding option reads the names, the contractors and the remarks as written. file_extension lists the ZIP, the inventory inside it is not taken for a log, and archive_member says which file of it a step is from. on_damage skips the damaged steps or stops at the first, and the demo asserts both: 149 and 40 steps of one well, 59 and 30 of another. The trap is the lost line. A wrapped file has three lines to a step, and a reader that counts fields takes the next step's first line for the one that is gone, after which every reading of the well is in the wrong curve with no error; the demo pins the readings on both sides of it. header_lines reads the headers a row per line, so the mud weights and the warnings come out of the remarks, where no curve or parameter carries them. Every expected value was computed by lasio and DuckDB from the files the demo ships.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "data-quality"
+      ],
+      "tags": [
+        "subsurface",
+        "las",
+        "well-logs",
+        "damaged-files",
+        "on-damage",
+        "encoding",
+        "windows-1251",
+        "zip",
+        "gzip",
+        "wrapped",
+        "header-lines",
+        "data-quality",
+        "idempotent",
+        "delta",
+        "advanced"
+      ],
+      "difficulty": "advanced",
+      "estimatedTimeMinutes": 7,
+      "dataSizeBytes": 26708,
+      "fileCount": 4,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-30T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.log_rescue.log_rows"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.log_rescue.log_rows_stop"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.log_rescue.header_lines"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.log_rescue.rescued_logs"
+        }
+      ]
+    },
+    {
       "id": "json-country-factbook",
       "path": "demos/json/country-factbook",
       "iconPath": "icons/json-country-factbook.svg",
@@ -10227,6 +10541,63 @@
         {
           "objectType": "delta_table",
           "name": "{{zone_name}}.log_library.log_library"
+        }
+      ]
+    },
+    {
+      "id": "lis-run-record-forensics",
+      "path": "demos/subsurface/lis-run-record-forensics",
+      "iconPath": "icons/lis-run-record-forensics.svg",
+      "name": "Logging Run Forensics",
+      "summary": "A neutron log is being argued about and the only witness is the tape, of which there are two copies: one read whole and one from a drive that gave up in the middle. The tape is LIS-79, whose curves are only one kind of record. layout picks the main pass or the repeat section, records reads the well site data, the tool string and the remarks, values reads every value of every layout, and on_damage reads the damaged copy as far as it goes, 120 of 180 frames that agree to the last bit. The tool string table gives the neutron tool the status DISA and the pass has a neutron curve all the same; the curve is missing for four frames where a remark says the pad stuck; and the repeat gamma is 0.5 API above the main pass at all 60 depths they share, which is a calibration and not noise. Every expected value was computed by dlisio and DuckDB from the files the demo ships.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "data-quality"
+      ],
+      "tags": [
+        "subsurface",
+        "lis",
+        "lis-79",
+        "well-logs",
+        "tape",
+        "records",
+        "layouts",
+        "tool-string",
+        "damaged-files",
+        "on-damage",
+        "data-quality",
+        "idempotent",
+        "delta",
+        "advanced"
+      ],
+      "difficulty": "advanced",
+      "estimatedTimeMinutes": 7,
+      "dataSizeBytes": 7938,
+      "fileCount": 2,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-30T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.run_forensics.main_pass"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.run_forensics.repeat_pass"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.run_forensics.tape_records"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.run_forensics.all_values"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.run_forensics.run_evidence"
         }
       ]
     },
@@ -11158,6 +11529,53 @@
       ]
     },
     {
+      "id": "resqml-property-array-handover",
+      "path": "demos/subsurface/resqml-property-array-handover",
+      "iconPath": "icons/resqml-property-array-handover.svg",
+      "name": "Sector Model Property Handover",
+      "summary": "A partner hands over a sector model as RESQML, and RESQML is two files: an .epc that says what there is and an HDF5 that has the numbers. Where the catalog demo lists what the HDF5 is needed for, this one reads it: arrays = true follows every external array of every object into the file beside the package and gives an element a row with its place along each axis. Porosity, permeability, net to gross and an integer facies over 240 cells, and the fourteen points where the wells found its top. A cell is pinned in all four properties, which axes taken in another order would not give. One porosity is a NaN, a number like any other in HDF5 until somebody averages it, and it is found, counted and left out. The net cells have 265130 cubic metres of pores. The files were written with resqpy and every expected value was computed by resqpy, HDF5 and DuckDB.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "reservoir-modelling"
+      ],
+      "tags": [
+        "subsurface",
+        "resqml",
+        "hdf5",
+        "reservoir-model",
+        "property-arrays",
+        "arrays",
+        "nan-handling",
+        "point-set",
+        "data-quality",
+        "idempotent",
+        "delta",
+        "advanced"
+      ],
+      "difficulty": "advanced",
+      "estimatedTimeMinutes": 6,
+      "dataSizeBytes": 59933,
+      "fileCount": 2,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-30T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.sector_model.model_parts"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.sector_model.model_arrays"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.sector_model.cell_model"
+        }
+      ]
+    },
+    {
       "id": "rmswell-blocked-well-handover",
       "path": "demos/subsurface/rmswell-blocked-well-handover",
       "iconPath": "icons/rmswell-blocked-well-handover.svg",
@@ -11398,6 +11816,59 @@
       ]
     },
     {
+      "id": "segy-trace-header-audit",
+      "path": "demos/subsurface/segy-trace-header-audit",
+      "iconPath": "icons/segy-trace-header-audit.svg",
+      "name": "Land Seismic Header Audit",
+      "summary": "Three lines of a land vibroseis crew land on three days as field SEG-Y, and a processing contractor audits the headers before accepting them. headers = all makes a column of every field of every trace header, so elevations, datum, weathering velocity, source and receiver statics, sweep, filters and clock are there beside the coordinates, each with its scalar applied: the elevations were written in centimetres and unscaled would be 43 km. The reel option reads the textual header out of EBCDIC and the binary header one value a row, where the datum and the replacement velocity are. One line was cut inside its 301st trace by a transfer that stopped, and on_damage = stop reads the 300 before it where the default refuses the file. Dead channels are identification code 2 in the header, and the demo proves from the samples that 45 traces and 5400 samples of them are zero. A line recorded with a 40 ms delay has its first sample at 40 ms; taken for zero, every reflection of it would be 40 ms shallow. 1068 traces, 128160 samples, 45 shots loaded once. The files were written with segyio and every expected value was computed by segyio and DuckDB.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "data-quality"
+      ],
+      "tags": [
+        "subsurface",
+        "segy",
+        "seismic",
+        "trace-headers",
+        "reel-headers",
+        "statics",
+        "ebcdic",
+        "damaged-files",
+        "on-damage",
+        "recording-delay",
+        "data-quality",
+        "idempotent",
+        "delta",
+        "advanced"
+      ],
+      "difficulty": "advanced",
+      "estimatedTimeMinutes": 8,
+      "dataSizeBytes": 780100,
+      "fileCount": 3,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-30T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.land_seismic.trace_headers"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.land_seismic.reel_headers"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.land_seismic.samples"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.land_seismic.shot_qc"
+        }
+      ]
+    },
+    {
       "id": "sgz-compressed-cube-fidelity",
       "path": "demos/subsurface/sgz-compressed-cube-fidelity",
       "iconPath": "icons/sgz-compressed-cube-fidelity.svg",
@@ -11500,6 +11971,59 @@
       ]
     },
     {
+      "id": "shapefile-zipped-licence-delivery",
+      "path": "demos/subsurface/shapefile-zipped-licence-delivery",
+      "iconPath": "icons/shapefile-zipped-licence-delivery.svg",
+      "name": "Zipped Licence Delivery",
+      "summary": "A licensing authority publishes its map as one ZIP with two shapefiles in a folder inside it, and nobody unpacks it first: the layer option picks the licences or the pipelines. Four things decide whether the load is right. The licences are Windows-1251 and the pipelines UTF-8, each said by a .cpg of its own, so two of the four holders and all nine pipeline names are Cyrillic as written. Two licences were withdrawn the way dBASE withdraws a record, by marking it deleted, with their shapes left in the .shp: 24 shapes are 22 licences. A licence with a producing field cut out of it is one polygon of two rings, and one in two places is a multipolygon, told apart by the direction of the rings alone; their well-known binary is pinned to the byte. include_geometry = false reads the register without the map. The archive was written with GDAL and every expected value was computed by GDAL, GEOS and DuckDB.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "geospatial"
+      ],
+      "tags": [
+        "subsurface",
+        "shapefile",
+        "zip",
+        "layers",
+        "encoding",
+        "windows-1251",
+        "deleted-records",
+        "polygons",
+        "holes",
+        "licences",
+        "geospatial",
+        "idempotent",
+        "delta",
+        "intermediate"
+      ],
+      "difficulty": "intermediate",
+      "estimatedTimeMinutes": 5,
+      "dataSizeBytes": 3521,
+      "fileCount": 1,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-30T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.licence_delivery.licences"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.licence_delivery.licence_register"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.licence_delivery.pipelines"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.licence_delivery.licence_map"
+        }
+      ]
+    },
+    {
       "id": "ukooa-survey-navigation",
       "path": "demos/subsurface/ukooa-survey-navigation",
       "iconPath": "icons/ukooa-survey-navigation.svg",
@@ -11544,6 +12068,62 @@
         {
           "objectType": "delta_table",
           "name": "{{zone_name}}.survey_navigation.shot_point_index"
+        }
+      ]
+    },
+    {
+      "id": "vds-multichannel-attribute-qc",
+      "path": "demos/subsurface/vds-multichannel-attribute-qc",
+      "iconPath": "icons/vds-multichannel-attribute-qc.svg",
+      "name": "Seismic Attribute Channel QC",
+      "summary": "A processing contractor delivers a stack to OSDU as one VDS, and one VDS is three volumes over the same geometry: the amplitudes, the fold behind every one of them, and a flag for each trace. A reader that opens the file and reads a volume has read the first and has not been told there are two more. The channel option reads each: float32 amplitudes with a declared no-value, eight bit fold without one, and a per-trace flag that is not a sample at all. The QC joins the three and finds they tell one story, no amplitude and no fold at any sample of the 48 traces under a platform and 33600 amplitudes with fold 625150 everywhere else, with probes pinned in both volumes at four depths. A second VDS has four axes: prestack gathers, where the offset is a column beside the inline and the crossline, the RMS falls from 21.5 to 13.3 over it and one gather is asserted value by value. The files were written with OpenVDS, the format's reference implementation, and every expected value was computed by OpenVDS and DuckDB.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "data-quality"
+      ],
+      "tags": [
+        "subsurface",
+        "vds",
+        "osdu",
+        "seismic",
+        "multi-channel",
+        "fold",
+        "prestack",
+        "gathers",
+        "no-value",
+        "data-quality",
+        "idempotent",
+        "delta",
+        "advanced"
+      ],
+      "difficulty": "advanced",
+      "estimatedTimeMinutes": 7,
+      "dataSizeBytes": 160643,
+      "fileCount": 2,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-30T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.attribute_qc.amplitudes"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.attribute_qc.fold"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.attribute_qc.live_flags"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.attribute_qc.gathers"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.attribute_qc.trace_qc"
         }
       ]
     },
@@ -11637,6 +12217,55 @@
         {
           "objectType": "delta_table",
           "name": "{{zone_name}}.drilling.survey_stations"
+        }
+      ]
+    },
+    {
+      "id": "witsml-realtime-log-curves",
+      "path": "demos/subsurface/witsml-realtime-log-curves",
+      "iconPath": "icons/witsml-realtime-log-curves.svg",
+      "name": "Realtime Drilling Log Feeds",
+      "summary": "Three rigs stream their drilling mechanics to the operations centre and each contractor speaks another version of WITSML: 1.3.1.1, 1.4.1.1 and 2.1, 420 steps and 419 that arrived whole. WITSML is XML, and a log is the one object that cannot be read as XML, because its measurements are text inside an element, separated by a comma, by whatever the log says or as JSON. log_data = true reads them as a column per curve. The 1.4.1.1 feed is the trap: it declares its curves with the depth last and lists its values with the depth first, as two of the logs published with the PDS reference server do, and read in the order of the declarations every number is under another curve's name with nothing failing; the demo pins four curves at 2128 m. Four kinds of absence become the same null: a curve a rig never ran, the log's null value, a null of one curve's own that would be a believable torque, and a JSON null. A torn row fails the read by default and on_damage leaves it out, with the steps either side of it in place. long_form with curves gives one row per value of the two curves a trend display wants. Every expected value was computed by libxml2 and DuckDB from the files the demo ships.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "data-quality"
+      ],
+      "tags": [
+        "subsurface",
+        "witsml",
+        "drilling",
+        "realtime",
+        "log-data",
+        "format-versions",
+        "null-handling",
+        "damaged-files",
+        "on-damage",
+        "long-form",
+        "xml",
+        "idempotent",
+        "delta",
+        "advanced"
+      ],
+      "difficulty": "advanced",
+      "estimatedTimeMinutes": 6,
+      "dataSizeBytes": 21051,
+      "fileCount": 3,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-30T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.realtime_ops.drilling_logs"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.realtime_ops.curve_values"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.realtime_ops.mechanics"
         }
       ]
     },

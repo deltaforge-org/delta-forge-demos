@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="szldx" x1="0" y1="80" x2="80" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f9a8d4"/>
+      <stop offset="1" stop-color="#831843"/>
+    </linearGradient>
+  </defs>
+  <!-- A ZIP with a map in it. -->
+  <path d="M12 18h26l6 7h24v43H12z" fill="url(#szldx)" opacity=".16" stroke="url(#szldx)" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M22 18v30" stroke="url(#szldx)" stroke-width="2.4" stroke-dasharray="3 3"/>
+  <rect x="19" y="48" width="6" height="9" rx="1.5" fill="url(#szldx)" opacity=".7"/>
+  <!-- Licences, one with a hole, one in two parts. -->
+  <path d="M32 34h14v14H32z" fill="url(#szldx)" opacity=".45" stroke="url(#szldx)" stroke-width="1.3"/>
+  <path d="M36 38h6v6h-6z" fill="#000" fill-opacity="0" stroke="url(#szldx)" stroke-width="1.3"/>
+  <path d="M50 34h12v8H50zM50 46h12v8H50z" fill="url(#szldx)" opacity=".32" stroke="url(#szldx)" stroke-width="1.3"/>
+  <!-- A pipeline. -->
+  <path d="M30 60c8-5 14 4 22-1s8-2 12-3" stroke="url(#szldx)" stroke-width="2" stroke-linecap="round"/>
+</svg>

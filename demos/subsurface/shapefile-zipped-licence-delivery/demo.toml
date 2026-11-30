@@ -1,0 +1,51 @@
+[demo]
+id = "shapefile-zipped-licence-delivery"
+name = "Zipped Licence Delivery"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A licensing authority publishes its map as one ZIP with two shapefiles in a folder inside it, and nobody unpacks it first: the layer option picks the licences or the pipelines. Four things decide whether the load is right. The licences are Windows-1251 and the pipelines UTF-8, each said by a .cpg of its own, so two of the four holders and all nine pipeline names are Cyrillic as written. Two licences were withdrawn the way dBASE withdraws a record, by marking it deleted, with their shapes left in the .shp: 24 shapes are 22 licences. A licence with a producing field cut out of it is one polygon of two rings, and one in two places is a multipolygon, told apart by the direction of the rings alone; their well-known binary is pinned to the byte. include_geometry = false reads the register without the map. The archive was written with GDAL and every expected value was computed by GDAL, GEOS and DuckDB."""
+categories = ["subsurface", "energy", "geospatial"]
+tags = [
+    "subsurface",
+    "shapefile",
+    "zip",
+    "layers",
+    "encoding",
+    "windows-1251",
+    "deleted-records",
+    "polygons",
+    "holes",
+    "licences",
+    "geospatial",
+    "idempotent",
+    "delta",
+    "intermediate",
+]
+difficulty = "intermediate"
+estimated_time_minutes = 5
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/landing/2026-05-04_authority_delivery.zip"
+format = "shapefile"
+description = "Two shapefiles in one ZIP: 24 licence polygons in Windows-1251, two of them withdrawn, and nine pipelines in UTF-8"
+size_bytes = 3521
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.licence_delivery.licences"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.licence_delivery.licence_register"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.licence_delivery.pipelines"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.licence_delivery.licence_map"

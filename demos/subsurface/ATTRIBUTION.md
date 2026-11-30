@@ -299,3 +299,25 @@ an exact count that was known before any reader saw the bytes, where a
 downloaded file's expected values have to be established by reading it. Every
 count asserted against real data in these demos was therefore computed by an
 independent parser written for the purpose, never by the engine's own reader.
+
+## Demos whose proofs are an external system's
+
+These demos ship data written for them, for wells, surveys and models that do not exist, and no third-party
+data. Where an independent library writes the format, it wrote the files. Every expected value was computed
+by the external reader named, from the files as shipped, and `compute_proofs.py` in the demo is the program
+that did it.
+
+| Demo | Written by | Values computed by |
+|---|---|---|
+| `las-damaged-archive-rescue` | `generate_data.py` | lasio, DuckDB. lasio has no mode that reads past damage, so it is given the two damaged files with the damaged steps taken out. |
+| `dlis-job-inventory-audit` | dliswriter | dlisio, DuckDB |
+| `lis-run-record-forensics` | `generate_data.py` | dlisio, DuckDB |
+| `segy-trace-header-audit` | segyio | segyio, DuckDB. segyio does not open a file cut inside a trace, so it is given that one cut back to its last whole trace. |
+| `witsml-realtime-log-curves` | `generate_data.py` | libxml2 through lxml, DuckDB. No open reader of WITSML log data is known; libxml2 takes the document apart and DuckDB types the values. |
+| `geotiff-seabed-slope-screening` | GDAL | GDAL, DuckDB |
+| `vds-multichannel-attribute-qc` | OpenVDS | OpenVDS, DuckDB |
+| `shapefile-zipped-licence-delivery` | GDAL | GDAL, GEOS, DuckDB |
+| `geojson-vessel-track-sequences` | GDAL | GDAL, DuckDB |
+| `eclipse-vendor-output-crosscheck` | resfo, and for the little-endian copy its output with the bytes of its words turned | resfo, DuckDB |
+| `grdecl-fault-seal-screening` | xtgeo | xtgeo, DuckDB |
+| `resqml-property-array-handover` | resqpy | resqpy, HDF5, DuckDB |

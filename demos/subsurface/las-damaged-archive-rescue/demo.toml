@@ -1,0 +1,70 @@
+[demo]
+id = "las-damaged-archive-rescue"
+name = "Damaged Log Archive Rescue"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A licence changes hands and its log archive comes with it on whatever the last owner had: a ZIP of three wells with an inventory beside them, one file compressed on its own, a copy off a diskette with two lines damaged and a copy off a tape that lost one. Six LAS 2.0 wells in Windows-1251, 1215 steps written and 1212 that can be read. LAS cannot say what its text is in, so read as anything else every well is called something it is not called; the encoding option reads the names, the contractors and the remarks as written. file_extension lists the ZIP, the inventory inside it is not taken for a log, and archive_member says which file of it a step is from. on_damage skips the damaged steps or stops at the first, and the demo asserts both: 149 and 40 steps of one well, 59 and 30 of another. The trap is the lost line. A wrapped file has three lines to a step, and a reader that counts fields takes the next step's first line for the one that is gone, after which every reading of the well is in the wrong curve with no error; the demo pins the readings on both sides of it. header_lines reads the headers a row per line, so the mud weights and the warnings come out of the remarks, where no curve or parameter carries them. Every expected value was computed by lasio and DuckDB from the files the demo ships."""
+categories = ["subsurface", "energy", "data-quality"]
+tags = [
+    "subsurface",
+    "las",
+    "well-logs",
+    "damaged-files",
+    "on-damage",
+    "encoding",
+    "windows-1251",
+    "zip",
+    "gzip",
+    "wrapped",
+    "header-lines",
+    "data-quality",
+    "idempotent",
+    "delta",
+    "advanced",
+]
+difficulty = "advanced"
+estimated_time_minutes = 7
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/archive/1974_severnaya.zip"
+format = "las"
+description = "Wells 101, 102 and 103 as LAS 2.0 in Windows-1251, 301, 251 and 251 steps, and an inventory that is not a log"
+size_bytes = 9860
+
+[[demo.data_files]]
+path = "data/archive/1983_severnaya_104.las.gz"
+format = "las"
+description = "Well 104, 201 steps, compressed on its own"
+size_bytes = 2740
+
+[[demo.data_files]]
+path = "data/archive/1991_severnaya_105.las"
+format = "las"
+description = "Well 105, 151 steps of which one line is cut short and one runs on"
+size_bytes = 7320
+
+[[demo.data_files]]
+path = "data/archive/1996_severnaya_106.las"
+format = "las"
+description = "Well 106, 60 steps wrapped over three lines each, one line lost"
+size_bytes = 6788
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.log_rescue.log_rows"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.log_rescue.log_rows_stop"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.log_rescue.header_lines"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.log_rescue.rescued_logs"

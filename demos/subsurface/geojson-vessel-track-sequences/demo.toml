@@ -1,0 +1,63 @@
+[demo]
+id = "geojson-vessel-track-sequences"
+name = "Survey Fleet Track Feeds"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """Four vessels work a seismic survey and a tracking service publishes where they are as GeoJSON that is never finished, a feature to a line with no collection around it. One day is newline-delimited and the next has the record separators of RFC 8142, and one table reads both: 168 position reports and four sail lines. A guard vessel lost its fix four times, and a report without a fix is a feature whose geometry is null, kept as a row because that it was not known where the vessel was is the most important thing about it. Vessel names carry a Scandinavian letter and quotation marks, a line of twenty points stays one value, and the reports are joined to the sail lines on the vessel and the day in the file name. The files were written with GDAL and every expected value was computed by GDAL and DuckDB."""
+categories = ["subsurface", "energy", "geospatial"]
+tags = [
+    "subsurface",
+    "geojson",
+    "geojsonseq",
+    "ndjson",
+    "rfc8142",
+    "vessel-tracking",
+    "null-geometry",
+    "geospatial",
+    "unicode",
+    "idempotent",
+    "delta",
+    "intermediate",
+]
+difficulty = "intermediate"
+estimated_time_minutes = 5
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/positions/2026-08-11_positions.geojsonl"
+format = "geojson"
+description = "Newline-delimited GeoJSON, 84 position reports, two without a fix"
+size_bytes = 16639
+
+[[demo.data_files]]
+path = "data/positions/2026-08-12_positions.geojsonseq"
+format = "geojson"
+description = "GeoJSON text sequence with RFC 8142 record separators, 84 position reports, two without a fix"
+size_bytes = 16723
+
+[[demo.data_files]]
+path = "data/lines/2026-08-11_lines.geojsonl"
+format = "geojson"
+description = "Newline-delimited GeoJSON, two sail lines of twenty points"
+size_bytes = 1009
+
+[[demo.data_files]]
+path = "data/lines/2026-08-12_lines.geojsonseq"
+format = "geojson"
+description = "GeoJSON text sequence, two sail lines of twenty points"
+size_bytes = 1011
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.fleet_tracking.positions"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.fleet_tracking.sail_lines"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.fleet_tracking.fleet_log"

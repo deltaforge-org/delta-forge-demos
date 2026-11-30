@@ -1,0 +1,84 @@
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11000, "speed_kn": 4.2, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.1, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11001, "speed_kn": 4.5, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.12, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11002, "speed_kn": 4.8, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.14, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11003, "speed_kn": 4.2, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.16, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11004, "speed_kn": 4.5, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.18, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11005, "speed_kn": 4.8, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.2, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11006, "speed_kn": 4.2, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.22, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11007, "speed_kn": 4.5, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.24, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11008, "speed_kn": 4.8, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.26, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11009, "speed_kn": 4.2, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.28, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11010, "speed_kn": 4.5, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.3, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11011, "speed_kn": 4.8, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.32, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11012, "speed_kn": 4.2, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.34, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11013, "speed_kn": 4.5, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.36, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11014, "speed_kn": 4.8, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.38, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11015, "speed_kn": 4.2, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.4, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11016, "speed_kn": 4.5, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.42, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11017, "speed_kn": 4.8, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.44, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11018, "speed_kn": 4.2, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.46, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11019, "speed_kn": 4.5, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.48, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11020, "speed_kn": 4.8, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.5, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11021, "speed_kn": 4.2, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.52, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11022, "speed_kn": 4.5, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.54, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11023, "speed_kn": 4.8, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.56, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11024, "speed_kn": 4.2, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.58, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11025, "speed_kn": 4.5, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.6, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11026, "speed_kn": 4.8, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.62, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11027, "speed_kn": 4.2, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.64, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11028, "speed_kn": 4.5, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.66, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ramform Nord", "role": "seismic", "report": 11029, "speed_kn": 4.8, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.68, 61.11 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11100, "speed_kn": 4.3, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.2, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11101, "speed_kn": 4.6, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.22, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11102, "speed_kn": 4.9, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.24, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11103, "speed_kn": 4.3, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.26, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11104, "speed_kn": 4.6, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.28, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11105, "speed_kn": 4.9, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.3, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11106, "speed_kn": 4.3, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.32, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11107, "speed_kn": 4.6, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.34, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11108, "speed_kn": 4.9, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.36, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11109, "speed_kn": 4.3, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.38, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11110, "speed_kn": 4.6, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.4, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11111, "speed_kn": 4.9, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.42, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11112, "speed_kn": 4.3, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.44, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11113, "speed_kn": 4.6, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.46, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11114, "speed_kn": 4.9, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.48, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11115, "speed_kn": 4.3, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.5, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11116, "speed_kn": 4.6, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.52, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11117, "speed_kn": 4.9, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.54, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11118, "speed_kn": 4.3, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.56, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11119, "speed_kn": 4.6, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.58, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11120, "speed_kn": 4.9, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.6, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11121, "speed_kn": 4.3, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.62, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11122, "speed_kn": 4.6, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.64, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11123, "speed_kn": 4.9, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.66, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11124, "speed_kn": 4.3, "on_line": true }, "geometry": { "type": "Point", "coordinates": [ 2.68, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11125, "speed_kn": 4.6, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.7, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11126, "speed_kn": 4.9, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.72, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11127, "speed_kn": 4.3, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.74, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11128, "speed_kn": 4.6, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.76, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Havørn", "role": "seismic", "report": 11129, "speed_kn": 4.9, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.78, 61.115 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ø-Guard 3", "role": "guard", "report": 11200, "speed_kn": 4.4, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.3, 61.12 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ø-Guard 3", "role": "guard", "report": 11201, "speed_kn": 4.7, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.32, 61.12 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ø-Guard 3", "role": "guard", "report": 11202, "speed_kn": 5.0, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.34, 61.12 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ø-Guard 3", "role": "guard", "report": 11203, "speed_kn": 4.4, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.36, 61.12 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ø-Guard 3", "role": "guard", "report": 11204, "speed_kn": null, "on_line": false }, "geometry": null }
+{ "type": "Feature", "properties": { "vessel": "Ø-Guard 3", "role": "guard", "report": 11205, "speed_kn": null, "on_line": false }, "geometry": null }
+{ "type": "Feature", "properties": { "vessel": "Ø-Guard 3", "role": "guard", "report": 11206, "speed_kn": 4.4, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.42, 61.12 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ø-Guard 3", "role": "guard", "report": 11207, "speed_kn": 4.7, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.44, 61.12 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ø-Guard 3", "role": "guard", "report": 11208, "speed_kn": 5.0, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.46, 61.12 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ø-Guard 3", "role": "guard", "report": 11209, "speed_kn": 4.4, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.48, 61.12 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ø-Guard 3", "role": "guard", "report": 11210, "speed_kn": 4.7, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.5, 61.12 ] } }
+{ "type": "Feature", "properties": { "vessel": "Ø-Guard 3", "role": "guard", "report": 11211, "speed_kn": 5.0, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.52, 61.12 ] } }
+{ "type": "Feature", "properties": { "vessel": "Tekla \"T\"", "role": "supply", "report": 11300, "speed_kn": 4.5, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.4, 61.125 ] } }
+{ "type": "Feature", "properties": { "vessel": "Tekla \"T\"", "role": "supply", "report": 11301, "speed_kn": 4.8, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.42, 61.125 ] } }
+{ "type": "Feature", "properties": { "vessel": "Tekla \"T\"", "role": "supply", "report": 11302, "speed_kn": 4.2, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.44, 61.125 ] } }
+{ "type": "Feature", "properties": { "vessel": "Tekla \"T\"", "role": "supply", "report": 11303, "speed_kn": 4.5, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.46, 61.125 ] } }
+{ "type": "Feature", "properties": { "vessel": "Tekla \"T\"", "role": "supply", "report": 11304, "speed_kn": 4.8, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.48, 61.125 ] } }
+{ "type": "Feature", "properties": { "vessel": "Tekla \"T\"", "role": "supply", "report": 11305, "speed_kn": 4.2, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.5, 61.125 ] } }
+{ "type": "Feature", "properties": { "vessel": "Tekla \"T\"", "role": "supply", "report": 11306, "speed_kn": 4.5, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.52, 61.125 ] } }
+{ "type": "Feature", "properties": { "vessel": "Tekla \"T\"", "role": "supply", "report": 11307, "speed_kn": 4.8, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.54, 61.125 ] } }
+{ "type": "Feature", "properties": { "vessel": "Tekla \"T\"", "role": "supply", "report": 11308, "speed_kn": 4.2, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.56, 61.125 ] } }
+{ "type": "Feature", "properties": { "vessel": "Tekla \"T\"", "role": "supply", "report": 11309, "speed_kn": 4.5, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.58, 61.125 ] } }
+{ "type": "Feature", "properties": { "vessel": "Tekla \"T\"", "role": "supply", "report": 11310, "speed_kn": 4.8, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.6, 61.125 ] } }
+{ "type": "Feature", "properties": { "vessel": "Tekla \"T\"", "role": "supply", "report": 11311, "speed_kn": 4.2, "on_line": false }, "geometry": { "type": "Point", "coordinates": [ 2.62, 61.125 ] } }

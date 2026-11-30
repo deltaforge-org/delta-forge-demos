@@ -1,0 +1,51 @@
+[demo]
+id = "resqml-property-array-handover"
+name = "Sector Model Property Handover"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A partner hands over a sector model as RESQML, and RESQML is two files: an .epc that says what there is and an HDF5 that has the numbers. Where the catalog demo lists what the HDF5 is needed for, this one reads it: arrays = true follows every external array of every object into the file beside the package and gives an element a row with its place along each axis. Porosity, permeability, net to gross and an integer facies over 240 cells, and the fourteen points where the wells found its top. A cell is pinned in all four properties, which axes taken in another order would not give. One porosity is a NaN, a number like any other in HDF5 until somebody averages it, and it is found, counted and left out. The net cells have 265130 cubic metres of pores. The files were written with resqpy and every expected value was computed by resqpy, HDF5 and DuckDB."""
+categories = ["subsurface", "energy", "reservoir-modelling"]
+tags = [
+    "subsurface",
+    "resqml",
+    "hdf5",
+    "reservoir-model",
+    "property-arrays",
+    "arrays",
+    "nan-handling",
+    "point-set",
+    "data-quality",
+    "idempotent",
+    "delta",
+    "advanced",
+]
+difficulty = "advanced"
+estimated_time_minutes = 6
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/handover/skarvtind_sector.epc"
+format = "resqml"
+description = "RESQML package: a grid, three continuous properties, a discrete facies and a set of points"
+size_bytes = 41221
+
+[[demo.data_files]]
+path = "data/handover/skarvtind_sector.h5"
+format = "hdf5"
+description = "The HDF5 file with the arrays of the package"
+size_bytes = 18712
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.sector_model.model_parts"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.sector_model.model_arrays"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.sector_model.cell_model"

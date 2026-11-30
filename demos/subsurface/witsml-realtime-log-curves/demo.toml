@@ -1,0 +1,59 @@
+[demo]
+id = "witsml-realtime-log-curves"
+name = "Realtime Drilling Log Feeds"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """Three rigs stream their drilling mechanics to the operations centre and each contractor speaks another version of WITSML: 1.3.1.1, 1.4.1.1 and 2.1, 420 steps and 419 that arrived whole. WITSML is XML, and a log is the one object that cannot be read as XML, because its measurements are text inside an element, separated by a comma, by whatever the log says or as JSON. log_data = true reads them as a column per curve. The 1.4.1.1 feed is the trap: it declares its curves with the depth last and lists its values with the depth first, as two of the logs published with the PDS reference server do, and read in the order of the declarations every number is under another curve's name with nothing failing; the demo pins four curves at 2128 m. Four kinds of absence become the same null: a curve a rig never ran, the log's null value, a null of one curve's own that would be a believable torque, and a JSON null. A torn row fails the read by default and on_damage leaves it out, with the steps either side of it in place. long_form with curves gives one row per value of the two curves a trend display wants. Every expected value was computed by libxml2 and DuckDB from the files the demo ships."""
+categories = ["subsurface", "energy", "data-quality"]
+tags = [
+    "subsurface",
+    "witsml",
+    "drilling",
+    "realtime",
+    "log-data",
+    "format-versions",
+    "null-handling",
+    "damaged-files",
+    "on-damage",
+    "long-form",
+    "xml",
+    "idempotent",
+    "delta",
+    "advanced",
+]
+difficulty = "advanced"
+estimated_time_minutes = 6
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/landing/2026-06-01_A-12_mechanics.xml"
+format = "witsml"
+description = "WITSML 1.3.1.1 log, 160 steps, comma separated, a gas trap bypassed for ten of them"
+size_bytes = 7547
+
+[[demo.data_files]]
+path = "data/landing/2026-06-02_B-4_mechanics.xml"
+format = "witsml"
+description = "WITSML 1.4.1.1 log, 140 steps, semicolons, values listed in another order than the curves are declared, one row torn"
+size_bytes = 7602
+
+[[demo.data_files]]
+path = "data/landing/2026-06-03_C-9_mechanics.xml"
+format = "witsml"
+description = "WITSML 2.1 log with a ChannelSet, 120 steps as JSON"
+size_bytes = 5902
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.realtime_ops.drilling_logs"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.realtime_ops.curve_values"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.realtime_ops.mechanics"

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="lrrfx" x1="0" y1="80" x2="80" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d6d3d1"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <!-- A reel of tape. -->
+  <circle cx="28" cy="32" r="18" fill="url(#lrrfx)" opacity=".18" stroke="url(#lrrfx)" stroke-width="1.6"/>
+  <circle cx="28" cy="32" r="5" fill="url(#lrrfx)" opacity=".6"/>
+  <path d="M28 18v6M28 40v6M14 32h6M36 32h6" stroke="url(#lrrfx)" stroke-width="1.5"/>
+  <path d="M28 50c10 8 22 4 34 8" stroke="url(#lrrfx)" stroke-width="2"/>
+  <path d="M62 58l4 1.5" stroke="url(#lrrfx)" stroke-width="2" stroke-dasharray="1 2"/>
+  <!-- The magnifier over it. -->
+  <circle cx="56" cy="24" r="10" fill="url(#lrrfx)" opacity=".22" stroke="url(#lrrfx)" stroke-width="1.7"/>
+  <path d="M63 31l8 9" stroke="url(#lrrfx)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M51 24h3l2-4 3 8 2-4h2" stroke="url(#lrrfx)" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M12 64h18M12 70h12" stroke="url(#lrrfx)" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+</svg>
