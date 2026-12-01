@@ -41,36 +41,36 @@ FROM (
            (SELECT COUNT(*) FROM {{zone_name}}.broken_line.seismic_resent)                            AS resent
     UNION ALL
     SELECT 'node traces',
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.nodes_received),
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.nodes_resent)
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.nodes_received) AS received,
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.nodes_resent) AS resent
     UNION ALL
     SELECT 'cells with a permeability',
-           (SELECT COUNT(permx) FROM {{zone_name}}.broken_line.properties_received),
-           (SELECT COUNT(permx) FROM {{zone_name}}.broken_line.properties_resent)
+           (SELECT COUNT(permx) FROM {{zone_name}}.broken_line.properties_received) AS received,
+           (SELECT COUNT(permx) FROM {{zone_name}}.broken_line.properties_resent) AS resent
     UNION ALL
     SELECT 'shots',
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.postplot_received),
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.postplot_resent)
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.postplot_received) AS received,
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.postplot_resent) AS resent
     UNION ALL
     SELECT 'positioning fields',
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.positioning_received),
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.positioning_resent)
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.positioning_received) AS received,
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.positioning_resent) AS resent
     UNION ALL
     SELECT 'bin nodes',
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.bins_received),
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.bins_resent)
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.bins_received) AS received,
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.bins_resent) AS resent
     UNION ALL
     SELECT 'strata',
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.boreholes_received),
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.boreholes_resent)
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.boreholes_received) AS received,
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.boreholes_resent) AS resent
     UNION ALL
     SELECT 'wells',
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.wells_received),
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.wells_resent)
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.wells_received) AS received,
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.wells_resent) AS resent
     UNION ALL
     SELECT 'tracks',
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.tracks_received),
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.tracks_resent)
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.tracks_received) AS received,
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.tracks_resent) AS resent
 ) d
 ORDER BY delivery;
 
@@ -344,16 +344,16 @@ FROM (
            (SELECT COUNT(*) FROM {{zone_name}}.broken_line.postplot_resent)     AS resent
     UNION ALL
     SELECT 'node traces',
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.nodes_received),
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.nodes_resent)
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.nodes_received) AS received,
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.nodes_resent) AS resent
     UNION ALL
     SELECT 'strata',
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.boreholes_received),
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.boreholes_resent)
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.boreholes_received) AS received,
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.boreholes_resent) AS resent
     UNION ALL
     SELECT 'wells',
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.wells_received),
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.wells_resent)
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.wells_received) AS received,
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.wells_resent) AS resent
 ) d
 WHERE NOT EXISTS (
     SELECT 1
@@ -374,16 +374,16 @@ FROM (
            (SELECT COUNT(*) FROM {{zone_name}}.broken_line.postplot_resent)     AS resent
     UNION ALL
     SELECT 'node traces',
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.nodes_received),
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.nodes_resent)
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.nodes_received) AS received,
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.nodes_resent) AS resent
     UNION ALL
     SELECT 'strata',
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.boreholes_received),
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.boreholes_resent)
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.boreholes_received) AS received,
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.boreholes_resent) AS resent
     UNION ALL
     SELECT 'wells',
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.wells_received),
-           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.wells_resent)
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.wells_received) AS received,
+           (SELECT COUNT(*) FROM {{zone_name}}.broken_line.wells_resent) AS resent
 ) d
 WHERE NOT EXISTS (
     SELECT 1
