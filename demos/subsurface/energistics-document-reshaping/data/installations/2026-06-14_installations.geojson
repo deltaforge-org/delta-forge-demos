@@ -1,0 +1,177 @@
+{
+ "service": {
+  "name": "installations",
+  "version": 3
+ },
+ "payload": {
+  "type": "FeatureCollection",
+  "features": [
+   {
+    "type": "Feature",
+    "id": "P0",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      2.1,
+      61.2
+     ]
+    },
+    "properties": {
+     "name": "Platform A",
+     "depth_m": 110.5,
+     "tags": [
+      "manned"
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "P1",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      2.15,
+      61.220000000000006
+     ]
+    },
+    "properties": {
+     "name": "Platform B",
+     "depth_m": 113.5,
+     "tags": [
+      "manned",
+      "oil"
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "P2",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      2.2,
+      61.24
+     ]
+    },
+    "properties": {
+     "name": "Platform C",
+     "depth_m": 116.5,
+     "tags": [
+      "manned"
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "P3",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      2.25,
+      61.260000000000005
+     ]
+    },
+    "properties": {
+     "name": "Platform D",
+     "depth_m": 119.5,
+     "tags": [
+      "manned",
+      "oil"
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "P4",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      2.3000000000000003,
+      61.2
+     ]
+    },
+    "properties": {
+     "name": "Platform E",
+     "depth_m": 122.5,
+     "tags": [
+      "manned"
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "P5",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      2.35,
+      61.220000000000006
+     ]
+    },
+    "properties": {
+     "name": "Platform F",
+     "depth_m": 125.5,
+     "tags": [
+      "manned",
+      "oil"
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "P6",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      2.4000000000000004,
+      61.24
+     ]
+    },
+    "properties": {
+     "name": "Platform G",
+     "depth_m": 128.5,
+     "tags": [
+      "manned"
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "P7",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      2.45,
+      61.260000000000005
+     ]
+    },
+    "properties": {
+     "name": "Platform H",
+     "depth_m": 131.5,
+     "tags": [
+      "manned",
+      "oil"
+     ]
+    }
+   },
+   {
+    "type": "Feature",
+    "id": "P8",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      2.5,
+      61.2
+     ]
+    },
+    "properties": {
+     "name": "Platform I",
+     "depth_m": 134.5,
+     "tags": [
+      "manned"
+     ]
+    }
+   }
+  ]
+ }
+}

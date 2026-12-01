@@ -3,6 +3,76 @@
   "generatedAt": "2026-03-29T12:00:00Z",
   "demos": [
     {
+      "id": "ags3-archive-migration",
+      "path": "demos/subsurface/ags3-archive-migration",
+      "iconPath": "icons/ags3-archive-migration.svg",
+      "name": "Ground Investigation Archive Migration",
+      "summary": "A river wall was investigated in 1998 and delivered in AGS3, and has since been issued again in AGS4 by hand. Before the archive copy is retired the demo holds the two against each other. The old file has other marks than the new one, no types, a description that goes on under a continuation mark, quotes inside quoted text and a group of the project's own, and is read as the same groups. All 32 descriptions agree letter for letter, all eight holes are where they were, and the comparison finds the two mistakes of whoever typed the new one: a stratum whose base moved by 0.1 m and a test result of 51. The loader takes over the strata that agree, once. The AGS4 was written with python-ags4, and every expected value was computed by Python's CSV reader, python-ags4 and DuckDB.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "data-quality"
+      ],
+      "tags": [
+        "subsurface",
+        "ags4",
+        "ags3",
+        "geotechnical",
+        "ground-investigation",
+        "archive-migration",
+        "reconciliation",
+        "cross-validation",
+        "idempotent",
+        "delta",
+        "intermediate"
+      ],
+      "difficulty": "intermediate",
+      "estimatedTimeMinutes": 5,
+      "dataSizeBytes": 9292,
+      "fileCount": 2,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-01T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.ags_migration.archive"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.ags_migration.old_holes"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.ags_migration.old_strata"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.ags_migration.old_tests"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.ags_migration.old_piles"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.ags_migration.new_locations"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.ags_migration.new_strata"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.ags_migration.new_tests"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.ags_migration.migrated_strata"
+        }
+      ]
+    },
+    {
       "id": "ags4-wind-farm-site-investigation",
       "path": "demos/subsurface/ags4-wind-farm-site-investigation",
       "iconPath": "icons/ags4-wind-farm-site-investigation.svg",
@@ -769,6 +839,86 @@
         {
           "objectType": "delta_table",
           "name": "{{zone_name}}.seismic_geodesy.bin_grid_nodes"
+        }
+      ]
+    },
+    {
+      "id": "data-exchange-selective-intake",
+      "path": "demos/subsurface/data-exchange-selective-intake",
+      "iconPath": "icons/data-exchange-selective-intake.svg",
+      "name": "Selective Intake of a Data Exchange",
+      "summary": "A company that joins a licence round receives everybody's data and takes of each file what it needs. The demo reads LAS wells with their headers and parameters as columns under prefixes of their own, with the folders below or without, and the curves alone; two DLIS passes that the recorder called by one name, told apart by the copy number; an SGZ cube with the trace headers of its SEG-Y and without; licence outlines with their table and without; and GRDECL properties that have no grid and go on to multiply themselves, read as they were written. What is left out changes nothing of what is left, and the demo asserts it of every reading. The files were written with lasio, dliswriter, seismic-zfp and pyshp, and every expected value was computed by lasio, dlisio, seismic-zfp, pyshp, xtgeo and DuckDB.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "data-quality"
+      ],
+      "tags": [
+        "subsurface",
+        "las",
+        "dlis",
+        "sgz",
+        "shapefile",
+        "grdecl",
+        "licence-round",
+        "selective-read",
+        "header-columns",
+        "cross-validation",
+        "idempotent",
+        "delta",
+        "intermediate"
+      ],
+      "difficulty": "intermediate",
+      "estimatedTimeMinutes": 6,
+      "dataSizeBytes": 84594,
+      "fileCount": 9,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-01T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.data_exchange.logs"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.data_exchange.logs_here"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.data_exchange.logs_bare"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.data_exchange.first_pass"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.data_exchange.second_pass"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.data_exchange.cube"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.data_exchange.cube_bare"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.data_exchange.licences"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.data_exchange.outlines"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.data_exchange.properties"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.data_exchange.accepted_wells"
         }
       ]
     },
@@ -5746,6 +5896,66 @@
       ]
     },
     {
+      "id": "eclipse-summary-well-surveillance",
+      "path": "demos/subsurface/eclipse-summary-well-surveillance",
+      "iconPath": "icons/eclipse-summary-well-surveillance.svg",
+      "name": "Well Surveillance from Simulator Summary",
+      "summary": "A simulator writes what its wells did as two files that mean nothing apart: a specification that says what the places of a step are and a summary of steps that are only numbers. The demo joins the two on the place, gets the oil each producer made and the four steps one was shut in, and reads the block pressures that go on in a second record past the thousandth number. It holds the same summary written as a file a report step against the unified one, 48520 numbers and none that differs, turns four formation tests into gradients that say which fluid is where, and reads a copy of a run that was still going up to the step it stopped in. The loader keeps one row per well per step and adds nothing when it is run again. The files were written with resfo, and every expected value was computed by resfo and DuckDB.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "data-quality"
+      ],
+      "tags": [
+        "subsurface",
+        "eclipse",
+        "reservoir-simulation",
+        "summary",
+        "smspec",
+        "unsmry",
+        "rft",
+        "well-surveillance",
+        "damaged-files",
+        "cross-validation",
+        "idempotent",
+        "delta",
+        "advanced"
+      ],
+      "difficulty": "advanced",
+      "estimatedTimeMinutes": 6,
+      "dataSizeBytes": 562796,
+      "fileCount": 8,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-01T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.well_surveillance.spec"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.well_surveillance.summary"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.well_surveillance.by_report"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.well_surveillance.rft"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.well_surveillance.running"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.well_surveillance.well_step"
+        }
+      ]
+    },
+    {
       "id": "eclipse-vendor-output-crosscheck",
       "path": "demos/subsurface/eclipse-vendor-output-crosscheck",
       "iconPath": "icons/eclipse-vendor-output-crosscheck.svg",
@@ -5793,6 +6003,79 @@
         {
           "objectType": "delta_table",
           "name": "{{zone_name}}.simulator_output.cell_state"
+        }
+      ]
+    },
+    {
+      "id": "energistics-document-reshaping",
+      "path": "demos/subsurface/energistics-document-reshaping",
+      "iconPath": "icons/energistics-document-reshaping.svg",
+      "name": "Documents of Another Shape",
+      "summary": "WITSML, PRODML and GeoJSON are read by profiles that know where the rows of an ordinary document are, and four documents here are not ordinary. Bottom hole assemblies have parts, and are read a row an assembly, a row a part, and the parts by themselves. A mud log has up to three rocks in an interval, and the rocks are a list in the interval, kept whole with their identifiers, or rows. Ten well tests are two levels down in a vendor's envelope and nine installations inside what a web service put around them, and what a row is, is said. Nothing of a document is lost on the way: an assembly with nothing to explode is a row, every repeated element is there, and the spaces and the characters XML writes as entities are as they were. The loader keeps the weight of each assembly once. Every expected value was computed by libxml2, Python's JSON reader and DuckDB.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "data-quality"
+      ],
+      "tags": [
+        "subsurface",
+        "witsml",
+        "prodml",
+        "geojson",
+        "energistics",
+        "xml",
+        "document-shape",
+        "explode",
+        "tubular",
+        "mud-log",
+        "cross-validation",
+        "idempotent",
+        "delta",
+        "intermediate"
+      ],
+      "difficulty": "intermediate",
+      "estimatedTimeMinutes": 5,
+      "dataSizeBytes": 15546,
+      "fileCount": 4,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-01T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.document_shapes.assemblies"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.document_shapes.parts"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.document_shapes.parts_alone"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.document_shapes.intervals"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.document_shapes.intervals_whole"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.document_shapes.rocks"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.document_shapes.well_tests"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.document_shapes.installations"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.document_shapes.assembly_weights"
         }
       ]
     },
@@ -6969,6 +7252,75 @@
         {
           "objectType": "delta_table",
           "name": "{{zone_name}}.fleet_tracking.fleet_log"
+        }
+      ]
+    },
+    {
+      "id": "geotiff-compressed-map-archive",
+      "path": "demos/subsurface/geotiff-compressed-map-archive",
+      "iconPath": "icons/geotiff-compressed-map-archive.svg",
+      "name": "Compressed Map Archive",
+      "summary": "A survey department takes over an archive of scanned maps that thirty years of software has written, each with the compression it had. The demo reads one map without compression and as PackBits, LZW, Deflate, ZSTD, LZMA and LERC in three ways, in strips and in predicted tiles, and holds nine times 11520 pixels against the reference with none that differs. A depth grid in LERC is off by no more than its bound, a JPEG by at most two greys, and an ink drawing of one bit a pixel is the same drawing out of three kinds of fax. Three sheets of different sizes in a file are read all at once and one by one. The files were written with GDAL and tifffile, and every expected value was computed by GDAL, tifffile and DuckDB.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "data-quality"
+      ],
+      "tags": [
+        "subsurface",
+        "geotiff",
+        "compression",
+        "lerc",
+        "jpeg",
+        "ccitt-fax",
+        "lzma",
+        "zstd",
+        "multi-page-tiff",
+        "raster",
+        "cross-validation",
+        "idempotent",
+        "delta",
+        "advanced"
+      ],
+      "difficulty": "advanced",
+      "estimatedTimeMinutes": 6,
+      "dataSizeBytes": 138481,
+      "fileCount": 21,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-01T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.map_archive.images"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.map_archive.lossless"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.map_archive.bounded"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.map_archive.photograph"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.map_archive.drawings"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.map_archive.sheets"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.map_archive.second"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.map_archive.audited"
         }
       ]
     },
@@ -8150,6 +8502,204 @@
         {
           "objectType": "delta_table",
           "name": "{{zone_name}}.static_modelling.static_model"
+        }
+      ]
+    },
+    {
+      "id": "interrupted-transfer-recovery",
+      "path": "demos/subsurface/interrupted-transfer-recovery",
+      "iconPath": "icons/interrupted-transfer-recovery.svg",
+      "name": "What a Broken Line Left",
+      "summary": "A field camp sends nine deliveries over a satellite line that breaks in every one of them: SEG-Y, a SEG-D record of seabed nodes, GRDECL arrays, P1/90, P2/11 and P6/11 navigation, AGS4 boreholes, WITSML wells and GeoJSON lines. A file that is cut short is an error that says where it ends, because part of an easting is another easting. on_damage reads what is whole before that, or leaves out the record that is not, and the record that was left out is there among the remarks. Two days later the files come again, and what had been read of them is held against what they are: 31 traces, sample for sample, two of the three components of a slice, 45 cells and not the 46th whose number was cut in two, 23 shots and not one 455 km away, five wells in the encoding they say. The loader keeps what was recovered once. Every expected value was computed by segyio, ObsPy, xtgeo, PROJ, python-ags4, lxml and DuckDB.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "data-quality"
+      ],
+      "tags": [
+        "subsurface",
+        "damaged-files",
+        "on-damage",
+        "recovery",
+        "segy",
+        "segd",
+        "grdecl",
+        "p190",
+        "p211",
+        "p611",
+        "ags4",
+        "witsml",
+        "geojson",
+        "encoding",
+        "cross-validation",
+        "idempotent",
+        "delta",
+        "intermediate"
+      ],
+      "difficulty": "intermediate",
+      "estimatedTimeMinutes": 6,
+      "dataSizeBytes": 112510,
+      "fileCount": 18,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-01T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.broken_line.seismic_received"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.broken_line.seismic_resent"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.broken_line.nodes_received"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.broken_line.nodes_resent"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.broken_line.properties_received"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.broken_line.properties_resent"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.broken_line.postplot_received"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.broken_line.postplot_resent"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.broken_line.postplot_remarks"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.broken_line.positioning_received"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.broken_line.positioning_resent"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.broken_line.bins_received"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.broken_line.bins_resent"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.broken_line.boreholes_received"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.broken_line.boreholes_resent"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.broken_line.wells_received"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.broken_line.wells_resent"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.broken_line.tracks_received"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.broken_line.tracks_resent"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.broken_line.recovery"
+        }
+      ]
+    },
+    {
+      "id": "iogp-record-selection",
+      "path": "demos/subsurface/iogp-record-selection",
+      "iconPath": "icons/iogp-record-selection.svg",
+      "name": "Survey Exchange by Record Type",
+      "summary": "A survey hands over three files of the IOGP family, a P1/11 post-plot, P2/11 raw positioning and a P6/11 bin grid, and each has several kinds of record in it of which a question is about one. The demo reads the fired sources and the seabed nodes of the post-plot apart, the nodes with the error ellipse of each, the header of the raw positioning and its observations apart, six tides out of them, and the bin nodes and the perimeter of the grid apart, whose corners are nodes. A grid issued again with its two coordinate systems called each other gives bins of half a million until bin_grid_slot says which is which, and is then the grid, node for node. The loader registers each shot once. Every expected value was computed by DuckDB, and PROJ confirms that the two positions of each post-plot record are one place.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "data-quality"
+      ],
+      "tags": [
+        "subsurface",
+        "iogp",
+        "p111",
+        "p211",
+        "p611",
+        "ukooa",
+        "bin-grid",
+        "navigation",
+        "record-selection",
+        "geodesy",
+        "cross-validation",
+        "idempotent",
+        "delta",
+        "intermediate"
+      ],
+      "difficulty": "intermediate",
+      "estimatedTimeMinutes": 5,
+      "dataSizeBytes": 24774,
+      "fileCount": 4,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-01T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.survey_exchange.sources"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.survey_exchange.nodes"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.survey_exchange.postplot_notes"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.survey_exchange.header"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.survey_exchange.observations"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.survey_exchange.bin_nodes"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.survey_exchange.perimeter"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.survey_exchange.as_declared"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.survey_exchange.corrected"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.survey_exchange.shot_register"
         }
       ]
     },
@@ -11576,6 +12126,82 @@
       ]
     },
     {
+      "id": "rms-project-export-audit",
+      "path": "demos/subsurface/rms-project-export-audit",
+      "iconPath": "icons/rms-project-export-audit.svg",
+      "name": "Reservoir Modelling Project Export Audit",
+      "summary": "A partner exports a reservoir modelling project and the operator audits it before it is loaded: grid parameters in ROFF, wells in the RMS well format and surfaces in Irap. The demo reads four parameters with the names of their codes, two of the four alone, and what is undefined either as NULL or as the -999 it is written as, which makes a mean porosity of -39.8 out of 0.199. It reads well names with spaces and the place of the head after them, two logs without a head, and a head under another name, a binary surface by its bytes and not its extension, and a surface another package filled with 99999 until undefined_value says what that is. Thickness comes out of a join of the two lattices. The files were written with roffio and xtgeo, and every expected value was computed by roffio, xtgeo and DuckDB.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "data-quality"
+      ],
+      "tags": [
+        "subsurface",
+        "roff",
+        "rmswell",
+        "irap",
+        "reservoir-modelling",
+        "undefined-values",
+        "grid-properties",
+        "well-logs",
+        "surfaces",
+        "cross-validation",
+        "idempotent",
+        "delta",
+        "intermediate"
+      ],
+      "difficulty": "intermediate",
+      "estimatedTimeMinutes": 6,
+      "dataSizeBytes": 76990,
+      "fileCount": 6,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-01T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.project_audit.parameters"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.project_audit.porosity"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.project_audit.as_written"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.project_audit.wells"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.project_audit.wells_prefixed"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.project_audit.wells_two_logs"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.project_audit.top"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.project_audit.base_as_is"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.project_audit.base"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.project_audit.well_summary"
+        }
+      ]
+    },
+    {
       "id": "rmswell-blocked-well-handover",
       "path": "demos/subsurface/rmswell-blocked-well-handover",
       "iconPath": "icons/rmswell-blocked-well-handover.svg",
@@ -11769,6 +12395,64 @@
       ]
     },
     {
+      "id": "segp1-datum-audit",
+      "path": "demos/subsurface/segp1-datum-audit",
+      "iconPath": "icons/segp1-datum-audit.svg",
+      "name": "Legacy Navigation Datum Audit",
+      "summary": "Two surveys of the shelf south of Long Island, shot in the 1990s and published by the U.S. Geological Survey with their navigation in SEG-P1, the fixed-width format of 1983. The files are real and unchanged. A record has a position twice, as an angle and on the map, and a header says in words which spheroid it is of, and the audit is whether the three agree. They do not: both headers say NAD83, and all 516 positions are 211 m from where PROJ puts their angles on it, while on Clarke 1866, which is NAD27, none is off by a metre. The same comparison shows that every column was read from its place, seconds with blanks in them among them. The demo reads the records that are not positions, states the dialect as well as finding it, and loads each line once. PROJ, through pyproj, is the measure, and every expected value was computed by PROJ and DuckDB.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "data-quality"
+      ],
+      "tags": [
+        "subsurface",
+        "ukooa",
+        "segp1",
+        "navigation",
+        "datum",
+        "nad27",
+        "nad83",
+        "real-data",
+        "usgs",
+        "proj",
+        "geodesy",
+        "cross-validation",
+        "idempotent",
+        "delta",
+        "advanced"
+      ],
+      "difficulty": "advanced",
+      "estimatedTimeMinutes": 6,
+      "dataSizeBytes": 100084,
+      "fileCount": 3,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-01T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.datum_audit.positions"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.datum_audit.stated"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.datum_audit.headers"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.datum_audit.reference"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.datum_audit.line_audit"
+        }
+      ]
+    },
+    {
       "id": "segy-2d-survey-index",
       "path": "demos/subsurface/segy-2d-survey-index",
       "iconPath": "icons/segy-2d-survey-index.svg",
@@ -11812,6 +12496,122 @@
         {
           "objectType": "delta_table",
           "name": "{{zone_name}}.seismic_survey.cdp_index"
+        }
+      ]
+    },
+    {
+      "id": "segy-seismic-unix-exchange",
+      "path": "demos/subsurface/segy-seismic-unix-exchange",
+      "iconPath": "icons/segy-seismic-unix-exchange.svg",
+      "name": "Seismic Line Exchange in Every Encoding",
+      "summary": "A processing group takes the same seismic line from eleven partners and each writes a sample its own way. The demo reads it in ten SEG-Y sample encodings, hexadecimal and IEEE floats and signed and unsigned integers of one to eight bytes, and as Seismic Unix in both byte orders, and holds every one against the IEEE floats: 12000 samples in each of nine pairs and none that differs, at the same times and with the same headers. A Seismic Unix file under a name that does not say so is read because an option does, IEEE floats whose header says hexadecimal are wrong until sample_format corrects it, and a fine line shows that a hexadecimal float loses bits and never a millionth. Read in pieces of four kilobytes the file is the same file. The SEG-Y was written with segyio and the Seismic Unix with ObsPy, and every expected value was computed by segyio, ObsPy and DuckDB.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "data-quality"
+      ],
+      "tags": [
+        "subsurface",
+        "segy",
+        "seismic-unix",
+        "su",
+        "sample-formats",
+        "ibm-float",
+        "byte-order",
+        "interoperability",
+        "cross-validation",
+        "parallel-scan",
+        "idempotent",
+        "delta",
+        "advanced"
+      ],
+      "difficulty": "advanced",
+      "estimatedTimeMinutes": 6,
+      "dataSizeBytes": 1021200,
+      "fileCount": 16,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-01T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.line_exchange.enc_ibm"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.line_exchange.enc_int32"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.line_exchange.enc_int16"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.line_exchange.enc_ieee32"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.line_exchange.enc_ieee64"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.line_exchange.enc_int8"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.line_exchange.enc_uint32"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.line_exchange.enc_uint16"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.line_exchange.enc_uint64"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.line_exchange.enc_uint8"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.line_exchange.unix_samples"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.line_exchange.unix_traces"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.line_exchange.unix_renamed"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.line_exchange.as_labelled"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.line_exchange.relabelled"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.line_exchange.fine_ieee32"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.line_exchange.fine_ibm"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.line_exchange.in_pieces"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.line_exchange.preview"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.line_exchange.trace_energy"
         }
       ]
     },
@@ -12172,6 +12972,57 @@
         {
           "objectType": "delta_table",
           "name": "{{zone_name}}.velocity_models.trace_qc"
+        }
+      ]
+    },
+    {
+      "id": "vds-wavelet-tolerance-ladder",
+      "path": "demos/subsurface/vds-wavelet-tolerance-ladder",
+      "iconPath": "icons/vds-wavelet-tolerance-ladder.svg",
+      "name": "Wavelet Tolerance Ladder",
+      "summary": "A cube is to be streamed to an office with a thin line and the question is how hard it may be compressed. The demo reads one amplitude cube seven times, as a reference, at three wavelet tolerances, with each block normalised, and with the two lossless wavelets, and measures what each took away: the lossless copies are the reference in all 92160 samples, the error grows with the tolerance from 0.14 to 1.64, and a tolerance turns out to be a target rather than a bound, one sample beyond it at the lowest. The fold of the survey, 16-bit integers under a lossless wavelet, is every integer again. The loader keeps the error of each trace of each copy once. The files were written with OpenVDS, the reference implementation, and every expected value was computed by OpenVDS and DuckDB.",
+      "categories": [
+        "subsurface",
+        "energy",
+        "data-quality"
+      ],
+      "tags": [
+        "subsurface",
+        "vds",
+        "openvds",
+        "wavelet-compression",
+        "lossless",
+        "compression-tolerance",
+        "seismic-volume",
+        "fidelity",
+        "cross-validation",
+        "idempotent",
+        "delta",
+        "advanced"
+      ],
+      "difficulty": "advanced",
+      "estimatedTimeMinutes": 6,
+      "dataSizeBytes": 1447498,
+      "fileCount": 9,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-01T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.tolerance_ladder.cube"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.tolerance_ladder.traces"
+        },
+        {
+          "objectType": "external_table",
+          "name": "{{zone_name}}.tolerance_ladder.fold"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.tolerance_ladder.trace_fidelity"
         }
       ]
     },

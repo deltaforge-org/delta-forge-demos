@@ -1,0 +1,100 @@
+[demo]
+id = "eclipse-summary-well-surveillance"
+name = "Well Surveillance from Simulator Summary"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A simulator writes what its wells did as two files that mean nothing apart: a specification that says what the places of a step are and a summary of steps that are only numbers. The demo joins the two on the place, gets the oil each producer made and the four steps one was shut in, and reads the block pressures that go on in a second record past the thousandth number. It holds the same summary written as a file a report step against the unified one, 48520 numbers and none that differs, turns four formation tests into gradients that say which fluid is where, and reads a copy of a run that was still going up to the step it stopped in. The loader keeps one row per well per step and adds nothing when it is run again. The files were written with resfo, and every expected value was computed by resfo and DuckDB."""
+categories = ["subsurface", "energy", "data-quality"]
+tags = [
+    "subsurface",
+    "eclipse",
+    "reservoir-simulation",
+    "summary",
+    "smspec",
+    "unsmry",
+    "rft",
+    "well-surveillance",
+    "damaged-files",
+    "cross-validation",
+    "idempotent",
+    "delta",
+    "advanced",
+]
+difficulty = "advanced"
+estimated_time_minutes = 6
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/spec/HAVDEMO_B.SMSPEC"
+format = "eclipse"
+description = "Summary specification: keyword, well, number and unit of 1213 vectors"
+size_bytes = 34620
+
+[[demo.data_files]]
+path = "data/unified/HAVDEMO_B.UNSMRY"
+format = "eclipse"
+description = "Unified summary, 40 time steps of 1213 vectors"
+size_bytes = 197264
+
+[[demo.data_files]]
+path = "data/steps/HAVDEMO_B.S0001"
+format = "eclipse"
+description = "Report step 1 of the summary as a file of its own, time steps 0 to 9"
+size_bytes = 49316
+
+[[demo.data_files]]
+path = "data/steps/HAVDEMO_B.S0002"
+format = "eclipse"
+description = "Report step 2 of the summary as a file of its own, time steps 10 to 19"
+size_bytes = 49316
+
+[[demo.data_files]]
+path = "data/steps/HAVDEMO_B.S0003"
+format = "eclipse"
+description = "Report step 3 of the summary as a file of its own, time steps 20 to 29"
+size_bytes = 49316
+
+[[demo.data_files]]
+path = "data/steps/HAVDEMO_B.S0004"
+format = "eclipse"
+description = "Report step 4 of the summary as a file of its own, time steps 30 to 39"
+size_bytes = 49316
+
+[[demo.data_files]]
+path = "data/rft/HAVDEMO_B.RFT"
+format = "eclipse"
+description = "Four formation tests of two wells, twelve connections each"
+size_bytes = 2912
+
+[[demo.data_files]]
+path = "data/running/HAVDEMO_B_LIVE.UNSMRY"
+format = "eclipse"
+description = "The summary as copied while the run was going, ending inside an array"
+size_bytes = 130736
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.well_surveillance.spec"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.well_surveillance.summary"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.well_surveillance.by_report"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.well_surveillance.rft"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.well_surveillance.running"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.well_surveillance.well_step"

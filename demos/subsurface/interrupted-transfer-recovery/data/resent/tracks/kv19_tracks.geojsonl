@@ -1,0 +1,12 @@
+{"type": "Feature", "id": "trk-01", "properties": {"vehicle": "Snøhare 2", "km": 16.75}, "geometry": {"type": "Point", "coordinates": [2.321, 61.214]}}
+{"type": "Feature", "id": "trk-02", "properties": {"vehicle": "Snøhare 3", "km": 19.0}, "geometry": {"type": "Point", "coordinates": [2.332, 61.218]}}
+{"type": "Feature", "id": "trk-03", "properties": {"vehicle": "Snøhare 1", "km": 21.25}, "geometry": {"type": "Point", "coordinates": [2.343, 61.222]}}
+{"type": "Feature", "id": "trk-04", "properties": {"vehicle": "Snøhare 2", "km": 23.5}, "geometry": {"type": "Point", "coordinates": [2.354, 61.226]}}
+{"type": "Feature", "id": "trk-05", "properties": {"vehicle": "Snøhare 3", "km": 25.75}, "geometry": {"type": "Point", "coordinates": [2.365, 61.23]}}
+{"type": "Feature", "id": "trk-06", "properties": {"vehicle": "Snøhare 1", "km": 28.0}, "geometry": {"type": "Point", "coordinates": [2.376, 61.234]}}
+{"type": "Feature", "id": "trk-07", "properties": {"vehicle": "Snøhare 2", "km": 30.25}, "geometry": {"type": "Point", "coordinates": [2.387, 61.238]}}
+{"type": "Feature", "id": "trk-08", "properties": {"vehicle": "Snøhare 3", "km": 32.5}, "geometry": {"type": "Point", "coordinates": [2.398, 61.242]}}
+{"type": "Feature", "id": "trk-09", "properties": {"vehicle": "Snøhare 1", "km": 34.75}, "geometry": {"type": "Point", "coordinates": [2.409, 61.246]}}
+{"type": "Feature", "id": "trk-10", "properties": {"vehicle": "Snøhare 2", "km": 37.0}, "geometry": {"type": "Point", "coordinates": [2.42, 61.25]}}
+{"type": "Feature", "id": "trk-11", "properties": {"vehicle": "Snøhare 3", "km": 39.25}, "geometry": {"type": "Point", "coordinates": [2.431, 61.254]}}
+{"type": "Feature", "id": "trk-12", "properties": {"vehicle": "Snøhare 1", "km": 41.5}, "geometry": {"type": "Point", "coordinates": [2.442, 61.258]}}

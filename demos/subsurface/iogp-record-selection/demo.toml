@@ -1,0 +1,93 @@
+[demo]
+id = "iogp-record-selection"
+name = "Survey Exchange by Record Type"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A survey hands over three files of the IOGP family, a P1/11 post-plot, P2/11 raw positioning and a P6/11 bin grid, and each has several kinds of record in it of which a question is about one. The demo reads the fired sources and the seabed nodes of the post-plot apart, the nodes with the error ellipse of each, the header of the raw positioning and its observations apart, six tides out of them, and the bin nodes and the perimeter of the grid apart, whose corners are nodes. A grid issued again with its two coordinate systems called each other gives bins of half a million until bin_grid_slot says which is which, and is then the grid, node for node. The loader registers each shot once. Every expected value was computed by DuckDB, and PROJ confirms that the two positions of each post-plot record are one place."""
+categories = ["subsurface", "energy", "data-quality"]
+tags = [
+    "subsurface",
+    "iogp",
+    "p111",
+    "p211",
+    "p611",
+    "ukooa",
+    "bin-grid",
+    "navigation",
+    "record-selection",
+    "geodesy",
+    "cross-validation",
+    "idempotent",
+    "delta",
+    "intermediate",
+]
+difficulty = "intermediate"
+estimated_time_minutes = 5
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/postplot/2026-08-03_hw26m_monitor_1001.p111"
+format = "ukooa"
+description = "P1/11 post-plot, 40 sources and 4 seabed nodes"
+size_bytes = 6754
+
+[[demo.data_files]]
+path = "data/raw/2026-08-03_hw26m_1001.p211"
+format = "p2nav"
+description = "P2/11 raw positioning, 124 observations"
+size_bytes = 7270
+
+[[demo.data_files]]
+path = "data/grid/2026-07-06_hild_west_3d_acquisition.p611"
+format = "bingrid"
+description = "P6/11 bin grid, 99 nodes and 4 perimeter points"
+size_bytes = 5375
+
+[[demo.data_files]]
+path = "data/wrong_header/2026-07-08_hild_west_3d_reissued.p611"
+format = "bingrid"
+description = "The grid with its two coordinate systems called each other"
+size_bytes = 5375
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.survey_exchange.sources"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.survey_exchange.nodes"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.survey_exchange.postplot_notes"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.survey_exchange.header"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.survey_exchange.observations"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.survey_exchange.bin_nodes"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.survey_exchange.perimeter"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.survey_exchange.as_declared"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.survey_exchange.corrected"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.survey_exchange.shot_register"

@@ -231,6 +231,21 @@ Three magnitude scales mixed in one register (`ml` on 141, `mwr` on three,
 `mb_lg` on one). 117 events on the Texas network and 20 on Oklahoma's, which is
 where the injection is. Exactly one event at magnitude 4.0 or above.
 
+## USGS chirp subbottom navigation
+
+`demos/subsurface/segp1-datum-audit` reads the navigation of two U.S. Geological Survey cruises, as SEG-P1.
+
+| | |
+|---|---|
+| `navigation/a1sp1k.seg` | `https://pubs.usgs.gov/of/2000/0242/nav/shotnav/a1sp1k.seg`, Open-File Report 00-242 |
+| `navigation/fire200.seg` | `https://pubs.usgs.gov/of/2000/0396/nav/shotnav/fire200.seg`, Open-File Report 00-396 |
+| Licence | Public domain, a work of the United States government |
+| Retrieved | 2026-12-01, unchanged (30,253 and 15,332 bytes) |
+
+What the real files hold: 516 positions of 43 lines, each as an angle and on the map. Both headers say NAD83. The angles are
+the map coordinates' to within 0.76 m on Clarke 1866, which is NAD27's ellipsoid, and 211 m off on GRS 80. Six shots of the
+second file are in it twice. `reference/proj_positions.csv` is not theirs: it is what PROJ makes of the angles.
+
 ## The demos that still ship written data
 
 SEG-D, ECLIPSE binary, ZMAP+, WITSML, PRODML and GeoTIFF currently ship data
@@ -321,3 +336,14 @@ that did it.
 | `eclipse-vendor-output-crosscheck` | resfo, and for the little-endian copy its output with the bytes of its words turned | resfo, DuckDB |
 | `grdecl-fault-seal-screening` | xtgeo | xtgeo, DuckDB |
 | `resqml-property-array-handover` | resqpy | resqpy, HDF5, DuckDB |
+| `eclipse-summary-well-surveillance` | resfo | resfo, DuckDB |
+| `segy-seismic-unix-exchange` | segyio, ObsPy | segyio, ObsPy, DuckDB. The mislabelled file is given to segyio once as it is and once with the code corrected in a copy. |
+| `vds-wavelet-tolerance-ladder` | OpenVDS | OpenVDS, DuckDB |
+| `geotiff-compressed-map-archive` | GDAL, tifffile | GDAL, tifffile, DuckDB |
+| `rms-project-export-audit` | roffio, xtgeo | roffio, xtgeo, DuckDB |
+| `data-exchange-selective-intake` | lasio, dliswriter, segyio and seismic-zfp, pyshp; the GRDECL by `generate_data.py` | lasio, dlisio, seismic-zfp, pyshp, xtgeo, DuckDB |
+| `segp1-datum-audit` | the U.S. Geological Survey, see below | PROJ, DuckDB. No open reader of SEG-P1 is maintained; DuckDB cuts the columns, and PROJ shows that they are the right ones. |
+| `ags3-archive-migration` | Python's CSV writer, python-ags4 | Python's CSV reader, python-ags4, DuckDB. No open reader of AGS3 is known. |
+| `iogp-record-selection` | the generators of the three demos its files are from | DuckDB, PROJ. No open reader of the IOGP formats is known; their records are fields between commas. |
+| `energistics-document-reshaping` | `generate_data.py` | libxml2 through lxml, Python's JSON reader, DuckDB |
+| `interrupted-transfer-recovery` | segyio, python-ags4, lxml and `generate_data.py`; the navigation of three other demos | segyio, ObsPy, xtgeo, PROJ, python-ags4, lxml, Python's JSON reader, DuckDB. No open reader of P1/90, P2/11 or P6/11 is known. |

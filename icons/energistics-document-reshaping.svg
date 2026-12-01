@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="edrx" x1="0" y1="80" x2="80" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4338ca"/>
+      <stop offset="1" stop-color="#fed7aa"/>
+    </linearGradient>
+  </defs>
+  <!-- One document folded three ways. -->
+  <path d="M12 12h24l8 8v48H12z" fill="url(#edrx)" fill-opacity=".12" stroke="url(#edrx)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M36 12v8h8" stroke="url(#edrx)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M18 30h8M22 36h10M26 42h12M22 48h10M18 54h8" stroke="url(#edrx)" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M48 28h6M48 40h6M48 52h6" stroke="url(#edrx)" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="56" y="22" width="14" height="10" rx="1.5" fill="url(#edrx)" opacity=".55"/>
+  <rect x="56" y="35" width="14" height="10" rx="1.5" fill="url(#edrx)" opacity=".4"/>
+  <rect x="56" y="48" width="14" height="10" rx="1.5" fill="url(#edrx)" opacity=".55"/>
+</svg>

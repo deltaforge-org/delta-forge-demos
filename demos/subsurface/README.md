@@ -59,6 +59,17 @@ only one.
 | [eclipse-vendor-output-crosscheck](eclipse-vendor-output-crosscheck/) | ECLIPSE output | written with resfo | One run as binary, as formatted text and as a little-endian file a step: 36,000 elements compared and none that differs. |
 | [grdecl-fault-seal-screening](grdecl-fault-seal-screening/) | GRDECL | written with xtgeo | Corner points: a fault found in SQL, its throw, and what it has put against what. |
 | [resqml-property-array-handover](resqml-property-array-handover/) | RESQML with HDF5 | written with resqpy | The numbers a package keeps beside itself: properties, an integer facies, corner points, and a NaN. |
+| [eclipse-summary-well-surveillance](eclipse-summary-well-surveillance/) | ECLIPSE summary and RFT | written with resfo | Vectors named by a specification and numbered in the steps, four formation tests turned into fluid gradients, and a run that was still going. |
+| [segy-seismic-unix-exchange](segy-seismic-unix-exchange/) | SEG-Y, Seismic Unix | written with segyio and ObsPy | One line in ten sample encodings and both byte orders of Seismic Unix: 12,000 samples in each of nine pairs and none that differs. |
+| [vds-wavelet-tolerance-ladder](vds-wavelet-tolerance-ladder/) | VDS | written with OpenVDS | One cube under three wavelet tolerances, normalised and lossless, with what each took away. The tolerance is a target, not a bound. |
+| [geotiff-compressed-map-archive](geotiff-compressed-map-archive/) | GeoTIFF | written with GDAL and tifffile | One map in ten lossless compressions, LERC with a bound, JPEG, three kinds of fax, and three sheets in a file. |
+| [rms-project-export-audit](rms-project-export-audit/) | ROFF, RMS well, Irap | written with roffio and xtgeo | What undefined is worth: a mean porosity of 0.199, or of -39.8 where -999 is left in. Wells, parameters and two surfaces. |
+| [data-exchange-selective-intake](data-exchange-selective-intake/) | LAS, DLIS, SGZ, Shapefile, GRDECL | written with lasio, dliswriter, seismic-zfp and pyshp | Taking of each file what is needed, and what is left out changes nothing of what is left. |
+| [segp1-datum-audit](segp1-datum-audit/) | SEG-P1 | **real USGS** (public domain) | Both headers say NAD83. All 516 positions are 211 m off on it and within a metre on Clarke 1866. PROJ is the measure. |
+| [ags3-archive-migration](ags3-archive-migration/) | AGS3 and AGS4 | written with python-ags4 | A 1998 delivery held against its reissue, letter for letter, and the two mistakes of whoever typed it. |
+| [iogp-record-selection](iogp-record-selection/) | P1/11, P2/11, P6/11 | written for the demo | The records a question is about, and a bin grid whose header calls the map the grid. |
+| [energistics-document-reshaping](energistics-document-reshaping/) | WITSML, PRODML, GeoJSON | written for the demo | Documents that are not shaped as the profiles expect, read by saying where the rows are. |
+| [interrupted-transfer-recovery](interrupted-transfer-recovery/) | SEG-Y, SEG-D, GRDECL, P1/90, P2/11, P6/11, AGS4, WITSML, GeoJSON | written for the demo | Nine deliveries a broken line cut short, read as far as they are whole and held against the ones that were sent again. |
 | [north-sea-field](north-sea-field/) | SEG-Y, LAS, ZMAP+, GRDECL, UKOOA P1/90 | written for the demo | The cross-format integration demo: five formats over one field, joined on real coordinates. |
 
 ## Where the data comes from

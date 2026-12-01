@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mudLogs xmlns="http://www.witsml.org/schemas/1series" version="1.4.1.1">
+  <mudLog uidWell="w-NH-21" uidWellbore="wb-1" uid="ml-1">
+    <nameWell>NH-21</nameWell>
+    <name>Mud log 12 1/4 in</name>
+    <geologyInterval uid="gi-00">
+      <typeLithology>cuttings</typeLithology>
+      <mdTop uom="m">1500.0</mdTop>
+      <mdBottom uom="m">1510.0</mdBottom>
+      <lithology uid="l-00-0">
+        <type>claystone</type>
+        <lithPc uom="%">80</lithPc>
+        <description>soft, grey</description>
+      </lithology>
+    </geologyInterval>
+    <geologyInterval uid="gi-01">
+      <typeLithology>cuttings</typeLithology>
+      <mdTop uom="m">1510.0</mdTop>
+      <mdBottom uom="m">1520.0</mdBottom>
+      <lithology uid="l-01-0">
+        <type>claystone</type>
+        <lithPc uom="%">80</lithPc>
+        <description>soft, grey</description>
+      </lithology>
+      <lithology uid="l-01-1">
+        <type>sandstone</type>
+        <lithPc uom="%">20</lithPc>
+        <description>fine, "clean" &amp; loose</description>
+      </lithology>
+    </geologyInterval>
+    <geologyInterval uid="gi-02">
+      <typeLithology>cuttings</typeLithology>
+      <mdTop uom="m">1520.0</mdTop>
+      <mdBottom uom="m">1530.0</mdBottom>
+      <lithology uid="l-02-0">
+        <type>claystone</type>
+        <lithPc uom="%">80</lithPc>
+        <description>soft, grey</description>
+      </lithology>
+      <lithology uid="l-02-1">
+        <type>sandstone</type>
+        <lithPc uom="%">20</lithPc>
+        <description>fine, "clean" &amp; loose</description>
+      </lithology>
+      <lithology uid="l-02-2">
+        <type>limestone</type>
+        <lithPc uom="%">10</lithPc>
+        <description>hard, white &lt; buff</description>
+      </lithology>
+    </geologyInterval>
+    <geologyInterval uid="gi-03">
+      <typeLithology>cuttings</typeLithology>
+      <mdTop uom="m">1530.0</mdTop>
+      <mdBottom uom="m">1540.0</mdBottom>
+      <lithology uid="l-03-0">
+        <type>claystone</type>
+        <lithPc uom="%">80</lithPc>
+        <description>soft, grey</description>
+      </lithology>
+    </geologyInterval>
+    <geologyInterval uid="gi-04">
+      <typeLithology>cuttings</typeLithology>
+      <mdTop uom="m">1540.0</mdTop>
+      <mdBottom uom="m">1550.0</mdBottom>
+      <lithology uid="l-04-0">
+        <type>claystone</type>
+        <lithPc uom="%">80</lithPc>
+        <description>soft, grey</description>
+      </lithology>
+      <lithology uid="l-04-1">
+        <type>sandstone</type>
+        <lithPc uom="%">20</lithPc>
+        <description>fine, "clean" &amp; loose</description>
+      </lithology>
+    </geologyInterval>
+    <geologyInterval uid="gi-05">
+      <typeLithology>cuttings</typeLithology>
+      <mdTop uom="m">1550.0</mdTop>
+      <mdBottom uom="m">1560.0</mdBottom>
+      <lithology uid="l-05-0">
+        <type>claystone</type>
+        <lithPc uom="%">80</lithPc>
+        <description>soft, grey</description>
+      </lithology>
+      <lithology uid="l-05-1">
+        <type>sandstone</type>
+        <lithPc uom="%">20</lithPc>
+        <description>fine, "clean" &amp; loose</description>
+      </lithology>
+      <lithology uid="l-05-2">
+        <type>limestone</type>
+        <lithPc uom="%">10</lithPc>
+        <description>hard, white &lt; buff</description>
+      </lithology>
+    </geologyInterval>
+    <geologyInterval uid="gi-06">
+      <typeLithology>cuttings</typeLithology>
+      <mdTop uom="m">1560.0</mdTop>
+      <mdBottom uom="m">1570.0</mdBottom>
+      <lithology uid="l-06-0">
+        <type>claystone</type>
+        <lithPc uom="%">80</lithPc>
+        <description>soft, grey</description>
+      </lithology>
+    </geologyInterval>
+    <geologyInterval uid="gi-07">
+      <typeLithology>cuttings</typeLithology>
+      <mdTop uom="m">1570.0</mdTop>
+      <mdBottom uom="m">1580.0</mdBottom>
+      <lithology uid="l-07-0">
+        <type>claystone</type>
+        <lithPc uom="%">80</lithPc>
+        <description>soft, grey</description>
+      </lithology>
+      <lithology uid="l-07-1">
+        <type>sandstone</type>
+        <lithPc uom="%">20</lithPc>
+        <description>fine, "clean" &amp; loose</description>
+      </lithology>
+    </geologyInterval>
+    <geologyInterval uid="gi-08">
+      <typeLithology>cuttings</typeLithology>
+      <mdTop uom="m">1580.0</mdTop>
+      <mdBottom uom="m">1590.0</mdBottom>
+      <lithology uid="l-08-0">
+        <type>claystone</type>
+        <lithPc uom="%">80</lithPc>
+        <description>soft, grey</description>
+      </lithology>
+      <lithology uid="l-08-1">
+        <type>sandstone</type>
+        <lithPc uom="%">20</lithPc>
+        <description>fine, "clean" &amp; loose</description>
+      </lithology>
+      <lithology uid="l-08-2">
+        <type>limestone</type>
+        <lithPc uom="%">10</lithPc>
+        <description>hard, white &lt; buff</description>
+      </lithology>
+    </geologyInterval>
+    <geologyInterval uid="gi-09">
+      <typeLithology>cuttings</typeLithology>
+      <mdTop uom="m">1590.0</mdTop>
+      <mdBottom uom="m">1600.0</mdBottom>
+      <lithology uid="l-09-0">
+        <type>claystone</type>
+        <lithPc uom="%">80</lithPc>
+        <description>soft, grey</description>
+      </lithology>
+    </geologyInterval>
+    <geologyInterval uid="gi-10">
+      <typeLithology>cuttings</typeLithology>
+      <mdTop uom="m">1600.0</mdTop>
+      <mdBottom uom="m">1610.0</mdBottom>
+      <lithology uid="l-10-0">
+        <type>claystone</type>
+        <lithPc uom="%">80</lithPc>
+        <description>soft, grey</description>
+      </lithology>
+      <lithology uid="l-10-1">
+        <type>sandstone</type>
+        <lithPc uom="%">20</lithPc>
+        <description>fine, "clean" &amp; loose</description>
+      </lithology>
+    </geologyInterval>
+    <geologyInterval uid="gi-11">
+      <typeLithology>cuttings</typeLithology>
+      <mdTop uom="m">1610.0</mdTop>
+      <mdBottom uom="m">1620.0</mdBottom>
+      <lithology uid="l-11-0">
+        <type>claystone</type>
+        <lithPc uom="%">80</lithPc>
+        <description>soft, grey</description>
+      </lithology>
+      <lithology uid="l-11-1">
+        <type>sandstone</type>
+        <lithPc uom="%">20</lithPc>
+        <description>fine, "clean" &amp; loose</description>
+      </lithology>
+      <lithology uid="l-11-2">
+        <type>limestone</type>
+        <lithPc uom="%">10</lithPc>
+        <description>hard, white &lt; buff</description>
+      </lithology>
+    </geologyInterval>
+  </mudLog>
+</mudLogs>

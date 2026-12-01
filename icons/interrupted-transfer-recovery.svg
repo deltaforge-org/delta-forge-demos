@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="itrx" x1="0" y1="80" x2="80" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7c2d12"/>
+      <stop offset="1" stop-color="#67e8f9"/>
+    </linearGradient>
+  </defs>
+  <!-- A file that ends in the middle, and the whole one after it. -->
+  <path d="M12 14h22l7 7v13l-5 4 4 5-5 4v6H12z" fill="url(#itrx)" fill-opacity=".14" stroke="url(#itrx)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M34 14v7h7" stroke="url(#itrx)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M18 26h15M18 33h15M18 40h9" stroke="url(#itrx)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M46 60l4-6-5-3 6-7" stroke="url(#itrx)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+  <path d="M52 30c5-5 13-5 18 0M56 35c3-3 7-3 10 0" stroke="url(#itrx)" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+  <circle cx="61" cy="40" r="2" fill="url(#itrx)"/>
+  <path d="M50 48h14l6 6v16H50z" fill="url(#itrx)" fill-opacity=".3" stroke="url(#itrx)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M55 59h10M55 65h10" stroke="url(#itrx)" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

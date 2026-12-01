@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="desix" x1="0" y1="80" x2="80" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#be185d"/>
+      <stop offset="1" stop-color="#99f6e4"/>
+    </linearGradient>
+  </defs>
+  <!-- A funnel over five papers, and one that comes out. -->
+  <path d="M10 10h60L47 38v16l-14 8V38z" fill="url(#desix)" fill-opacity=".18" stroke="url(#desix)" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="18" y="15" width="8" height="10" rx="1" fill="url(#desix)" opacity=".5"/>
+  <rect x="29" y="15" width="8" height="10" rx="1" fill="url(#desix)" opacity=".35"/>
+  <rect x="40" y="15" width="8" height="10" rx="1" fill="url(#desix)" opacity=".5"/>
+  <rect x="51" y="15" width="8" height="10" rx="1" fill="url(#desix)" opacity=".35"/>
+  <rect x="33" y="62" width="14" height="12" rx="1.5" fill="url(#desix)" opacity=".7"/>
+  <path d="M36 66h8M36 70h5" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+</svg>

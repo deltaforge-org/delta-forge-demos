@@ -1,0 +1,126 @@
+[demo]
+id = "data-exchange-selective-intake"
+name = "Selective Intake of a Data Exchange"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A company that joins a licence round receives everybody's data and takes of each file what it needs. The demo reads LAS wells with their headers and parameters as columns under prefixes of their own, with the folders below or without, and the curves alone; two DLIS passes that the recorder called by one name, told apart by the copy number; an SGZ cube with the trace headers of its SEG-Y and without; licence outlines with their table and without; and GRDECL properties that have no grid and go on to multiply themselves, read as they were written. What is left out changes nothing of what is left, and the demo asserts it of every reading. The files were written with lasio, dliswriter, seismic-zfp and pyshp, and every expected value was computed by lasio, dlisio, seismic-zfp, pyshp, xtgeo and DuckDB."""
+categories = ["subsurface", "energy", "data-quality"]
+tags = [
+    "subsurface",
+    "las",
+    "dlis",
+    "sgz",
+    "shapefile",
+    "grdecl",
+    "licence-round",
+    "selective-read",
+    "header-columns",
+    "cross-validation",
+    "idempotent",
+    "delta",
+    "intermediate",
+]
+difficulty = "intermediate"
+estimated_time_minutes = 6
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/logs/NH-21.las"
+format = "las"
+description = "Well NH-21, two curves and three parameters"
+size_bytes = 3890
+
+[[demo.data_files]]
+path = "data/logs/NH-22.las"
+format = "las"
+description = "Well NH-22, two curves and three parameters"
+size_bytes = 4590
+
+[[demo.data_files]]
+path = "data/logs/late/NH-30.las"
+format = "las"
+description = "Well NH-30, which arrived late, in a folder below"
+size_bytes = 5290
+
+[[demo.data_files]]
+path = "data/passes/NH-21_run2.dlis"
+format = "dlis"
+description = "Two passes of well NH-21, both in a frame called PASS"
+size_bytes = 3890
+
+[[demo.data_files]]
+path = "data/cube/isbre_near.sgz"
+format = "sgz"
+description = "A cube of 16 by 12 traces with their SEG-Y headers"
+size_bytes = 62464
+
+[[demo.data_files]]
+path = "data/outlines/licences.shp"
+format = "shapefile"
+description = "Outlines of three licences"
+size_bytes = 508
+
+[[demo.data_files]]
+path = "data/outlines/licences.shx"
+format = "shapefile"
+description = "Index of the outlines"
+size_bytes = 124
+
+[[demo.data_files]]
+path = "data/outlines/licences.dbf"
+format = "shapefile"
+description = "Name, holder and area of each licence"
+size_bytes = 271
+
+[[demo.data_files]]
+path = "data/properties/isbre_props.grdecl"
+format = "grdecl"
+description = "Two properties of 240 cells with no grid, and a multiplication after them"
+size_bytes = 3567
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.data_exchange.logs"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.data_exchange.logs_here"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.data_exchange.logs_bare"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.data_exchange.first_pass"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.data_exchange.second_pass"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.data_exchange.cube"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.data_exchange.cube_bare"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.data_exchange.licences"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.data_exchange.outlines"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.data_exchange.properties"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.data_exchange.accepted_wells"

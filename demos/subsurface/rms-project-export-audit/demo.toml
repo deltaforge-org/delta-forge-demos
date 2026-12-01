@@ -1,0 +1,104 @@
+[demo]
+id = "rms-project-export-audit"
+name = "Reservoir Modelling Project Export Audit"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A partner exports a reservoir modelling project and the operator audits it before it is loaded: grid parameters in ROFF, wells in the RMS well format and surfaces in Irap. The demo reads four parameters with the names of their codes, two of the four alone, and what is undefined either as NULL or as the -999 it is written as, which makes a mean porosity of -39.8 out of 0.199. It reads well names with spaces and the place of the head after them, two logs without a head, and a head under another name, a binary surface by its bytes and not its extension, and a surface another package filled with 99999 until undefined_value says what that is. Thickness comes out of a join of the two lattices. The files were written with roffio and xtgeo, and every expected value was computed by roffio, xtgeo and DuckDB."""
+categories = ["subsurface", "energy", "data-quality"]
+tags = [
+    "subsurface",
+    "roff",
+    "rmswell",
+    "irap",
+    "reservoir-modelling",
+    "undefined-values",
+    "grid-properties",
+    "well-logs",
+    "surfaces",
+    "cross-validation",
+    "idempotent",
+    "delta",
+    "intermediate",
+]
+difficulty = "intermediate"
+estimated_time_minutes = 6
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/parameters/2026-06-01_project.roff"
+format = "roff"
+description = "Four parameters of a grid of 20 by 15 by 10 cells, two with code names"
+size_bytes = 48673
+
+[[demo.data_files]]
+path = "data/wells/T-1.rmswell"
+format = "rmswell"
+description = "Well NO 34/8-T-1 H, 60 samples of five logs"
+size_bytes = 4142
+
+[[demo.data_files]]
+path = "data/wells/T-2.rmswell"
+format = "rmswell"
+description = "Well NO 34/8-T-2, 80 samples of five logs"
+size_bytes = 5457
+
+[[demo.data_files]]
+path = "data/wells/T-3.rmswell"
+format = "rmswell"
+description = "Well NO 34/8-T-3 A, 100 samples of five logs"
+size_bytes = 6773
+
+[[demo.data_files]]
+path = "data/renamed/top_reservoir.map"
+format = "irap"
+description = "Top reservoir as Irap binary, 30 by 24 nodes turned by 20 degrees"
+size_bytes = 3172
+
+[[demo.data_files]]
+path = "data/foreign/base_reservoir.irap"
+format = "irap"
+description = "Base reservoir as Irap ASCII, with 99999 where there is no surface"
+size_bytes = 8773
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.project_audit.parameters"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.project_audit.porosity"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.project_audit.as_written"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.project_audit.wells"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.project_audit.wells_prefixed"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.project_audit.wells_two_logs"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.project_audit.top"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.project_audit.base_as_is"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.project_audit.base"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.project_audit.well_summary"

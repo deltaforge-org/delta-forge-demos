@@ -1,0 +1,221 @@
+[demo]
+id = "interrupted-transfer-recovery"
+name = "What a Broken Line Left"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A field camp sends nine deliveries over a satellite line that breaks in every one of them: SEG-Y, a SEG-D record of seabed nodes, GRDECL arrays, P1/90, P2/11 and P6/11 navigation, AGS4 boreholes, WITSML wells and GeoJSON lines. A file that is cut short is an error that says where it ends, because part of an easting is another easting. on_damage reads what is whole before that, or leaves out the record that is not, and the record that was left out is there among the remarks. Two days later the files come again, and what had been read of them is held against what they are: 31 traces, sample for sample, two of the three components of a slice, 45 cells and not the 46th whose number was cut in two, 23 shots and not one 455 km away, five wells in the encoding they say. The loader keeps what was recovered once. Every expected value was computed by segyio, ObsPy, xtgeo, PROJ, python-ags4, lxml and DuckDB."""
+categories = ["subsurface", "energy", "data-quality"]
+tags = [
+    "subsurface",
+    "damaged-files",
+    "on-damage",
+    "recovery",
+    "segy",
+    "segd",
+    "grdecl",
+    "p190",
+    "p211",
+    "p611",
+    "ags4",
+    "witsml",
+    "geojson",
+    "encoding",
+    "cross-validation",
+    "idempotent",
+    "delta",
+    "intermediate",
+]
+difficulty = "intermediate"
+estimated_time_minutes = 6
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/received/seismic/KV-19_line_4.sgy"
+format = "segy"
+description = "48 traces of 100 samples, as it arrived"
+size_bytes = 23817
+
+[[demo.data_files]]
+path = "data/resent/seismic/KV-19_line_4.sgy"
+format = "segy"
+description = "48 traces of 100 samples, sent again"
+size_bytes = 34320
+
+[[demo.data_files]]
+path = "data/received/nodes/KV-19_0031.segd"
+format = "segd"
+description = "Twelve traces of a rev 1.6 node record, as it arrived"
+size_bytes = 5771
+
+[[demo.data_files]]
+path = "data/resent/nodes/KV-19_0031.segd"
+format = "segd"
+description = "Twelve traces of a rev 1.6 node record, sent again"
+size_bytes = 8208
+
+[[demo.data_files]]
+path = "data/received/properties/kv19_props.grdecl"
+format = "grdecl"
+description = "Porosity and permeability of 120 cells, as it arrived"
+size_bytes = 1235
+
+[[demo.data_files]]
+path = "data/resent/properties/kv19_props.grdecl"
+format = "grdecl"
+description = "Porosity and permeability of 120 cells, sent again"
+size_bytes = 1778
+
+[[demo.data_files]]
+path = "data/received/postplot/1998-06-14_hw98_base_1001.p190"
+format = "ukooa"
+description = "40 shots of P1/90, as it arrived"
+size_bytes = 2849
+
+[[demo.data_files]]
+path = "data/resent/postplot/1998-06-14_hw98_base_1001.p190"
+format = "ukooa"
+description = "40 shots of P1/90, sent again"
+size_bytes = 4193
+
+[[demo.data_files]]
+path = "data/received/positioning/2026-08-03_hw26m_1001.p211"
+format = "p2nav"
+description = "P2/11 raw positioning, 124 observations, as it arrived"
+size_bytes = 1809
+
+[[demo.data_files]]
+path = "data/resent/positioning/2026-08-03_hw26m_1001.p211"
+format = "p2nav"
+description = "P2/11 raw positioning, 124 observations, sent again"
+size_bytes = 7270
+
+[[demo.data_files]]
+path = "data/received/bins/2026-07-06_hild_west_3d_acquisition.p611"
+format = "bingrid"
+description = "A P6/11 bin grid of 99 nodes, as it arrived"
+size_bytes = 3836
+
+[[demo.data_files]]
+path = "data/resent/bins/2026-07-06_hild_west_3d_acquisition.p611"
+format = "bingrid"
+description = "A P6/11 bin grid of 99 nodes, sent again"
+size_bytes = 5375
+
+[[demo.data_files]]
+path = "data/received/boreholes/KV19_camp.ags"
+format = "ags4"
+description = "Ten boreholes and 40 strata of AGS4, as it arrived"
+size_bytes = 2145
+
+[[demo.data_files]]
+path = "data/resent/boreholes/KV19_camp.ags"
+format = "ags4"
+description = "Ten boreholes and 40 strata of AGS4, sent again"
+size_bytes = 3117
+
+[[demo.data_files]]
+path = "data/received/wells/kvitnut_wells.xml"
+format = "witsml"
+description = "Eight WITSML wells in ISO-8859-1, as it arrived"
+size_bytes = 1289
+
+[[demo.data_files]]
+path = "data/resent/wells/kvitnut_wells.xml"
+format = "witsml"
+description = "Eight WITSML wells in ISO-8859-1, sent again"
+size_bytes = 1893
+
+[[demo.data_files]]
+path = "data/received/tracks/kv19_tracks.geojsonl"
+format = "geojson"
+description = "Twelve GeoJSON features, one to a line, as it arrived"
+size_bytes = 1778
+
+[[demo.data_files]]
+path = "data/resent/tracks/kv19_tracks.geojsonl"
+format = "geojson"
+description = "Twelve GeoJSON features, one to a line, sent again"
+size_bytes = 1827
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.broken_line.seismic_received"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.broken_line.seismic_resent"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.broken_line.nodes_received"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.broken_line.nodes_resent"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.broken_line.properties_received"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.broken_line.properties_resent"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.broken_line.postplot_received"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.broken_line.postplot_resent"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.broken_line.postplot_remarks"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.broken_line.positioning_received"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.broken_line.positioning_resent"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.broken_line.bins_received"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.broken_line.bins_resent"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.broken_line.boreholes_received"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.broken_line.boreholes_resent"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.broken_line.wells_received"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.broken_line.wells_resent"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.broken_line.tracks_received"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.broken_line.tracks_resent"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.broken_line.recovery"

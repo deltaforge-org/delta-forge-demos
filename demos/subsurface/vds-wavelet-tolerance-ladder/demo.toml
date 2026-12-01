@@ -1,0 +1,97 @@
+[demo]
+id = "vds-wavelet-tolerance-ladder"
+name = "Wavelet Tolerance Ladder"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A cube is to be streamed to an office with a thin line and the question is how hard it may be compressed. The demo reads one amplitude cube seven times, as a reference, at three wavelet tolerances, with each block normalised, and with the two lossless wavelets, and measures what each took away: the lossless copies are the reference in all 92160 samples, the error grows with the tolerance from 0.14 to 1.64, and a tolerance turns out to be a target rather than a bound, one sample beyond it at the lowest. The fold of the survey, 16-bit integers under a lossless wavelet, is every integer again. The loader keeps the error of each trace of each copy once. The files were written with OpenVDS, the reference implementation, and every expected value was computed by OpenVDS and DuckDB."""
+categories = ["subsurface", "energy", "data-quality"]
+tags = [
+    "subsurface",
+    "vds",
+    "openvds",
+    "wavelet-compression",
+    "lossless",
+    "compression-tolerance",
+    "seismic-volume",
+    "fidelity",
+    "cross-validation",
+    "idempotent",
+    "delta",
+    "advanced",
+]
+difficulty = "advanced"
+estimated_time_minutes = 6
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/cube/tampen_none.vds"
+format = "vds"
+description = "The cube without a wavelet, the reference"
+size_bytes = 364298
+
+[[demo.data_files]]
+path = "data/cube/tampen_wavelet_01.vds"
+format = "vds"
+description = "The cube wavelet compressed to a tolerance of 1"
+size_bytes = 104849
+
+[[demo.data_files]]
+path = "data/cube/tampen_wavelet_04.vds"
+format = "vds"
+description = "The cube wavelet compressed to a tolerance of 4"
+size_bytes = 80901
+
+[[demo.data_files]]
+path = "data/cube/tampen_wavelet_16.vds"
+format = "vds"
+description = "The cube wavelet compressed to a tolerance of 16"
+size_bytes = 55761
+
+[[demo.data_files]]
+path = "data/cube/tampen_normalized_04.vds"
+format = "vds"
+description = "The cube wavelet compressed to a tolerance of 4, each block normalised"
+size_bytes = 54305
+
+[[demo.data_files]]
+path = "data/cube/tampen_lossless.vds"
+format = "vds"
+description = "The cube under a lossless wavelet"
+size_bytes = 336761
+
+[[demo.data_files]]
+path = "data/cube/tampen_normalized_lossless.vds"
+format = "vds"
+description = "The cube under a lossless wavelet, each block normalised"
+size_bytes = 337877
+
+[[demo.data_files]]
+path = "data/fold/tampen_fold_zip.vds"
+format = "vds"
+description = "The fold of the survey, 16-bit integers"
+size_bytes = 30256
+
+[[demo.data_files]]
+path = "data/fold/tampen_fold_lossless.vds"
+format = "vds"
+description = "The fold of the survey under a lossless wavelet"
+size_bytes = 82490
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.tolerance_ladder.cube"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.tolerance_ladder.traces"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.tolerance_ladder.fold"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.tolerance_ladder.trace_fidelity"

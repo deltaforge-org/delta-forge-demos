@@ -1,0 +1,68 @@
+[demo]
+id = "segp1-datum-audit"
+name = "Legacy Navigation Datum Audit"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """Two surveys of the shelf south of Long Island, shot in the 1990s and published by the U.S. Geological Survey with their navigation in SEG-P1, the fixed-width format of 1983. The files are real and unchanged. A record has a position twice, as an angle and on the map, and a header says in words which spheroid it is of, and the audit is whether the three agree. They do not: both headers say NAD83, and all 516 positions are 211 m from where PROJ puts their angles on it, while on Clarke 1866, which is NAD27, none is off by a metre. The same comparison shows that every column was read from its place, seconds with blanks in them among them. The demo reads the records that are not positions, states the dialect as well as finding it, and loads each line once. PROJ, through pyproj, is the measure, and every expected value was computed by PROJ and DuckDB."""
+categories = ["subsurface", "energy", "data-quality"]
+tags = [
+    "subsurface",
+    "ukooa",
+    "segp1",
+    "navigation",
+    "datum",
+    "nad27",
+    "nad83",
+    "real-data",
+    "usgs",
+    "proj",
+    "geodesy",
+    "cross-validation",
+    "idempotent",
+    "delta",
+    "advanced",
+]
+difficulty = "advanced"
+estimated_time_minutes = 6
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/navigation/a1sp1k.seg"
+format = "ukooa"
+description = "SEG-P1 navigation of USGS Open-File Report 00-242, 349 positions"
+size_bytes = 30253
+
+[[demo.data_files]]
+path = "data/navigation/fire200.seg"
+format = "ukooa"
+description = "SEG-P1 navigation of USGS Open-File Report 00-396, 167 positions"
+size_bytes = 15332
+
+[[demo.data_files]]
+path = "data/reference/proj_positions.csv"
+format = "csv"
+description = "The positions as PROJ projects their angles on three ellipsoids"
+size_bytes = 54499
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.datum_audit.positions"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.datum_audit.stated"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.datum_audit.headers"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.datum_audit.reference"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.datum_audit.line_audit"

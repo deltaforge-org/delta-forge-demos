@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='ISO-8859-1'?>
+<wells xmlns="http://www.witsml.org/schemas/1series" version="1.4.1.1">
+  <well uid="kv19-1">
+    <name>KV-19-1</name>
+    <field>Kvitnut</field>
+    <operator>Øvre Energi &amp; Co</operator>
+    <statusWell>completed</statusWell>
+    <wellheadElevation uom="m">216.0</wellheadElevation>
+  </well>
+  <well uid="kv19-2">
+    <name>KV-19-2</name>
+    <field>Kvitnut</field>
+    <operator>Blåfjell AS</operator>
+    <statusWell>completed</statusWell>
+    <wellheadElevation uom="m">219.5</wellheadElevation>
+  </well>
+  <well uid="kv19-3">
+    <name>KV-19-3</name>
+    <field>Kvitnut</field>
+    <operator>Øvre Energi &amp; Co</operator>
+    <statusWell>completed</statusWell>
+    <wellheadElevation uom="m">223.0</wellheadElevation>
+  </well>
+  <well uid="kv19-4">
+    <name>KV-19-4</name>
+    <field>Kvitnut</field>
+    <operator>Blåfjell AS</operator>
+    <statusWell>completed</statusWell>
+    <wellheadElevation uom="m">226.5</wellheadElevation>
+  </well>
+  <well uid="kv19-5">
+    <name>KV-19-5</name>
+    <field>Kvitnut</field>
+    <operator>Øvre Energi &amp; Co</operator>
+    <statusWell>drilling</statusWell>
+    <wellheadElevation uom="m">230.0</wellheadElevation>
+  </well>
+  <well uid="kv19-6">
+    <name>KV-19-6</name>
+    <field>Kvitnut</field>
+    <operator>Blåfjell AS</operator>
+    <statusWell>drilling</statusWell>
+    <wellheadElevation uom="m">233.5</wellheadElevation>
+  </well>
+  <well uid="kv19-7">
+    <name>KV-19-7</name>
+    <field>Kvitnut</field>
+    <operator>Øvre Energi &amp; Co</operator>
+    <statusWell>drilling</statusWell>
+    <wellheadElevation uom="m">237.0</wellheadElevation>
+  </well>
+  <well uid="kv19-8">
+    <name>KV-19-8</name>
+    <field>Kvitnut</field>
+    <operator>Blåfjell AS</operator>
+    <statusWell>drilling</statusWell>
+    <wellheadElevation uom="m">240.5</wellheadElevation>
+  </well>
+</wells>

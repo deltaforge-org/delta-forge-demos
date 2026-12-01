@@ -1,0 +1,187 @@
+[demo]
+id = "geotiff-compressed-map-archive"
+name = "Compressed Map Archive"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A survey department takes over an archive of scanned maps that thirty years of software has written, each with the compression it had. The demo reads one map without compression and as PackBits, LZW, Deflate, ZSTD, LZMA and LERC in three ways, in strips and in predicted tiles, and holds nine times 11520 pixels against the reference with none that differs. A depth grid in LERC is off by no more than its bound, a JPEG by at most two greys, and an ink drawing of one bit a pixel is the same drawing out of three kinds of fax. Three sheets of different sizes in a file are read all at once and one by one. The files were written with GDAL and tifffile, and every expected value was computed by GDAL, tifffile and DuckDB."""
+categories = ["subsurface", "energy", "data-quality"]
+tags = [
+    "subsurface",
+    "geotiff",
+    "compression",
+    "lerc",
+    "jpeg",
+    "ccitt-fax",
+    "lzma",
+    "zstd",
+    "multi-page-tiff",
+    "raster",
+    "cross-validation",
+    "idempotent",
+    "delta",
+    "advanced",
+]
+difficulty = "advanced"
+estimated_time_minutes = 6
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/lossless/grey_none.tif"
+format = "geotiff"
+description = "The grey map without compression"
+size_bytes = 11888
+
+[[demo.data_files]]
+path = "data/lossless/grey_packbits.tif"
+format = "geotiff"
+description = "The grey map as PackBits"
+size_bytes = 10862
+
+[[demo.data_files]]
+path = "data/lossless/grey_lzw.tif"
+format = "geotiff"
+description = "The grey map as LZW"
+size_bytes = 7947
+
+[[demo.data_files]]
+path = "data/lossless/grey_deflate.tif"
+format = "geotiff"
+description = "The grey map as Deflate"
+size_bytes = 5957
+
+[[demo.data_files]]
+path = "data/lossless/grey_zstd.tif"
+format = "geotiff"
+description = "The grey map as ZSTD"
+size_bytes = 6957
+
+[[demo.data_files]]
+path = "data/lossless/grey_lzma.tif"
+format = "geotiff"
+description = "The grey map as LZMA"
+size_bytes = 2780
+
+[[demo.data_files]]
+path = "data/lossless/grey_lerc.tif"
+format = "geotiff"
+description = "The grey map as LERC with no error"
+size_bytes = 5060
+
+[[demo.data_files]]
+path = "data/lossless/grey_lerc_deflate.tif"
+format = "geotiff"
+description = "The grey map as LERC in Deflate"
+size_bytes = 4209
+
+[[demo.data_files]]
+path = "data/lossless/grey_lerc_zstd.tif"
+format = "geotiff"
+description = "The grey map as LERC in ZSTD"
+size_bytes = 4326
+
+[[demo.data_files]]
+path = "data/lossless/grey_tiled_predicted.tif"
+format = "geotiff"
+description = "The grey map as Deflate in tiles with a predictor"
+size_bytes = 3823
+
+[[demo.data_files]]
+path = "data/bounded/depth_exact.tif"
+format = "geotiff"
+description = "A depth grid, exact"
+size_bytes = 29427
+
+[[demo.data_files]]
+path = "data/bounded/depth_lerc_0_01.tif"
+format = "geotiff"
+description = "The depth grid as LERC, off by at most 0.01"
+size_bytes = 18485
+
+[[demo.data_files]]
+path = "data/bounded/depth_lerc_0_5.tif"
+format = "geotiff"
+description = "The depth grid as LERC, off by at most 0.5"
+size_bytes = 10591
+
+[[demo.data_files]]
+path = "data/bounded/depth_lerc_4_0.tif"
+format = "geotiff"
+description = "The depth grid as LERC, off by at most 4"
+size_bytes = 6552
+
+[[demo.data_files]]
+path = "data/photograph/grey_jpeg.tif"
+format = "geotiff"
+description = "The grey map as JPEG"
+size_bytes = 1602
+
+[[demo.data_files]]
+path = "data/drawings/ink_none.tif"
+format = "geotiff"
+description = "An ink drawing of one bit a pixel, without compression"
+size_bytes = 1800
+
+[[demo.data_files]]
+path = "data/drawings/ink_packbits.tif"
+format = "geotiff"
+description = "An ink drawing of one bit a pixel, as PackBits"
+size_bytes = 1722
+
+[[demo.data_files]]
+path = "data/drawings/ink_ccittrle.tif"
+format = "geotiff"
+description = "An ink drawing of one bit a pixel, as fax rows"
+size_bytes = 1086
+
+[[demo.data_files]]
+path = "data/drawings/ink_ccittfax3.tif"
+format = "geotiff"
+description = "An ink drawing of one bit a pixel, as group 3 fax"
+size_bytes = 1156
+
+[[demo.data_files]]
+path = "data/drawings/ink_ccittfax4.tif"
+format = "geotiff"
+description = "An ink drawing of one bit a pixel, as group 4 fax"
+size_bytes = 571
+
+[[demo.data_files]]
+path = "data/sheets/three_sheets.tif"
+format = "geotiff"
+description = "Three sheets of different sizes and compressions in one file"
+size_bytes = 1680
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.map_archive.images"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.map_archive.lossless"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.map_archive.bounded"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.map_archive.photograph"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.map_archive.drawings"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.map_archive.sheets"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.map_archive.second"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.map_archive.audited"

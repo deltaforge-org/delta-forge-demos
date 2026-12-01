@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="gcmax" x1="0" y1="80" x2="80" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b45309"/>
+      <stop offset="1" stop-color="#a5f3fc"/>
+    </linearGradient>
+  </defs>
+  <!-- A folded map in a press. -->
+  <path d="M12 10h56M12 70h56" stroke="url(#gcmax)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M40 10v10M40 60v10" stroke="url(#gcmax)" stroke-width="2"/>
+  <path d="M16 26l16-5 16 5 16-5v33l-16 5-16-5-16 5z" fill="url(#gcmax)" opacity=".2" stroke="url(#gcmax)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M32 21v33M48 26v33" stroke="url(#gcmax)" stroke-width="1.2"/>
+  <path d="M18 42c8-8 12 4 20-2s14-10 24-6" stroke="url(#gcmax)" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <path d="M40 20l-3 4h6zM40 60l-3-4h6z" fill="url(#gcmax)"/>
+</svg>

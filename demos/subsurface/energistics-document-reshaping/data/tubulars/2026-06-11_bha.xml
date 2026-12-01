@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tubulars xmlns="http://www.witsml.org/schemas/1series" version="1.4.1.1">
+  <tubular uidWell="w-NH-21" uidWellbore="wb-1" uid="t-1">
+    <nameWell>NH-21</nameWell>
+    <name>BHA 4</name>
+    <typeTubularAssy>drilling</typeTubularAssy>
+    <tubularComponent uid="c-1-1">
+      <typeTubularComp>bit</typeTubularComp>
+      <sequence>1</sequence>
+      <od uom="m">0.3112</od>
+      <len uom="m">0.25</len>
+      <wtPerLen uom="kg/m">92.0</wtPerLen>
+    </tubularComponent>
+    <tubularComponent uid="c-1-2">
+      <typeTubularComp>rotary steerable</typeTubularComp>
+      <sequence>2</sequence>
+      <od uom="m">0.2413</od>
+      <len uom="m">7.60</len>
+      <wtPerLen uom="kg/m">260.5</wtPerLen>
+    </tubularComponent>
+    <tubularComponent uid="c-1-3">
+      <typeTubularComp>MWD</typeTubularComp>
+      <sequence>3</sequence>
+      <od uom="m">0.2096</od>
+      <len uom="m">9.40</len>
+      <wtPerLen uom="kg/m">224.0</wtPerLen>
+    </tubularComponent>
+    <tubularComponent uid="c-1-4">
+      <typeTubularComp>drill collar</typeTubularComp>
+      <sequence>4</sequence>
+      <od uom="m">0.2096</od>
+      <len uom="m">27.90</len>
+      <wtPerLen uom="kg/m">219.5</wtPerLen>
+    </tubularComponent>
+    <tubularComponent uid="c-1-5">
+      <typeTubularComp>heavy weight drill pipe</typeTubularComp>
+      <sequence>5</sequence>
+      <od uom="m">0.1270</od>
+      <len uom="m">55.80</len>
+      <wtPerLen uom="kg/m">73.4</wtPerLen>
+    </tubularComponent>
+    <tubularComponent uid="c-1-6">
+      <typeTubularComp>drill pipe</typeTubularComp>
+      <sequence>6</sequence>
+      <od uom="m">0.1270</od>
+      <len uom="m">2890.00</len>
+      <wtPerLen uom="kg/m">29.0</wtPerLen>
+    </tubularComponent>
+  </tubular>
+  <tubular uidWell="w-NH-22" uidWellbore="wb-2" uid="t-2">
+    <nameWell>NH-22</nameWell>
+    <name>BHA 5</name>
+    <typeTubularAssy>drilling</typeTubularAssy>
+    <tubularComponent uid="c-2-1">
+      <typeTubularComp>bit</typeTubularComp>
+      <sequence>1</sequence>
+      <od uom="m">0.3112</od>
+      <len uom="m">1.75</len>
+      <wtPerLen uom="kg/m">92.0</wtPerLen>
+    </tubularComponent>
+    <tubularComponent uid="c-2-2">
+      <typeTubularComp>rotary steerable</typeTubularComp>
+      <sequence>2</sequence>
+      <od uom="m">0.2413</od>
+      <len uom="m">9.10</len>
+      <wtPerLen uom="kg/m">260.5</wtPerLen>
+    </tubularComponent>
+    <tubularComponent uid="c-2-3">
+      <typeTubularComp>MWD</typeTubularComp>
+      <sequence>3</sequence>
+      <od uom="m">0.2096</od>
+      <len uom="m">10.90</len>
+      <wtPerLen uom="kg/m">224.0</wtPerLen>
+    </tubularComponent>
+    <tubularComponent uid="c-2-4">
+      <typeTubularComp>drill collar</typeTubularComp>
+      <sequence>4</sequence>
+      <od uom="m">0.2096</od>
+      <len uom="m">29.40</len>
+      <wtPerLen uom="kg/m">219.5</wtPerLen>
+    </tubularComponent>
+    <tubularComponent uid="c-2-5">
+      <typeTubularComp>heavy weight drill pipe</typeTubularComp>
+      <sequence>5</sequence>
+      <od uom="m">0.1270</od>
+      <len uom="m">57.30</len>
+      <wtPerLen uom="kg/m">73.4</wtPerLen>
+    </tubularComponent>
+  </tubular>
+  <tubular uidWell="w-NH-30" uidWellbore="wb-3" uid="t-3">
+    <nameWell>NH-30</nameWell>
+    <name>BHA 6</name>
+    <typeTubularAssy>drilling</typeTubularAssy>
+    <tubularComponent uid="c-3-1">
+      <typeTubularComp>bit</typeTubularComp>
+      <sequence>1</sequence>
+      <od uom="m">0.3112</od>
+      <len uom="m">3.25</len>
+      <wtPerLen uom="kg/m">92.0</wtPerLen>
+    </tubularComponent>
+    <tubularComponent uid="c-3-2">
+      <typeTubularComp>rotary steerable</typeTubularComp>
+      <sequence>2</sequence>
+      <od uom="m">0.2413</od>
+      <len uom="m">10.60</len>
+      <wtPerLen uom="kg/m">260.5</wtPerLen>
+    </tubularComponent>
+    <tubularComponent uid="c-3-3">
+      <typeTubularComp>MWD</typeTubularComp>
+      <sequence>3</sequence>
+      <od uom="m">0.2096</od>
+      <len uom="m">12.40</len>
+      <wtPerLen uom="kg/m">224.0</wtPerLen>
+    </tubularComponent>
+    <tubularComponent uid="c-3-4">
+      <typeTubularComp>drill collar</typeTubularComp>
+      <sequence>4</sequence>
+      <od uom="m">0.2096</od>
+      <len uom="m">30.90</len>
+      <wtPerLen uom="kg/m">219.5</wtPerLen>
+    </tubularComponent>
+  </tubular>
+</tubulars>

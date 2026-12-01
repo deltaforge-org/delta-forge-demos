@@ -1,0 +1,74 @@
+[demo]
+id = "ags3-archive-migration"
+name = "Ground Investigation Archive Migration"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A river wall was investigated in 1998 and delivered in AGS3, and has since been issued again in AGS4 by hand. Before the archive copy is retired the demo holds the two against each other. The old file has other marks than the new one, no types, a description that goes on under a continuation mark, quotes inside quoted text and a group of the project's own, and is read as the same groups. All 32 descriptions agree letter for letter, all eight holes are where they were, and the comparison finds the two mistakes of whoever typed the new one: a stratum whose base moved by 0.1 m and a test result of 51. The loader takes over the strata that agree, once. The AGS4 was written with python-ags4, and every expected value was computed by Python's CSV reader, python-ags4 and DuckDB."""
+categories = ["subsurface", "energy", "data-quality"]
+tags = [
+    "subsurface",
+    "ags4",
+    "ags3",
+    "geotechnical",
+    "ground-investigation",
+    "archive-migration",
+    "reconciliation",
+    "cross-validation",
+    "idempotent",
+    "delta",
+    "intermediate",
+]
+difficulty = "intermediate"
+estimated_time_minutes = 5
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/ags3/1998_pier_4.ags"
+format = "ags4"
+description = "The investigation as delivered in 1998, AGS3"
+size_bytes = 4380
+
+[[demo.data_files]]
+path = "data/ags4/2026_pier_4.ags"
+format = "ags4"
+description = "The investigation as issued again, AGS4, with two mistakes"
+size_bytes = 4912
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.ags_migration.archive"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.ags_migration.old_holes"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.ags_migration.old_strata"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.ags_migration.old_tests"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.ags_migration.old_piles"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.ags_migration.new_locations"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.ags_migration.new_strata"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.ags_migration.new_tests"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.ags_migration.migrated_strata"

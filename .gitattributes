@@ -65,3 +65,18 @@ demos/subsurface/witsml-realtime-log-curves/data/landing/*.xml -text
 demos/subsurface/**/*.h5  -text binary
 demos/subsurface/**/*.zip -text binary
 demos/subsurface/**/*.gz  -text binary
+# Added with the demos of 2026-12-01. SEG-P1 is fixed-width text under whatever
+# name its producer gave it, and the sizes of all of these are in the manifest.
+*.seg     -text
+*.rmswell -text
+*.su      -text binary
+*.UNSMRY  -text binary
+*.SMSPEC  -text binary
+*.RFT     -text binary
+*.S00*    -text binary
+*.map     -text binary
+*.roff    -text binary
+demos/subsurface/segy-seismic-unix-exchange/data/**/*.dat -text binary
+demos/subsurface/segp1-datum-audit/data/**/*.csv -text
+demos/subsurface/energistics-document-reshaping/data/** -text
+demos/subsurface/interrupted-transfer-recovery/data/** -text

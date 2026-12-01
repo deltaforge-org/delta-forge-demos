@@ -1,0 +1,89 @@
+[demo]
+id = "energistics-document-reshaping"
+name = "Documents of Another Shape"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """WITSML, PRODML and GeoJSON are read by profiles that know where the rows of an ordinary document are, and four documents here are not ordinary. Bottom hole assemblies have parts, and are read a row an assembly, a row a part, and the parts by themselves. A mud log has up to three rocks in an interval, and the rocks are a list in the interval, kept whole with their identifiers, or rows. Ten well tests are two levels down in a vendor's envelope and nine installations inside what a web service put around them, and what a row is, is said. Nothing of a document is lost on the way: an assembly with nothing to explode is a row, every repeated element is there, and the spaces and the characters XML writes as entities are as they were. The loader keeps the weight of each assembly once. Every expected value was computed by libxml2, Python's JSON reader and DuckDB."""
+categories = ["subsurface", "energy", "data-quality"]
+tags = [
+    "subsurface",
+    "witsml",
+    "prodml",
+    "geojson",
+    "energistics",
+    "xml",
+    "document-shape",
+    "explode",
+    "tubular",
+    "mud-log",
+    "cross-validation",
+    "idempotent",
+    "delta",
+    "intermediate",
+]
+difficulty = "intermediate"
+estimated_time_minutes = 5
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/tubulars/2026-06-11_bha.xml"
+format = "witsml"
+description = "Three bottom hole assemblies of four to six parts"
+size_bytes = 4321
+
+[[demo.data_files]]
+path = "data/mudlogs/2026-06-12_mudlog.xml"
+format = "witsml"
+description = "A mud log of twelve intervals with up to three rocks in each"
+size_bytes = 6509
+
+[[demo.data_files]]
+path = "data/tests/2026-06-13_welltests.xml"
+format = "prodml"
+description = "Ten well tests in a vendor's own envelope"
+size_bytes = 2092
+
+[[demo.data_files]]
+path = "data/installations/2026-06-14_installations.geojson"
+format = "geojson"
+description = "Nine features inside the reply of a web service"
+size_bytes = 2624
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.document_shapes.assemblies"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.document_shapes.parts"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.document_shapes.parts_alone"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.document_shapes.intervals"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.document_shapes.intervals_whole"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.document_shapes.rocks"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.document_shapes.well_tests"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.document_shapes.installations"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.document_shapes.assembly_weights"

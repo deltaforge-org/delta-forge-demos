@@ -1,0 +1,204 @@
+[demo]
+id = "segy-seismic-unix-exchange"
+name = "Seismic Line Exchange in Every Encoding"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A processing group takes the same seismic line from eleven partners and each writes a sample its own way. The demo reads it in ten SEG-Y sample encodings, hexadecimal and IEEE floats and signed and unsigned integers of one to eight bytes, and as Seismic Unix in both byte orders, and holds every one against the IEEE floats: 12000 samples in each of nine pairs and none that differs, at the same times and with the same headers. A Seismic Unix file under a name that does not say so is read because an option does, IEEE floats whose header says hexadecimal are wrong until sample_format corrects it, and a fine line shows that a hexadecimal float loses bits and never a millionth. Read in pieces of four kilobytes the file is the same file. The SEG-Y was written with segyio and the Seismic Unix with ObsPy, and every expected value was computed by segyio, ObsPy and DuckDB."""
+categories = ["subsurface", "energy", "data-quality"]
+tags = [
+    "subsurface",
+    "segy",
+    "seismic-unix",
+    "su",
+    "sample-formats",
+    "ibm-float",
+    "byte-order",
+    "interoperability",
+    "cross-validation",
+    "parallel-scan",
+    "idempotent",
+    "delta",
+    "advanced",
+]
+difficulty = "advanced"
+estimated_time_minutes = 6
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. DISCOVER's PATH and every LOCATION clause use this rather than the absolute data_path, because DISCOVER rejects an absolute path outright and a zone-relative one resolves under the zone's storage root wherever that is.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/encodings/ibm/HX-07_ibm.sgy"
+format = "segy"
+description = "The line as SEG-Y with sample format code 1"
+size_bytes = 66000
+
+[[demo.data_files]]
+path = "data/encodings/int32/HX-07_int32.sgy"
+format = "segy"
+description = "The line as SEG-Y with sample format code 2"
+size_bytes = 66000
+
+[[demo.data_files]]
+path = "data/encodings/int16/HX-07_int16.sgy"
+format = "segy"
+description = "The line as SEG-Y with sample format code 3"
+size_bytes = 42000
+
+[[demo.data_files]]
+path = "data/encodings/ieee32/HX-07_ieee32.sgy"
+format = "segy"
+description = "The line as SEG-Y with sample format code 5"
+size_bytes = 66000
+
+[[demo.data_files]]
+path = "data/encodings/ieee64/HX-07_ieee64.sgy"
+format = "segy"
+description = "The line as SEG-Y with sample format code 6"
+size_bytes = 114000
+
+[[demo.data_files]]
+path = "data/encodings/int8/HX-07_int8.sgy"
+format = "segy"
+description = "The line as SEG-Y with sample format code 8"
+size_bytes = 30000
+
+[[demo.data_files]]
+path = "data/encodings/uint32/HX-07_uint32.sgy"
+format = "segy"
+description = "The line as SEG-Y with sample format code 10"
+size_bytes = 66000
+
+[[demo.data_files]]
+path = "data/encodings/uint16/HX-07_uint16.sgy"
+format = "segy"
+description = "The line as SEG-Y with sample format code 11"
+size_bytes = 42000
+
+[[demo.data_files]]
+path = "data/encodings/uint64/HX-07_uint64.sgy"
+format = "segy"
+description = "The line as SEG-Y with sample format code 12"
+size_bytes = 114000
+
+[[demo.data_files]]
+path = "data/encodings/uint8/HX-07_uint8.sgy"
+format = "segy"
+description = "The line as SEG-Y with sample format code 16"
+size_bytes = 30000
+
+[[demo.data_files]]
+path = "data/fine/ieee32/HX-07_fine_ieee32.sgy"
+format = "segy"
+description = "A line of small fractions as IEEE floats"
+size_bytes = 66000
+
+[[demo.data_files]]
+path = "data/fine/ibm/HX-07_fine_ibm.sgy"
+format = "segy"
+description = "The same fractions as hexadecimal floats"
+size_bytes = 66000
+
+[[demo.data_files]]
+path = "data/mislabelled/HX-07_mislabelled.sgy"
+format = "segy"
+description = "IEEE floats in a file whose header says hexadecimal"
+size_bytes = 66000
+
+[[demo.data_files]]
+path = "data/renamed/HX-07.dat"
+format = "segy"
+description = "Seismic Unix, little-endian, under a name that does not say so"
+size_bytes = 62400
+
+[[demo.data_files]]
+path = "data/su/HX-07_big_endian.su"
+format = "segy"
+description = "The line as Seismic Unix, big-endian"
+size_bytes = 62400
+
+[[demo.data_files]]
+path = "data/su/HX-07_little_endian.su"
+format = "segy"
+description = "The line as Seismic Unix, little-endian"
+size_bytes = 62400
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.line_exchange.enc_ibm"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.line_exchange.enc_int32"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.line_exchange.enc_int16"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.line_exchange.enc_ieee32"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.line_exchange.enc_ieee64"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.line_exchange.enc_int8"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.line_exchange.enc_uint32"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.line_exchange.enc_uint16"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.line_exchange.enc_uint64"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.line_exchange.enc_uint8"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.line_exchange.unix_samples"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.line_exchange.unix_traces"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.line_exchange.unix_renamed"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.line_exchange.as_labelled"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.line_exchange.relabelled"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.line_exchange.fine_ieee32"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.line_exchange.fine_ibm"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.line_exchange.in_pieces"
+
+[[demo.target_objects]]
+type = "external_table"
+name = "{{zone_name}}.line_exchange.preview"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.line_exchange.trace_energy"
