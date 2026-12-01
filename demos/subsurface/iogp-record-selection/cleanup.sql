@@ -11,4 +11,7 @@ DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.survey_exchange.as_declared WITH FIL
 DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.survey_exchange.corrected WITH FILES;
 DROP DELTA TABLE IF EXISTS {{zone_name}}.survey_exchange.shot_register WITH FILES;
 
+-- The demo's own folder, with the files that lie beside the ones its tables read
+DROP FOLDER 'iogp-record-selection' IF EXISTS IN ZONE {{zone_name}};
+
 DROP SCHEMA IF EXISTS {{zone_name}}.survey_exchange;

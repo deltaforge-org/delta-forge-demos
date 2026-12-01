@@ -21,4 +21,7 @@ DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.broken_line.tracks_received WITH FIL
 DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.broken_line.tracks_resent WITH FILES;
 DROP DELTA TABLE IF EXISTS {{zone_name}}.broken_line.recovery WITH FILES;
 
+-- The demo's own folder, with the files that lie beside the ones its tables read
+DROP FOLDER 'interrupted-transfer-recovery' IF EXISTS IN ZONE {{zone_name}};
+
 DROP SCHEMA IF EXISTS {{zone_name}}.broken_line;

@@ -21,4 +21,7 @@ DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.line_exchange.in_pieces WITH FILES;
 DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.line_exchange.preview WITH FILES;
 DROP DELTA TABLE IF EXISTS {{zone_name}}.line_exchange.trace_energy WITH FILES;
 
+-- The demo's own folder, with the files that lie beside the ones its tables read
+DROP FOLDER 'segy-seismic-unix-exchange' IF EXISTS IN ZONE {{zone_name}};
+
 DROP SCHEMA IF EXISTS {{zone_name}}.line_exchange;

@@ -10,4 +10,7 @@ DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.seismic_acquisition.record_1048 WITH
 DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.seismic_acquisition.field_records WITH FILES;
 DROP DELTA TABLE IF EXISTS {{zone_name}}.seismic_acquisition.trace_inventory WITH FILES;
 
+-- The demo's own folder, with the files that lie beside the ones its tables read
+DROP FOLDER 'segd-field-record-qc' IF EXISTS IN ZONE {{zone_name}};
+
 DROP SCHEMA IF EXISTS {{zone_name}}.seismic_acquisition;
