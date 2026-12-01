@@ -13541,7 +13541,7 @@
       "id": "subsurface",
       "name": "Subsurface & Energy",
       "icon": "mountain",
-      "description": "Upstream energy formats read in place: SEG-Y and SEG-D seismic, LAS, DLIS and LIS well logs, UKOOA P1/90 navigation, ZMAP+ grids, GRDECL and ECLIPSE simulation, RESQML models, WITSML drilling, PRODML production, and shapefile, GeoJSON and GeoTIFF geospatial. Each demo is an incremental load from a landing folder into Delta, several on real Volve and NLOG data."
+      "description": "Upstream energy formats read in place, 25 of them: SEG-Y, SEG-D, ZGY, SGZ and VDS seismic; LAS, DLIS and LIS well logs; RESQML, GRDECL, ROFF and RMS well models; Irap and ZMAP+ surfaces; ECLIPSE decks and output; UKOOA and IOGP navigation and bin grids; AGS site investigation; WITSML drilling and PRODML production; shapefile, GeoJSON and GeoTIFF. Most of the demos are an incremental load from a landing folder into Delta, several on real Volve, NLOG, Norne, BOEM and USGS data, with expected values computed outside the engine."
     },
     {
       "id": "delta-table",
