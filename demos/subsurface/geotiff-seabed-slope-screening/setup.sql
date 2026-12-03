@@ -49,7 +49,8 @@ USING GEOTIFF
 LOCATION '{{data_subdir}}/landing'
 OPTIONS (
     pixels = 'true',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.cable_route.backscatter
@@ -57,7 +58,8 @@ USING GEOTIFF
 LOCATION '{{data_subdir}}/backscatter'
 OPTIONS (
     pixels = 'true',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.cable_route.tile_index

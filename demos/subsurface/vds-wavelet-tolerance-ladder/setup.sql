@@ -44,14 +44,16 @@ USING VDS
 LOCATION '{{data_subdir}}/cube'
 OPTIONS (
     long_form = 'true',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.tolerance_ladder.traces
 USING VDS
 LOCATION '{{data_subdir}}/cube'
 OPTIONS (
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 
@@ -64,7 +66,8 @@ USING VDS
 LOCATION '{{data_subdir}}/fold'
 OPTIONS (
     long_form = 'true',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 

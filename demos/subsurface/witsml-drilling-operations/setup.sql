@@ -48,7 +48,7 @@ DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.drilling.survey_documents;
 
 DISCOVER {{zone_name}}.drilling.survey_documents
     PATH '{{data_subdir}}/landing'
-    WITH (FILE_METADATA = true);
+    WITH (FILE_METADATA = true, blank_undefined = 'true');
 
 
 -- ----------------------------------------------------------------------------

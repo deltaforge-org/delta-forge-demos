@@ -42,34 +42,34 @@ CREATE SCHEMA IF NOT EXISTS {{zone_name}}.line_exchange
 -- ----------------------------------------------------------------------------
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.line_exchange.enc_ibm
-USING SEGY LOCATION '{{data_subdir}}/encodings/ibm' OPTIONS (long_form = 'true');
+USING SEGY LOCATION '{{data_subdir}}/encodings/ibm' OPTIONS (long_form = 'true', headers = 'common');
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.line_exchange.enc_int32
-USING SEGY LOCATION '{{data_subdir}}/encodings/int32' OPTIONS (long_form = 'true');
+USING SEGY LOCATION '{{data_subdir}}/encodings/int32' OPTIONS (long_form = 'true', headers = 'common');
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.line_exchange.enc_int16
-USING SEGY LOCATION '{{data_subdir}}/encodings/int16' OPTIONS (long_form = 'true');
+USING SEGY LOCATION '{{data_subdir}}/encodings/int16' OPTIONS (long_form = 'true', headers = 'common');
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.line_exchange.enc_ieee32
-USING SEGY LOCATION '{{data_subdir}}/encodings/ieee32' OPTIONS (long_form = 'true');
+USING SEGY LOCATION '{{data_subdir}}/encodings/ieee32' OPTIONS (long_form = 'true', headers = 'common');
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.line_exchange.enc_ieee64
-USING SEGY LOCATION '{{data_subdir}}/encodings/ieee64' OPTIONS (long_form = 'true');
+USING SEGY LOCATION '{{data_subdir}}/encodings/ieee64' OPTIONS (long_form = 'true', headers = 'common');
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.line_exchange.enc_int8
-USING SEGY LOCATION '{{data_subdir}}/encodings/int8' OPTIONS (long_form = 'true');
+USING SEGY LOCATION '{{data_subdir}}/encodings/int8' OPTIONS (long_form = 'true', headers = 'common');
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.line_exchange.enc_uint32
-USING SEGY LOCATION '{{data_subdir}}/encodings/uint32' OPTIONS (long_form = 'true');
+USING SEGY LOCATION '{{data_subdir}}/encodings/uint32' OPTIONS (long_form = 'true', headers = 'common');
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.line_exchange.enc_uint16
-USING SEGY LOCATION '{{data_subdir}}/encodings/uint16' OPTIONS (long_form = 'true');
+USING SEGY LOCATION '{{data_subdir}}/encodings/uint16' OPTIONS (long_form = 'true', headers = 'common');
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.line_exchange.enc_uint64
-USING SEGY LOCATION '{{data_subdir}}/encodings/uint64' OPTIONS (long_form = 'true');
+USING SEGY LOCATION '{{data_subdir}}/encodings/uint64' OPTIONS (long_form = 'true', headers = 'common');
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.line_exchange.enc_uint8
-USING SEGY LOCATION '{{data_subdir}}/encodings/uint8' OPTIONS (long_form = 'true');
+USING SEGY LOCATION '{{data_subdir}}/encodings/uint8' OPTIONS (long_form = 'true', headers = 'common');
 
 
 -- ----------------------------------------------------------------------------
@@ -85,7 +85,8 @@ USING SEGY
 LOCATION '{{data_subdir}}/su'
 OPTIONS (
     long_form = 'true',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    headers = 'common'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.line_exchange.unix_traces
@@ -93,7 +94,8 @@ USING SEGY
 LOCATION '{{data_subdir}}/su'
 OPTIONS (
     include_samples = 'false',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    headers = 'common'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.line_exchange.unix_renamed
@@ -102,7 +104,8 @@ LOCATION '{{data_subdir}}/renamed'
 OPTIONS (
     su = 'true',
     file_extension = 'dat',
-    long_form = 'true'
+    long_form = 'true',
+    headers = 'common'
 );
 
 
@@ -114,7 +117,8 @@ CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.line_exchange.as_labelled
 USING SEGY
 LOCATION '{{data_subdir}}/mislabelled'
 OPTIONS (
-    long_form = 'true'
+    long_form = 'true',
+    headers = 'common'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.line_exchange.relabelled
@@ -122,14 +126,15 @@ USING SEGY
 LOCATION '{{data_subdir}}/mislabelled'
 OPTIONS (
     long_form = 'true',
-    sample_format = '5'
+    sample_format = '5',
+    headers = 'common'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.line_exchange.fine_ieee32
-USING SEGY LOCATION '{{data_subdir}}/fine/ieee32' OPTIONS (long_form = 'true');
+USING SEGY LOCATION '{{data_subdir}}/fine/ieee32' OPTIONS (long_form = 'true', headers = 'common');
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.line_exchange.fine_ibm
-USING SEGY LOCATION '{{data_subdir}}/fine/ibm' OPTIONS (long_form = 'true');
+USING SEGY LOCATION '{{data_subdir}}/fine/ibm' OPTIONS (long_form = 'true', headers = 'common');
 
 
 -- ----------------------------------------------------------------------------
@@ -145,7 +150,8 @@ LOCATION '{{data_subdir}}/encodings/ieee32'
 OPTIONS (
     long_form = 'true',
     split_target_bytes = '4096',
-    batch_size = '7'
+    batch_size = '7',
+    headers = 'common'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.line_exchange.preview
@@ -153,7 +159,8 @@ USING SEGY
 LOCATION '{{data_subdir}}/encodings/ieee32'
 OPTIONS (
     include_samples = 'false',
-    max_rows = '25'
+    max_rows = '25',
+    headers = 'common'
 );
 
 

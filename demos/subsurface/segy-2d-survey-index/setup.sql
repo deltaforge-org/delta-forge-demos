@@ -54,7 +54,8 @@ DISCOVER {{zone_name}}.seismic_survey.survey_lines
     PATH '{{data_subdir}}/landing'
     WITH (
         FILE_METADATA = true,
-        include_samples = 'false'
+        include_samples = 'false',
+        headers = 'common'
     );
 
 

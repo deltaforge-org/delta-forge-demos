@@ -55,7 +55,8 @@ USING GEOTIFF
 LOCATION '{{data_subdir}}/lossless'
 OPTIONS (
     pixels = 'true',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.map_archive.bounded
@@ -63,14 +64,16 @@ USING GEOTIFF
 LOCATION '{{data_subdir}}/bounded'
 OPTIONS (
     pixels = 'true',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.map_archive.photograph
 USING GEOTIFF
 LOCATION '{{data_subdir}}/photograph'
 OPTIONS (
-    pixels = 'true'
+    pixels = 'true',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.map_archive.drawings
@@ -78,7 +81,8 @@ USING GEOTIFF
 LOCATION '{{data_subdir}}/drawings'
 OPTIONS (
     pixels = 'true',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 
@@ -91,7 +95,8 @@ USING GEOTIFF
 LOCATION '{{data_subdir}}/sheets'
 OPTIONS (
     pixels = 'true',
-    directory = 'all'
+    directory = 'all',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.map_archive.second
@@ -99,7 +104,8 @@ USING GEOTIFF
 LOCATION '{{data_subdir}}/sheets'
 OPTIONS (
     pixels = 'true',
-    directory = '1'
+    directory = '1',
+    blank_undefined = 'true'
 );
 
 

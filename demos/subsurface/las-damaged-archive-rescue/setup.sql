@@ -63,7 +63,8 @@ OPTIONS (
     encoding = 'windows-1251',
     file_extension = 'las,zip',
     on_damage = 'skip',
-    file_metadata = '{"columns":["df_file_name","df_row_number"]}'
+    file_metadata = '{"columns":["df_file_name","df_row_number"]}',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.log_rescue.log_rows_stop
@@ -73,7 +74,8 @@ OPTIONS (
     encoding = 'windows-1251',
     file_extension = 'las,zip',
     on_damage = 'stop',
-    file_metadata = '{"columns":["df_file_name","df_row_number"]}'
+    file_metadata = '{"columns":["df_file_name","df_row_number"]}',
+    blank_undefined = 'true'
 );
 
 
@@ -92,7 +94,8 @@ OPTIONS (
     encoding = 'windows-1251',
     file_extension = 'las,zip',
     header_lines = 'true',
-    file_metadata = '{"columns":["df_file_name","df_row_number"]}'
+    file_metadata = '{"columns":["df_file_name","df_row_number"]}',
+    blank_undefined = 'true'
 );
 
 

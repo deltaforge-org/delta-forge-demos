@@ -42,7 +42,8 @@ USING SHAPEFILE
 LOCATION '{{data_subdir}}/landing/2026-05-04_authority_delivery.zip'
 OPTIONS (
     layer = 'licences',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    include_deleted = 'false'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.licence_delivery.licence_register
@@ -50,7 +51,8 @@ USING SHAPEFILE
 LOCATION '{{data_subdir}}/landing/2026-05-04_authority_delivery.zip'
 OPTIONS (
     layer = 'licences',
-    include_geometry = 'false'
+    include_geometry = 'false',
+    include_deleted = 'false'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.licence_delivery.pipelines
@@ -58,7 +60,8 @@ USING SHAPEFILE
 LOCATION '{{data_subdir}}/landing/2026-05-04_authority_delivery.zip'
 OPTIONS (
     layer = 'pipelines',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    include_deleted = 'false'
 );
 
 

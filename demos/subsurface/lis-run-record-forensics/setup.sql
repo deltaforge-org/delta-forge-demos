@@ -45,7 +45,8 @@ LOCATION '{{data_subdir}}/landing'
 OPTIONS (
     layout = '1',
     on_damage = 'stop',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.run_forensics.repeat_pass
@@ -53,7 +54,8 @@ USING LIS
 LOCATION '{{data_subdir}}/landing/2026-03-09_norddemo4_run2.lis'
 OPTIONS (
     layout = '2',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 
@@ -67,7 +69,8 @@ LOCATION '{{data_subdir}}/landing'
 OPTIONS (
     records = 'true',
     on_damage = 'stop',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.run_forensics.all_values
@@ -76,7 +79,8 @@ LOCATION '{{data_subdir}}/landing'
 OPTIONS (
     values = 'true',
     on_damage = 'stop',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 

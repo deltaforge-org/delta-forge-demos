@@ -56,8 +56,9 @@ CREATE SCHEMA IF NOT EXISTS {{zone_name}}.static_modelling
 -- different keywords, and a curated table that holds both is the right place
 -- to reconcile that rather than the scan.
 --
--- Inactive cells are dropped by default. A cell outside the model has property
--- values in the file and no meaning, and averaging it in is how a model's
+-- Inactive cells are left out here with include_inactive = 'false' (the reader
+-- reads every cell the file holds unless asked). A cell outside the model has
+-- property values in the file and no meaning, and averaging it in is how a model's
 -- porosity quietly drifts. On Norne that matters more than it sounds: three
 -- cells in five are inactive.
 -- ----------------------------------------------------------------------------
@@ -66,13 +67,13 @@ DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.static_modelling.norne;
 
 DISCOVER {{zone_name}}.static_modelling.norne
     PATH '{{data_subdir}}/landing/2026-03-11_norne_2004.grdecl'
-    WITH (FILE_METADATA = true);
+    WITH (FILE_METADATA = true, include_inactive = 'false');
 
 DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.static_modelling.sector;
 
 DISCOVER {{zone_name}}.static_modelling.sector
     PATH '{{data_subdir}}/landing/2026-03-12_sector_model.grdecl'
-    WITH (FILE_METADATA = true);
+    WITH (FILE_METADATA = true, include_inactive = 'false');
 
 
 -- ----------------------------------------------------------------------------

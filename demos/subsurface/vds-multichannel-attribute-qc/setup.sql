@@ -50,7 +50,8 @@ LOCATION '{{data_subdir}}/stack'
 OPTIONS (
     channel = '0',
     long_form = 'true',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.attribute_qc.fold
@@ -59,7 +60,8 @@ LOCATION '{{data_subdir}}/stack'
 OPTIONS (
     channel = '1',
     long_form = 'true',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.attribute_qc.live_flags
@@ -67,7 +69,8 @@ USING VDS
 LOCATION '{{data_subdir}}/stack'
 OPTIONS (
     channel = '2',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 
@@ -82,7 +85,8 @@ USING VDS
 LOCATION '{{data_subdir}}/gathers'
 OPTIONS (
     long_form = 'true',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 

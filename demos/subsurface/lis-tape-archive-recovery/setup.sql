@@ -60,13 +60,13 @@ DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.log_archive.volve_composite;
 
 DISCOVER {{zone_name}}.log_archive.volve_composite
     PATH '{{data_subdir}}/landing/volve'
-    WITH (FILE_METADATA = true);
+    WITH (FILE_METADATA = true, blank_undefined = 'true');
 
 DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.log_archive.reprocessed_composite;
 
 DISCOVER {{zone_name}}.log_archive.reprocessed_composite
     PATH '{{data_subdir}}/landing/reprocessed'
-    WITH (FILE_METADATA = true);
+    WITH (FILE_METADATA = true, blank_undefined = 'true');
 
 
 -- ----------------------------------------------------------------------------

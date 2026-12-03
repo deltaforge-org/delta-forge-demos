@@ -36,8 +36,9 @@ CREATE SCHEMA IF NOT EXISTS {{zone_name}}.mapping
 -- holds no coordinates at all: it holds a corner, an extent and a run of
 -- numbers, and the reader does the arithmetic.
 --
--- Nodes outside the mapped polygon carry a null sentinel of 1e30 and are
--- dropped by default, which is almost always what a query wants: read as a
+-- Nodes outside the mapped polygon carry a null sentinel of 1e30. The reader
+-- keeps them as written unless asked; here include_null_nodes = 'false' leaves
+-- them out, which is almost always what this query wants: read as a
 -- number, one of them in an average destroys the answer.
 -- ----------------------------------------------------------------------------
 
@@ -45,13 +46,14 @@ DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.mapping.depth_grids;
 
 DISCOVER {{zone_name}}.mapping.depth_grids
     PATH '{{data_subdir}}/landing'
-    WITH (FILE_METADATA = true);
+    WITH (FILE_METADATA = true, include_null_nodes = 'false', blank_undefined = 'true');
 
 
 -- ----------------------------------------------------------------------------
 -- STEP 3: The same grid with its blank nodes kept
 -- ----------------------------------------------------------------------------
--- include_null_nodes turns the sentinel into a real NULL and keeps the row,
+-- include_null_nodes keeps the row and blank_undefined turns the sentinel into a
+-- real NULL,
 -- which is what a query about the SHAPE of the mapped area needs: the blanks
 -- are where the interpretation stops, and that outline is data.
 -- ----------------------------------------------------------------------------
@@ -60,7 +62,7 @@ DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.mapping.all_nodes;
 
 DISCOVER {{zone_name}}.mapping.all_nodes
     PATH '{{data_subdir}}/landing/2026-03-11_top_hugin_v1.zmap'
-    WITH (include_null_nodes = 'true');
+    WITH (include_null_nodes = 'true', blank_undefined = 'true');
 
 
 -- ----------------------------------------------------------------------------

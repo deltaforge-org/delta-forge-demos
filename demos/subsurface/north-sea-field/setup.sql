@@ -38,7 +38,8 @@ CREATE SCHEMA IF NOT EXISTS {{zone_name}}.subsurface
 -- ============================================================================
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.subsurface.seismic_traces
 USING SEGY
-LOCATION '{{data_subdir}}/demo_survey.segy';
+LOCATION '{{data_subdir}}/demo_survey.segy'
+OPTIONS (headers = 'common');
 
 
 -- ============================================================================
@@ -52,7 +53,8 @@ CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.subsurface.seismic_headers
 USING SEGY
 LOCATION '{{data_subdir}}/demo_survey.segy'
 OPTIONS (
-    include_samples = 'false'
+    include_samples = 'false',
+    headers = 'common'
 );
 
 
@@ -71,7 +73,8 @@ CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.subsurface.well_logs
 USING LAS
 LOCATION '{{data_subdir}}/*.las'
 OPTIONS (
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 
@@ -86,12 +89,14 @@ OPTIONS (
 -- honours that; a reader that assumed row-major would produce a transposed
 -- map with no error to show for it.
 --
--- Nodes outside the mapped polygon carry the file's 1e30 sentinel and are
--- dropped by default, because a blank node carries no information.
+-- Nodes outside the mapped polygon carry the file's 1e30 sentinel. Every node
+-- is read unless asked; include_null_nodes = 'false' leaves the blank ones out
+-- here, because a blank node carries no information for this query.
 -- ============================================================================
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.subsurface.top_reservoir
 USING ZMAP
-LOCATION '{{data_subdir}}/top_reservoir.zmap';
+LOCATION '{{data_subdir}}/top_reservoir.zmap'
+OPTIONS (include_null_nodes = 'false', blank_undefined = 'true');
 
 
 -- ============================================================================
@@ -104,12 +109,14 @@ LOCATION '{{data_subdir}}/top_reservoir.zmap';
 -- The deck uses run-length values (3*0.25 means three values of 0.25, not a
 -- multiplication) and inline -- comments. Both are handled.
 --
--- Cells that ACTNUM marks inactive are dropped by default: they carry no
--- reservoir property and inflate a model by a large factor.
+-- Cells that ACTNUM marks inactive are read unless asked; include_inactive =
+-- 'false' leaves them out here: they carry no reservoir property and inflate a
+-- model by a large factor.
 -- ============================================================================
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.subsurface.reservoir_model
 USING GRDECL
-LOCATION '{{data_subdir}}/demo_model.grdecl';
+LOCATION '{{data_subdir}}/demo_model.grdecl'
+OPTIONS (include_inactive = 'false');
 
 
 -- ============================================================================

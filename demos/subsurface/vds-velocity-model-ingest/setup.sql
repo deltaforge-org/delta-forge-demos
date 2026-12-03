@@ -47,13 +47,13 @@ DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.velocity_models.models;
 
 DISCOVER {{zone_name}}.velocity_models.models
     PATH '{{data_subdir}}/landing'
-    WITH (FILE_METADATA = true);
+    WITH (FILE_METADATA = true, blank_undefined = 'true');
 
 DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.velocity_models.velocities;
 
 DISCOVER {{zone_name}}.velocity_models.velocities
     PATH '{{data_subdir}}/landing'
-    WITH (FILE_METADATA = true, long_form = 'true');
+    WITH (FILE_METADATA = true, long_form = 'true', blank_undefined = 'true');
 
 
 -- ----------------------------------------------------------------------------

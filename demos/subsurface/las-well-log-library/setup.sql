@@ -54,7 +54,7 @@ DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.log_library.log_files;
 
 DISCOVER {{zone_name}}.log_library.log_files
     PATH '{{data_subdir}}/landing'
-    WITH (FILE_METADATA = true);
+    WITH (FILE_METADATA = true, blank_undefined = 'true');
 
 
 -- ----------------------------------------------------------------------------

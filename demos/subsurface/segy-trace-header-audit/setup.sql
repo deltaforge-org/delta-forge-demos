@@ -67,7 +67,8 @@ LOCATION '{{data_subdir}}/landing'
 OPTIONS (
     reel = 'true',
     on_damage = 'stop',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    headers = 'common'
 );
 
 
@@ -81,7 +82,8 @@ LOCATION '{{data_subdir}}/landing'
 OPTIONS (
     long_form = 'true',
     on_damage = 'stop',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    headers = 'common'
 );
 
 

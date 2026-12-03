@@ -49,7 +49,8 @@ OPTIONS (
     include_parameters = 'true',
     well_prefix = 'w_',
     parameter_prefix = 'p_',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.data_exchange.logs_here
@@ -57,7 +58,8 @@ USING LAS
 LOCATION '{{data_subdir}}/logs'
 OPTIONS (
     recursive = 'false',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.data_exchange.logs_bare
@@ -66,7 +68,8 @@ LOCATION '{{data_subdir}}/logs'
 OPTIONS (
     recursive = 'true',
     include_well_header = 'false',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 
@@ -112,13 +115,15 @@ OPTIONS (
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.data_exchange.licences
 USING SHAPEFILE
-LOCATION '{{data_subdir}}/outlines';
+LOCATION '{{data_subdir}}/outlines'
+OPTIONS (include_deleted = 'false');
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.data_exchange.outlines
 USING SHAPEFILE
 LOCATION '{{data_subdir}}/outlines'
 OPTIONS (
-    include_attributes = 'false'
+    include_attributes = 'false',
+    include_deleted = 'false'
 );
 
 
@@ -135,7 +140,8 @@ USING GRDECL
 LOCATION '{{data_subdir}}/properties'
 OPTIONS (
     dimensions = '8,6,5',
-    operations = 'ignore'
+    operations = 'ignore',
+    include_inactive = 'false'
 );
 
 

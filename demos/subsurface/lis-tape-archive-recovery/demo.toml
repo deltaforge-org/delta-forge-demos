@@ -15,7 +15,7 @@ plausible nonsense from a reader that stops at the first piece. Three things \
 have to be right for the frame arithmetic to close with nothing left over: \
 the tape framing is stripped, the curve list is found in logical record type \
 64 rather than 34, and the split specification is rejoined. The real tape \
-declares -999.25 as its absent value, which is read as null, and stores its \
+declares -999.25 as its absent value, which blank_undefined reads as null, and stores its \
 negative readings in two's complement: the density correction runs from \
 -0.098 to 0.418 grams per cubic centimetre. The loader applies \
 one physical validity rule per curve, keys on the source file so re-running \

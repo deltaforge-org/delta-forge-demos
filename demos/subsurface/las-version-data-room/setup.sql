@@ -74,7 +74,7 @@ DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.data_room.log_files;
 
 DISCOVER {{zone_name}}.data_room.log_files
     PATH '{{data_subdir}}/data_room'
-    WITH (FILE_METADATA = true);
+    WITH (FILE_METADATA = true, blank_undefined = 'true');
 
 
 -- ----------------------------------------------------------------------------

@@ -53,7 +53,8 @@ CREATE SCHEMA IF NOT EXISTS {{zone_name}}.handover
 -- column per parameter. A discrete parameter that names its codes gets a
 -- companion label column, so facies arrives as both the code and the word.
 --
--- Inactive cells are dropped by default. A cell outside the model still has
+-- Inactive cells are left out with include_inactive = 'false' (every cell is
+-- read unless asked). A cell outside the model still has
 -- property values in the file and they mean nothing, so averaging them in is
 -- how a model's porosity quietly drifts.
 -- ----------------------------------------------------------------------------
@@ -62,7 +63,7 @@ DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.handover.model;
 
 DISCOVER {{zone_name}}.handover.model
     PATH '{{data_subdir}}/landing/2026-04-02_reservoir_model.roff'
-    WITH (FILE_METADATA = true);
+    WITH (FILE_METADATA = true, blank_undefined = 'true', include_inactive = 'false');
 
 
 -- ----------------------------------------------------------------------------
@@ -77,7 +78,7 @@ DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.handover.model_all;
 
 DISCOVER {{zone_name}}.handover.model_all
     PATH '{{data_subdir}}/landing/2026-04-02_reservoir_model.roff'
-    WITH (include_inactive = 'true');
+    WITH (include_inactive = 'true', blank_undefined = 'true');
 
 
 -- ----------------------------------------------------------------------------
@@ -91,7 +92,8 @@ DISCOVER {{zone_name}}.handover.model_all
 DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.handover.model_ascii;
 
 DISCOVER {{zone_name}}.handover.model_ascii
-    PATH '{{data_subdir}}/landing/2026-04-02_reservoir_model.roffasc';
+    PATH '{{data_subdir}}/landing/2026-04-02_reservoir_model.roffasc'
+    WITH (blank_undefined = 'true', include_inactive = 'false');
 
 
 -- ----------------------------------------------------------------------------
@@ -101,7 +103,8 @@ DISCOVER {{zone_name}}.handover.model_ascii
 DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.handover.grid_export;
 
 DISCOVER {{zone_name}}.handover.grid_export
-    PATH '{{data_subdir}}/landing/2026-04-03_grid_export.grdecl';
+    PATH '{{data_subdir}}/landing/2026-04-03_grid_export.grdecl'
+    WITH (include_inactive = 'false');
 
 -- The deck with its inactive cells kept, which is the only way to line the two
 -- orderings up side by side: the first eight ordinals of the deck are cells
@@ -127,7 +130,8 @@ DISCOVER {{zone_name}}.handover.grid_export_all
 DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.handover.top_reservoir;
 
 DISCOVER {{zone_name}}.handover.top_reservoir
-    PATH '{{data_subdir}}/landing/2026-04-04_top_reservoir.roffasc';
+    PATH '{{data_subdir}}/landing/2026-04-04_top_reservoir.roffasc'
+    WITH (blank_undefined = 'true', include_inactive = 'false');
 
 
 -- ----------------------------------------------------------------------------

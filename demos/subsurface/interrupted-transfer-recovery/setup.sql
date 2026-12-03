@@ -54,14 +54,16 @@ USING SEGY
 LOCATION '{{data_subdir}}/received/seismic'
 OPTIONS (
     long_form = 'true',
-    on_damage = 'stop'
+    on_damage = 'stop',
+    headers = 'common'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.broken_line.seismic_resent
 USING SEGY
 LOCATION '{{data_subdir}}/resent/seismic'
 OPTIONS (
-    long_form = 'true'
+    long_form = 'true',
+    headers = 'common'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.broken_line.nodes_received
@@ -85,14 +87,16 @@ USING GRDECL
 LOCATION '{{data_subdir}}/received/properties'
 OPTIONS (
     dimensions = '6,5,4',
-    on_damage = 'stop'
+    on_damage = 'stop',
+    include_inactive = 'false'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.broken_line.properties_resent
 USING GRDECL
 LOCATION '{{data_subdir}}/resent/properties'
 OPTIONS (
-    dimensions = '6,5,4'
+    dimensions = '6,5,4',
+    include_inactive = 'false'
 );
 
 
@@ -168,12 +172,14 @@ CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.broken_line.wells_received
 USING WITSML
 LOCATION '{{data_subdir}}/received/wells'
 OPTIONS (
-    on_damage = 'stop'
+    on_damage = 'stop',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.broken_line.wells_resent
 USING WITSML
-LOCATION '{{data_subdir}}/resent/wells';
+LOCATION '{{data_subdir}}/resent/wells'
+OPTIONS (blank_undefined = 'true');
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.broken_line.tracks_received
 USING GEOJSON

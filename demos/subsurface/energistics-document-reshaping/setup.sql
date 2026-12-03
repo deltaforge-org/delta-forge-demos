@@ -44,7 +44,8 @@ CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.document_shapes.assemblies
 USING WITSML
 LOCATION '{{data_subdir}}/tubulars'
 OPTIONS (
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.document_shapes.parts
@@ -52,14 +53,16 @@ USING WITSML
 LOCATION '{{data_subdir}}/tubulars'
 OPTIONS (
     explode_paths = '//tubularComponent',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.document_shapes.parts_alone
 USING WITSML
 LOCATION '{{data_subdir}}/tubulars'
 OPTIONS (
-    row_xpath = '//tubularComponent'
+    row_xpath = '//tubularComponent',
+    blank_undefined = 'true'
 );
 
 
@@ -69,20 +72,23 @@ OPTIONS (
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.document_shapes.intervals
 USING WITSML
-LOCATION '{{data_subdir}}/mudlogs';
+LOCATION '{{data_subdir}}/mudlogs'
+OPTIONS (blank_undefined = 'true');
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.document_shapes.intervals_whole
 USING WITSML
 LOCATION '{{data_subdir}}/mudlogs'
 OPTIONS (
-    opaque_paths = '//lithology'
+    opaque_paths = '//lithology',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.document_shapes.rocks
 USING WITSML
 LOCATION '{{data_subdir}}/mudlogs'
 OPTIONS (
-    explode_paths = '//lithology'
+    explode_paths = '//lithology',
+    blank_undefined = 'true'
 );
 
 

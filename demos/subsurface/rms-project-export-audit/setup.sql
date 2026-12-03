@@ -42,20 +42,24 @@ CREATE SCHEMA IF NOT EXISTS {{zone_name}}.project_audit
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.project_audit.parameters
 USING ROFF
-LOCATION '{{data_subdir}}/parameters';
+LOCATION '{{data_subdir}}/parameters'
+OPTIONS (blank_undefined = 'true', include_inactive = 'false');
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.project_audit.porosity
 USING ROFF
 LOCATION '{{data_subdir}}/parameters'
 OPTIONS (
-    parameters = 'PORO,FACIES'
+    parameters = 'PORO,FACIES',
+    blank_undefined = 'true',
+    include_inactive = 'false'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.project_audit.as_written
 USING ROFF
 LOCATION '{{data_subdir}}/parameters'
 OPTIONS (
-    blank_undefined = 'false'
+    blank_undefined = 'false',
+    include_inactive = 'false'
 );
 
 
@@ -67,7 +71,8 @@ CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.project_audit.wells
 USING RMSWELL
 LOCATION '{{data_subdir}}/wells'
 OPTIONS (
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.project_audit.wells_prefixed
@@ -75,7 +80,8 @@ USING RMSWELL
 LOCATION '{{data_subdir}}/wells'
 OPTIONS (
     well_prefix = 'head_',
-    logs = 'MDepth'
+    logs = 'MDepth',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.project_audit.wells_two_logs
@@ -98,18 +104,23 @@ USING IRAP
 LOCATION '{{data_subdir}}/renamed'
 OPTIONS (
     variant = 'binary',
-    file_extension = 'map'
+    file_extension = 'map',
+    include_undefined_nodes = 'false',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.project_audit.base_as_is
 USING IRAP
-LOCATION '{{data_subdir}}/foreign';
+LOCATION '{{data_subdir}}/foreign'
+OPTIONS (include_undefined_nodes = 'false', blank_undefined = 'true');
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.project_audit.base
 USING IRAP
 LOCATION '{{data_subdir}}/foreign'
 OPTIONS (
-    undefined_value = '99999'
+    undefined_value = '99999',
+    include_undefined_nodes = 'false',
+    blank_undefined = 'true'
 );
 
 

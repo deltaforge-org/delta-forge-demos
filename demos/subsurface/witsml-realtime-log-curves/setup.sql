@@ -50,7 +50,8 @@ LOCATION '{{data_subdir}}/landing'
 OPTIONS (
     log_data = 'true',
     on_damage = 'skip',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 CREATE EXTERNAL TABLE IF NOT EXISTS {{zone_name}}.realtime_ops.curve_values
@@ -61,7 +62,8 @@ OPTIONS (
     long_form = 'true',
     curves = 'ROP,GAS',
     on_damage = 'skip',
-    file_metadata = '{"columns":["df_file_name"]}'
+    file_metadata = '{"columns":["df_file_name"]}',
+    blank_undefined = 'true'
 );
 
 

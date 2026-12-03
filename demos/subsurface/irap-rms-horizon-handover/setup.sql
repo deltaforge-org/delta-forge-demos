@@ -54,14 +54,14 @@ DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.geomodel.horizons;
 
 DISCOVER {{zone_name}}.geomodel.horizons
     PATH '{{data_subdir}}/landing'
-    WITH (FILE_METADATA = true);
+    WITH (FILE_METADATA = true, include_undefined_nodes = 'false', blank_undefined = 'true');
 
 
 -- ----------------------------------------------------------------------------
 -- STEP 3: The same top surface with its blank nodes kept
 -- ----------------------------------------------------------------------------
--- include_undefined_nodes keeps the node and turns the sentinel into a real
--- NULL, which is what a question about the SHAPE of the mapped area needs: the
+-- include_undefined_nodes keeps the node and blank_undefined turns the sentinel
+-- into a real NULL, which is what a question about the SHAPE of the mapped area needs: the
 -- blanks are where the interpretation stops, and that outline is data.
 -- ----------------------------------------------------------------------------
 
@@ -69,7 +69,7 @@ DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.geomodel.all_nodes;
 
 DISCOVER {{zone_name}}.geomodel.all_nodes
     PATH '{{data_subdir}}/landing/2026-04-08_top_hugin.gri'
-    WITH (include_undefined_nodes = 'true');
+    WITH (include_undefined_nodes = 'true', blank_undefined = 'true');
 
 
 -- ----------------------------------------------------------------------------

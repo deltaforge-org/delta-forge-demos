@@ -62,13 +62,13 @@ DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.surface_land.leases;
 
 DISCOVER {{zone_name}}.surface_land.leases
     PATH '{{data_subdir}}/landing/leases.shp'
-    WITH (FILE_METADATA = true);
+    WITH (FILE_METADATA = true, include_deleted = 'false');
 
 DROP EXTERNAL TABLE IF EXISTS {{zone_name}}.surface_land.blocks;
 
 DISCOVER {{zone_name}}.surface_land.blocks
     PATH '{{data_subdir}}/landing/blocks.shp'
-    WITH (FILE_METADATA = true);
+    WITH (FILE_METADATA = true, include_deleted = 'false');
 
 
 -- ----------------------------------------------------------------------------
