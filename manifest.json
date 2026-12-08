@@ -323,7 +323,7 @@
       "path": "demos/api/httpbin-auth-smoke-test",
       "iconPath": "icons/api-httpbin-auth-smoke-test.svg",
       "name": "Vendor Auth Smoke Test — api_key_header + Explicit CREDENTIAL STORAGE",
-      "summary": "A DevOps team smoke-tests their REST API ingest pipeline against httpbin.org before hooking up a real vendor. Exercises auth_mode = 'api_key_header' (the X-API-Key companion to NASA APOD's api_key_query). Distinctly from every other API demo, this one explicitly declares a CREATE CREDENTIAL STORAGE with TYPE = OS_KEYCHAIN and binds the CREDENTIAL to it via IN CREDENTIAL STORAGE local_os_vault — surfacing the backend layer as a first-class catalog object for security reviews. httpbin's /headers endpoint echoes every request header back in its response, so the bronze table literally asserts that the X-API-Key value that reached the server matches the vault secret — end-to-end auth-path round-trip proof. Also demonstrates DROP API ENDPOINT as a standalone statement (the 'typo cleanup' pattern during authoring), SHOW CREDENTIAL STORAGES, and DESCRIBE CREDENTIAL STORAGE. 6 queries with 15+ assertions. Requires internet — INVOKE issues real GETs against https://httpbin.org.",
+      "summary": "A DevOps team smoke-tests their REST API ingest pipeline against httpbin.org before hooking up a real vendor. Exercises auth_mode = 'api_key_header' (the credential travels in an X-API-Key request header, not the query string). Distinctly from every other API demo, this one explicitly declares a CREATE CREDENTIAL STORAGE with TYPE = OS_KEYCHAIN and binds the CREDENTIAL to it via IN CREDENTIAL STORAGE local_os_vault — surfacing the backend layer as a first-class catalog object for security reviews. httpbin's /headers endpoint echoes every request header back in its response, so the bronze table literally asserts that the X-API-Key value that reached the server matches the vault secret — end-to-end auth-path round-trip proof. Also demonstrates DROP API ENDPOINT as a standalone statement (the 'typo cleanup' pattern during authoring), SHOW CREDENTIAL STORAGES, and DESCRIBE CREDENTIAL STORAGE. 6 queries with 15+ assertions. Requires internet — INVOKE issues real GETs against https://httpbin.org.",
       "categories": [
         "api",
         "rest-ingest",
@@ -401,50 +401,6 @@
         {
           "objectType": "delta_table",
           "name": "{{zone_name}}.content_moderation.posts_silver"
-        }
-      ]
-    },
-    {
-      "id": "api-nasa-apod-planetarium-archive",
-      "path": "demos/api/nasa-apod-planetarium-archive",
-      "iconPath": "icons/api-nasa-apod-planetarium-archive.svg",
-      "name": "Planetarium APOD Archive — api_key_query Auth + Header Overrides",
-      "summary": "A science-center planetarium builds a historical archive of NASA's Astronomy Picture of the Day (APOD) over an 8-day Christmas-week 2024 window — 8 daily entries with title, explanation, and HD image URLs. NASA's APIs use query-string API keys which map to auth_mode = 'api_key_query': the engine pulls the NASA DEMO_KEY from a CREATE CREDENTIAL vault entry and splices ?api_key=<secret> into every request automatically. The INVOKE USING clause covers the third OverrideKind — header.* — by supplying a custom X-Request-ID header alongside query_param.start_date / query_param.end_date. Between this demo (header.*), Farm Weather Pulse (query_param.*), and Public Holiday Calendar Sync (path_param.*), all three OverrideKinds are covered end-to-end. 7 queries with 18+ assertions cover exact 8-row window, date range bounds (2024-12-20..27), Christmas-Day anchor presence, media_type enum, and URL scheme sanity. Requires internet — INVOKE issues real GETs against https://api.nasa.gov/planetary/apod.",
-      "categories": [
-        "api",
-        "rest-ingest",
-        "auth",
-        "space"
-      ],
-      "tags": [
-        "api",
-        "advanced",
-        "rest",
-        "ingest",
-        "api-key-query",
-        "credential",
-        "invoke-using",
-        "header-override",
-        "query-param-override",
-        "nasa",
-        "apod",
-        "space"
-      ],
-      "difficulty": "advanced",
-      "estimatedTimeMinutes": 5,
-      "dataSizeBytes": 0,
-      "fileCount": 0,
-      "author": "DeltaForge Team",
-      "version": "1.0.0",
-      "updatedAt": "2026-04-22T12:00:00Z",
-      "targetObjects": [
-        {
-          "objectType": "external_table",
-          "name": "{{zone_name}}.space_imagery.apod_bronze"
-        },
-        {
-          "objectType": "delta_table",
-          "name": "{{zone_name}}.space_imagery.apod_silver"
         }
       ]
     },

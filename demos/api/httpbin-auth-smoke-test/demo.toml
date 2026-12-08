@@ -10,9 +10,9 @@ what they received — ideal for proving the credential, auth-mode, and
 endpoint surface are all configured correctly before a real vendor's
 credit card gets charged per call.
 
-This demo is the `auth_mode = 'api_key_header'` companion to the
-NASA APOD demo's `api_key_query`: the credential is sent via an
-`X-API-Key` HTTP header rather than as a URL query parameter.
+This demo exercises `auth_mode = 'api_key_header'`: the credential is
+sent via an `X-API-Key` HTTP header rather than as a URL query
+parameter (`api_key_query`).
 httpbin's /headers endpoint echoes every request header back in its
 response body, so the silver table can literally assert on the
 X-API-Key value that made it onto the wire — end-to-end proof that

@@ -21,8 +21,8 @@ needed, no per-farm endpoint proliferation.
 
 This is the **query_param** analog of the public-holiday-calendar-sync
 demo's **path_param** USING clause. Between the two, runtime override
-coverage is complete across all three OverrideKind variants except
-`header.*`, which the NASA APOD demo exercises.
+coverage spans the `query_param.*` and `path_param.*` OverrideKind
+variants.
 
 Demonstrates: INVOKE API ENDPOINT ... USING (query_param.* = $x),
 SET $name = <expr> standalone, multiple INVOKE calls in a single script

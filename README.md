@@ -1,6 +1,6 @@
 # DeltaForge Demos
 
-**326 ASSERT-validated demos. 15,100+ machine-checked assertions. 25 subsurface and energy formats, beside Delta Lake, Iceberg, healthcare, EDI, graph and geospatial. Every result reproducible from seed data.**
+**325 ASSERT-validated demos. 15,100+ machine-checked assertions. 25 subsurface and energy formats, beside Delta Lake, Iceberg, healthcare, EDI, graph and geospatial. Every result reproducible from seed data.**
 
 This repository is the public proof that DeltaForge does what it says.
 
@@ -37,7 +37,7 @@ If a demo passes on your install, the engine implements that capability correctl
 | EDI | 19 | HIPAA 837 / 835 / 270 / 271 / 276 / 277, X12 850 and 856, EDIFACT (customs, invoice reconciliation, international trade), TRADACOMS (UK retail, utility billing, deep JSON access), EANCOM ORDERS / DESADV / INVOIC |
 | Graph analytics | 17 | Cypher pattern matching, variable-length paths, weighted shortest paths, PageRank, community detection, GPU-accelerated graph workloads, real-world networks (Karate Club, EU email, NetScience, polbooks, LDBC SNB) |
 | DISCOVER onboarding | 11 | Files registered as tables from their own bytes: Avro, CSV, Excel, JSON, ORC, Parquet, XML, EDI X12, FHIR bulk export, HL7 v2 |
-| REST APIs | 11 | Live ingestion from arXiv (Atom XML), Frankfurter FX, GitHub topic search, NASA APOD, Open-Meteo, PokeAPI, public-holiday calendars, Rust release feed, JSONPlaceholder, httpbin auth flows, a brewery catalog registered by DISCOVER |
+| REST APIs | 10 | Live ingestion from arXiv (Atom XML), Frankfurter FX, GitHub topic search, Open-Meteo, PokeAPI, public-holiday calendars, Rust release feed, JSONPlaceholder, httpbin auth flows, a brewery catalog registered by DISCOVER |
 | FHIR | 6 | R4 patient demographics, clinical observations, medication prescriptions, clinical records, multi-vendor XML resources, hospital bundle ingest |
 | ORC | 6 | Banking transactions, clinical trials, energy meters, insurance claims, server logs, warehouse inventory |
 | JSON | 5 | Country factbook, customer records, music catalog, subtree capture, typed billing events |
@@ -53,7 +53,7 @@ If a demo passes on your install, the engine implements that capability correctl
 | AI | 1 | A language model called from SQL over support tickets |
 | Charts | 1 | Server-rendered chart pipeline |
 
-326 demos in total. 18 beginner, 177 intermediate, 131 advanced.
+325 demos in total. 18 beginner, 177 intermediate, 130 advanced.
 
 ## Subsurface and energy data
 
@@ -103,7 +103,7 @@ The annotation format is documented in `QUERY_ANNOTATIONS.md`. Supported annotat
 
 ## manifest.json
 
-A single machine-readable index of all 326 demos with categories, tags, difficulty, estimated runtime, data size, and target objects. The CLI test runner, the evaluation tooling, and the GUI all consume this manifest to discover and execute demos.
+A single machine-readable index of all 325 demos with categories, tags, difficulty, estimated runtime, data size, and target objects. The CLI test runner, the evaluation tooling, and the GUI all consume this manifest to discover and execute demos.
 
 ## Adding a demo
 
