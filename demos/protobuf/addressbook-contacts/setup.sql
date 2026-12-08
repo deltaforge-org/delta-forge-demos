@@ -10,6 +10,10 @@
 --   - Nested messages: Person.PhoneNumber flattened to top-level columns
 --   - Repeated fields: phones as comma-joined list vs. exploded rows
 --   - Enum decoding: PhoneType (0=MOBILE, 1=HOME, 2=WORK) → string labels
+--   - Proto3 defaults: emit_default_values reads a field left out of the
+--     bytes as its default, so a MOBILE phone (enum value 0, never written)
+--     is MOBILE rather than NULL; without it the reader returns NULL, as
+--     Spark's from_protobuf does
 --   - Well-known types: google.protobuf.Timestamp → ISO 8601 datetime
 --   - Sparse data: missing email, empty phone list (executives file)
 --   - Multi-file reading: 3 team files merged into one table
@@ -37,6 +41,7 @@ LOCATION '{{data_path}}'
 OPTIONS (
     schema_path = '{{data_path}}/schema/addressbook.proto',
     message_name = 'tutorial.AddressBook',
+    emit_default_values = 'true',
     proto_flatten_config = '{
         "row_path": "people",
         "include_paths": [
@@ -56,7 +61,6 @@ OPTIONS (
             "people.phones.type": "phone_types",
             "people.last_updated": "last_updated"
         },
-        "decode_enums": true,
         "timestamp_format": "iso8601",
         "separator": "_",
         "max_depth": 10
@@ -76,6 +80,7 @@ LOCATION '{{data_path}}'
 OPTIONS (
     schema_path = '{{data_path}}/schema/addressbook.proto',
     message_name = 'tutorial.AddressBook',
+    emit_default_values = 'true',
     proto_flatten_config = '{
         "row_path": "people",
         "explode_paths": ["people.phones"],
@@ -95,7 +100,6 @@ OPTIONS (
             "people.phones.type": "phone_type",
             "people.last_updated": "last_updated"
         },
-        "decode_enums": true,
         "timestamp_format": "iso8601",
         "separator": "_",
         "max_depth": 10
