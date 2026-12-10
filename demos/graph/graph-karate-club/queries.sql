@@ -706,11 +706,15 @@ RETURN modularity;
 -- ============================================================================
 -- 35. CONDUCTANCE METRIC — Per-community isolation
 -- ============================================================================
--- Reference: Neo4j + GDS 2.6.9 (gds.conductance.stream) on Zachary's split.
+-- Reference: NetworkX nx.algorithms.cuts.conductance on Zachary's split:
+-- cut(S, V\S) / min(vol(S), vol(V\S)), so a community and its complement
+-- carry the same value. The cut is 11, vol(Mr. Hi) 81 and vol(Officer) 75,
+-- so both report 11/75 = 0.1467 (Neo4j GDS divides by the community's own
+-- volume instead and reports 11/81 for Mr. Hi).
 
 ASSERT ROW_COUNT = 2
-ASSERT VALUE conductance >= 0.1348 WHERE community_id = 0
-ASSERT VALUE conductance <= 0.1368 WHERE community_id = 0
+ASSERT VALUE conductance >= 0.1457 WHERE community_id = 0
+ASSERT VALUE conductance <= 0.1477 WHERE community_id = 0
 ASSERT VALUE conductance >= 0.1457 WHERE community_id = 1
 ASSERT VALUE conductance <= 0.1477 WHERE community_id = 1
 USE {{zone_name}}.karate_club.karate_club
