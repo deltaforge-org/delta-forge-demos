@@ -223,11 +223,17 @@ RETURN count(r) AS total_transactions;
 -- ============================================================================
 -- 12. GPU MATCH — Same-bank transaction filter
 -- ============================================================================
+-- Bank is (id - 1) % 30, so an edge stays inside one bank only when its two
+-- ids differ by a multiple of 30. The generated topology has no such edge
+-- for JPMorgan (ids 1, 31, 61, ...): every batch's stride or hub spacing
+-- misses that residue. UBS (ids 10, 40, 70, ...) holds 616,686 same-bank
+-- edges, almost all from the advisory batch (managers every 50 ids, clients
+-- every 20) plus the institutional hubs, so the top 25 by weight exist.
 
 ASSERT ROW_COUNT = 25
 USE {{zone_name}}.gpu_finance_network.gpu_finance_network
 MATCH (a)-[r]->(b) ON GPU THRESHOLD 1
-WHERE a.bank = 'JPMorgan' AND b.bank = 'JPMorgan'
+WHERE a.bank = 'UBS' AND b.bank = 'UBS'
 RETURN a.name AS from_acct, b.name AS to_acct, r.transaction_type AS type, r.weight AS weight
 ORDER BY r.weight DESC
 LIMIT 25;
