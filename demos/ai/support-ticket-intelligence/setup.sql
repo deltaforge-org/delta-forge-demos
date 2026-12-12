@@ -1,5 +1,5 @@
 -- ============================================================================
--- Demo: Support Ticket Intelligence — bring the LLM to your data
+-- Demo: Support Ticket Intelligence (bring the LLM to your data)
 -- Feature: triage, prioritize, and search a support queue with an LLM,
 --          entirely in SQL. No export, no external agent, no pipeline glue.
 -- ============================================================================
@@ -25,6 +25,9 @@
 --                API_FORMAT='azure_openai', plus api_version + deployment.
 --   Ollama     : drop the CONNECTION; give each CREATE MODEL an
 --                endpoint='http://localhost:11434/...' option, API_FORMAT='ollama'.
+--                A loopback or private address is reached only once the
+--                operator lists it in DELTA_FORGE_EGRESS_ALLOW where
+--                statements run (e.g. DELTA_FORGE_EGRESS_ALLOW=localhost).
 --
 -- {{api_key}} is only consumed the first time, when the OpenAIKey vault
 -- credential does not yet exist. If an admin already created OpenAIKey,
@@ -46,7 +49,7 @@ CREATE CREDENTIAL IF NOT EXISTS OpenAIKey
 -- --------------------------------------------------------------------------
 
 CREATE ZONE IF NOT EXISTS {{zone_name}} TYPE DELTA
-    COMMENT 'Delta tables — support ticket intelligence';
+    COMMENT 'Delta tables: support ticket intelligence';
 
 CREATE SCHEMA IF NOT EXISTS {{zone_name}}.support
     COMMENT 'Support queue: raw tickets and LLM-enriched analytics';

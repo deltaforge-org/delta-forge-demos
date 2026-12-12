@@ -24,11 +24,12 @@
 -- 1. Credential, stored on the default OS Keychain
 -- --------------------------------------------------------------------------
 -- Omitting `IN CREDENTIAL STORAGE` routes the secret to the default
--- OS Keychain backend. The secret material is inner-sealed into the
--- session token at resolve time, the engine never reads the
--- keychain on the per-page HTTP path. CREATE CREDENTIAL STORAGE is
--- reserved for cloud backends (AZURE, AWS, GCP); the OS Keychain is
--- always-on and auto-provisioned at catalog migration time.
+-- backend ("OS Keychain"), which the control plane keeps sealed. The
+-- statement's session carries only a reference to it: the compute node
+-- resolves the secret itself when the request is sent (through the
+-- control plane, or in the cloud from the deployment's vault). CREATE
+-- CREDENTIAL STORAGE is reserved for cloud backends (AZURE, AWS, GCP);
+-- the default backend is always on and made at catalog migration time.
 
 CREATE CREDENTIAL IF NOT EXISTS httpbin_smoke_api_key
     TYPE = CREDENTIAL
@@ -52,9 +53,9 @@ CREATE SCHEMA IF NOT EXISTS {{zone_name}}.httpbin_smoke
 -- `X-API-Key: <secret>` on every outbound request. The default header
 -- name is `X-API-Key`; a future endpoint-level override could change
 -- it per API if a vendor uses a non-standard header. The CREDENTIAL
--- binding is what the control plane resolves at session-token build
--- time, the secret material is inner-sealed into the token so the
--- engine never reads the keychain on the per-page HTTP path.
+-- binding travels to the compute node as a reference; the node
+-- resolves the secret itself and keeps it in memory for at most a
+-- minute, never in a token or a result.
 
 CREATE CONNECTION IF NOT EXISTS httpbin_smoke
     TYPE = rest_api
