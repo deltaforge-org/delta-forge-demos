@@ -3055,9 +3055,9 @@
       "id": "delta-odbc-driver-bench",
       "path": "demos/delta/delta-odbc-driver-bench",
       "iconPath": "icons/delta-odbc-driver-bench.svg",
-      "name": "ACME Corporation Production Warehouse (ODBC Driver Wire Benchmark)",
-      "summary": "Ten realistic operational tables that double as a deterministic ODBC wire-benchmark suite, ~120.65M rows total (XL tier). Every cell is row_number-derived (bit-identical between runs); each table targets 128 MB Parquet files (delta.targetFileSize=134217728) for predictable Power Query / Power BI partition refresh behaviour. Tables: market_ticks (100M rows, equity tick stream, 8 INT64/DOUBLE cols, memcpy baseline), manufacturing_runs (2M rows, plant snapshots, 60 fixed-width sensor cols), support_tickets (5M rows, 5 text cols at 30% NULL, UTF-8 hot path), product_catalog (1M rows, 40 i18n locale cols at 5% NULL), knowledge_articles (100K rows, 4 cols of 6.4KB cells for SQLGetData chunked reads), document_archive (50K rows, BINARY 32B-32KB for SQL_C_BINARY chunked truncation), banking_transactions (5M rows, DECIMAL(38,9) plus DATE/TIMESTAMP/TIME), shipment_orders (500K rows, nested STRUCT/ARRAY/MAP), patient_records (5M rows, 30 sparse extension cols at 95% NULL), forum_posts (2M rows, 99.5% short + 0.5% 100KB essays for chunked-read offset machinery under realistic skew). Assertions are closed-form math, never engine round trips: 17 query blocks plus a final cross-table verification. A standalone extras/huge_fixed_narrow_200m.sql script creates a separate 200M-row table for stress-testing writer and ODBC throughput at memcpy scale.",
-      "shortSummary": "Builds ten deterministic warehouse tables, about 120 million rows, as a wire benchmark for the ODBC driver.",
+      "name": "ACME Heat Pumps: Tracing a Bad Compressor Lot (ODBC Wire Benchmark)",
+      "summary": "ACME builds heat pumps in six plants and sells them in sixteen countries. The service desk is busy in the winter of 2025: is it the cold, or did ACME ship something that was wrong? The queries follow the trail from 5 million service cases to one fault code, one plant and one compressor lot, back to a factory test that every unit had passed, and out to 100 million field readings. They end with the cost of the repairs, the units that still run badly although nobody has complained, and the customers to call, with the part named in their own language. Fourteen tables (about 120.7M rows) are connected by 25 foreign keys and filled by DeltaForge's own data simulator: countries, plants, fault codes, customers, a product catalogue in 40 languages, orders with STRUCT, ARRAY and MAP, payments in DECIMAL(38,9), 2M units with their factory test, telemetry, service cases, visit reports, service bulletins, delivery notes as real PNG and PDF files, and forum posts. The same tables are the wire benchmark for the ODBC driver: each one isolates one shape of data, so a regression points at one code path. Every asserted value was computed outside DeltaForge, by a script that rebuilds the whole model in DuckDB.",
+      "shortSummary": "Follow a bad compressor lot from 5 million service cases back to the factory and out to the customers to call, in fourteen connected tables.",
       "categories": [
         "delta-table",
         "benchmark",
@@ -3069,48 +3069,79 @@
         "benchmark",
         "odbc",
         "wire-format",
-        "regression-suite",
-        "deterministic",
         "real-world-scenarios",
+        "manufacturing",
+        "iot",
+        "field-service",
+        "warranty",
+        "root-cause-analysis",
         "power-bi",
         "power-query",
-        "fixed-width",
-        "string-decode",
+        "simulated-data",
+        "primary-key",
+        "foreign-key",
+        "referential-integrity",
+        "i18n",
+        "nested-types",
         "binary-blobs",
         "decimal",
         "temporal",
-        "nested-types",
         "null-density",
         "skewed-data",
-        "i18n",
-        "ehr",
-        "banking",
-        "ecommerce",
-        "forum"
+        "regression-suite",
+        "deterministic"
       ],
       "difficulty": "advanced",
-      "estimatedTimeMinutes": 35,
+      "estimatedTimeMinutes": 15,
       "dataSizeBytes": 0,
       "fileCount": 0,
       "author": "DeltaForge Team",
-      "version": "2.2.0",
-      "updatedAt": "2026-04-29T14:00:00Z",
+      "version": "3.0.0",
+      "updatedAt": "2026-12-14T00:30:00Z",
       "targetObjects": [
         {
           "objectType": "delta_table",
-          "name": "{{zone_name}}.acme.market_ticks"
+          "name": "{{zone_name}}.acme.countries"
         },
         {
           "objectType": "delta_table",
-          "name": "{{zone_name}}.acme.manufacturing_runs"
+          "name": "{{zone_name}}.acme.plants"
         },
         {
           "objectType": "delta_table",
-          "name": "{{zone_name}}.acme.support_tickets"
+          "name": "{{zone_name}}.acme.fault_codes"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.acme.customers"
         },
         {
           "objectType": "delta_table",
           "name": "{{zone_name}}.acme.product_catalog"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.acme.sales_orders"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.acme.payments"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.acme.manufactured_units"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.acme.service_cases"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.acme.case_visit_reports"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.acme.telemetry_readings"
         },
         {
           "objectType": "delta_table",
@@ -3122,19 +3153,7 @@
         },
         {
           "objectType": "delta_table",
-          "name": "{{zone_name}}.acme.banking_transactions"
-        },
-        {
-          "objectType": "delta_table",
-          "name": "{{zone_name}}.acme.shipment_orders"
-        },
-        {
-          "objectType": "delta_table",
-          "name": "{{zone_name}}.acme.patient_records"
-        },
-        {
-          "objectType": "delta_table",
-          "name": "{{zone_name}}.acme.forum_posts"
+          "name": "{{zone_name}}.acme.community_posts"
         }
       ]
     },

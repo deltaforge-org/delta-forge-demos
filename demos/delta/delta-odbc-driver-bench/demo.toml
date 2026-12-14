@@ -1,47 +1,46 @@
 [demo]
 id = "delta-odbc-driver-bench"
-name = "ACME Corporation Production Warehouse (ODBC Driver Wire Benchmark)"
-version = "2.2.0"
+name = "ACME Heat Pumps: Tracing a Bad Compressor Lot (ODBC Wire Benchmark)"
+version = "3.0.0"
 author = "DeltaForge Team"
 description = """
-Ten realistic operational tables that double as a deterministic ODBC \
-wire-benchmark suite. Each table represents a recognisable real-world \
-workload while still isolating one ODBC wire dimension at a time so a \
-regression on byte counts or throughput points at one code path. Every \
-cell is row_number-derived: two runs are bit-identical and any drift is \
-real, not noise.
+ACME builds heat pumps in six plants and sells them to 20,000 installers, \
+wholesalers and housing associations in sixteen countries. In the winter of \
+2025 the service desk is busy, as it is every winter. The head of service asks \
+one question: was it just a cold winter, or did we ship something that was wrong?
 
-Tables (~120.65M rows total (XL tier), scaled to stay under Arrow's 2GB \
-i32 string-offset limit):
-- acme.market_ticks (100M rows): equity tick stream, 8 INT64/DOUBLE cols, \
-  speed-of-light memcpy baseline.
-- acme.manufacturing_runs (2M rows): plant run snapshots, 60 fixed-width \
-  primitive sensor cols, per-cell overhead and column slab cache.
-- acme.support_tickets (5M rows): customer-support tickets, 5 text cols at \
-  30% NULL, UTF-8 hot path and indicator-array.
-- acme.product_catalog (1M rows): i18n product catalogue, 40 locale \
-  display-name cols at 5% NULL, indicator-array under high cell-presence.
-- acme.knowledge_articles (100K rows): wiki/KB articles, 4 cols of 6.4KB \
-  cells, SQLGetData chunked-read path.
-- acme.document_archive (50K rows): document image / PDF / attachment \
-  payloads, BINARY 32B-32KB, SQL_C_BINARY chunked truncation.
-- acme.banking_transactions (5M rows): bank transactions, DECIMAL(38,9) \
-  with multi-stage temporal cols (DATE / TIMESTAMP / TIME), decimal cast \
-  and temporal formatting.
-- acme.shipment_orders (500K rows): e-commerce orders with nested STRUCT, \
-  ARRAY, and MAP, format-bound nested-type wire path.
-- acme.patient_records (5M rows): EHR with 30 sparse extension cols at \
-  95% NULL, indicator-only fast path.
-- acme.forum_posts (2M rows): discussion-forum posts, 99.5% short comments \
-  + 0.5% 100KB essays, chunked-read offset machinery under realistic skew.
+No single table can answer that. The trail runs from the service cases to one \
+fault code, from there to one plant and one compressor lot, back to a factory \
+test that every unit had passed, and out to 100 million readings from the \
+field. It ends with a cost, a list of units that still run badly although \
+nobody has complained, and the customers to call, with the product named in \
+their own language.
 
-Every table sets delta.targetFileSize = 134217728 (128 MB) per the \
-Databricks recommendation, producing predictable Parquet file sizes that \
-align with Power Query / Power BI partition refresh behaviour.
+The data is simulated with DeltaForge's own generator (df_generate_table), \
+about 120.7 million rows in fourteen tables that are connected by 25 foreign \
+keys:
+- Reference: acme.countries, acme.plants, acme.fault_codes.
+- Sales: acme.customers (20,000), acme.product_catalog (1M heat pumps and \
+  spare parts in 40 languages), acme.sales_orders (500K), acme.payments (5M).
+- Factory: acme.manufactured_units (2M units with their end-of-line test).
+- Field: acme.telemetry_readings (100M weekly readings).
+- Service: acme.service_cases (5M), acme.case_visit_reports (5M), \
+  acme.knowledge_articles (100K), acme.document_archive (50K delivery notes \
+  as real PNG, PDF and CSV files), acme.community_posts (2M forum posts).
 
-A separate 200M-row stress-test script lives at \
-extras/huge_fixed_narrow_200m.sql for throughput experiments at memcpy \
-speed-of-light scale.
+It is also the wire benchmark for the ODBC driver. Each large table isolates \
+one shape of data, so a regression points at one code path: fixed-width \
+numbers without nulls, 61 columns per row, text with 30% NULL, 40 languages in \
+every script, 8 KB text cells, binary files, DECIMAL(38,9) with DATE, \
+TIMESTAMP and TIME, STRUCT with ARRAY and MAP, columns that are 95% NULL, and \
+short posts mixed with logs of 100,000 characters.
+
+Two runs give the same data, and every asserted value was computed outside \
+DeltaForge: compute_proofs.py rebuilds all fourteen tables in DuckDB from its \
+own copy of the simulation kernels and checks each assertion there.
+
+All people, companies and cases are invented. A separate 200M-row script for \
+raw throughput tests is in extras/huge_fixed_narrow_200m.sql.
 """
 categories = ["delta-table", "benchmark", "odbc"]
 tags = [
@@ -50,27 +49,30 @@ tags = [
     "benchmark",
     "odbc",
     "wire-format",
-    "regression-suite",
-    "deterministic",
     "real-world-scenarios",
+    "manufacturing",
+    "iot",
+    "field-service",
+    "warranty",
+    "root-cause-analysis",
     "power-bi",
     "power-query",
-    "fixed-width",
-    "string-decode",
+    "simulated-data",
+    "primary-key",
+    "foreign-key",
+    "referential-integrity",
+    "i18n",
+    "nested-types",
     "binary-blobs",
     "decimal",
     "temporal",
-    "nested-types",
     "null-density",
     "skewed-data",
-    "i18n",
-    "ehr",
-    "banking",
-    "ecommerce",
-    "forum"
+    "regression-suite",
+    "deterministic"
 ]
 difficulty = "advanced"
-estimated_time_minutes = 35
+estimated_time_minutes = 15
 
 [demo.variables]
 data_path = { description = "Root path where Delta table data is stored", required = true }
@@ -78,19 +80,47 @@ zone_name = { description = "Target zone name for tables", required = false }
 
 [[demo.target_objects]]
 type = "delta_table"
-name = "{{zone_name}}.acme.market_ticks"
+name = "{{zone_name}}.acme.countries"
 
 [[demo.target_objects]]
 type = "delta_table"
-name = "{{zone_name}}.acme.manufacturing_runs"
+name = "{{zone_name}}.acme.plants"
 
 [[demo.target_objects]]
 type = "delta_table"
-name = "{{zone_name}}.acme.support_tickets"
+name = "{{zone_name}}.acme.fault_codes"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.acme.customers"
 
 [[demo.target_objects]]
 type = "delta_table"
 name = "{{zone_name}}.acme.product_catalog"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.acme.sales_orders"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.acme.payments"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.acme.manufactured_units"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.acme.service_cases"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.acme.case_visit_reports"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.acme.telemetry_readings"
 
 [[demo.target_objects]]
 type = "delta_table"
@@ -102,16 +132,4 @@ name = "{{zone_name}}.acme.document_archive"
 
 [[demo.target_objects]]
 type = "delta_table"
-name = "{{zone_name}}.acme.banking_transactions"
-
-[[demo.target_objects]]
-type = "delta_table"
-name = "{{zone_name}}.acme.shipment_orders"
-
-[[demo.target_objects]]
-type = "delta_table"
-name = "{{zone_name}}.acme.patient_records"
-
-[[demo.target_objects]]
-type = "delta_table"
-name = "{{zone_name}}.acme.forum_posts"
+name = "{{zone_name}}.acme.community_posts"
