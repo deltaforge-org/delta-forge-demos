@@ -816,6 +816,53 @@
       ]
     },
     {
+      "id": "coffee-wholesale-order-flow",
+      "path": "demos/csv/coffee-wholesale-order-flow",
+      "iconPath": "icons/coffee-wholesale-order-flow.svg",
+      "name": "Coffee Wholesale: Daily ERP Order Exports Kept by a Flow",
+      "summary": "A coffee roaster's ERP writes the day's wholesale orders to a CSV file each evening, and one FLOW keeps the folder in a Delta table, run once a day for a working week (5 files, 29 rows). Each run reads only the files it has not loaded and applies their rows by order_id with change detection: a changed order is updated, an order sent again unchanged is left alone. The columns follow the files: a new column is added, and a column whose values turn into words moves from BIGINT to STRING by a rewrite, which a dry run shows first. A run with nothing new changes nothing, and a file with a value its declared column cannot hold is held whole. Proven from the table, the flow's files table and its changes table: 22 orders from 12 cafes.",
+      "shortSummary": "One FLOW keeps a week of daily CSV order exports in Delta: only new files load, rows apply by key, and the columns follow the files.",
+      "categories": [
+        "csv",
+        "incremental-load"
+      ],
+      "tags": [
+        "csv",
+        "flow",
+        "incremental",
+        "schema-evolution",
+        "upsert",
+        "keys",
+        "change-detection",
+        "dry-run",
+        "held-file",
+        "idempotent",
+        "delta",
+        "intermediate"
+      ],
+      "difficulty": "intermediate",
+      "estimatedTimeMinutes": 6,
+      "dataSizeBytes": 1647,
+      "fileCount": 5,
+      "author": "DeltaForge Team",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-22T12:00:00Z",
+      "targetObjects": [
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.wholesale.orders"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.wholesale.orders_files"
+        },
+        {
+          "objectType": "delta_table",
+          "name": "{{zone_name}}.wholesale.orders_changes"
+        }
+      ]
+    },
+    {
       "id": "data-exchange-selective-intake",
       "path": "demos/subsurface/data-exchange-selective-intake",
       "iconPath": "icons/data-exchange-selective-intake.svg",

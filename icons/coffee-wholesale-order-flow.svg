@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="cwo" x1="0" y1="80" x2="80" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#854d0e"/>
+      <stop offset="1" stop-color="#a16207"/>
+    </linearGradient>
+  </defs>
+  <!-- Coffee bag -->
+  <path d="M22 26 L26 18 L54 18 L58 26 L58 66 Q58 69 55 69 L25 69 Q22 69 22 66 Z" fill="url(#cwo)" opacity=".2" stroke="url(#cwo)" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Folded top -->
+  <path d="M22 26 L58 26" stroke="url(#cwo)" stroke-width="1.5" opacity=".6"/>
+  <!-- Bean on the label -->
+  <ellipse cx="40" cy="44" rx="8" ry="11" transform="rotate(-20 40 44)" fill="url(#cwo)" opacity=".5" stroke="url(#cwo)" stroke-width="1.5"/>
+  <path d="M37 34 Q43 44 37 54" stroke="url(#cwo)" stroke-width="1.5" stroke-linecap="round" transform="rotate(-20 40 44)"/>
+  <!-- Daily files arriving -->
+  <rect x="62" y="30" width="10" height="12" rx="1.5" fill="url(#cwo)" opacity=".35" stroke="url(#cwo)" stroke-width="1.2"/>
+  <rect x="62" y="46" width="10" height="12" rx="1.5" fill="url(#cwo)" opacity=".2" stroke="url(#cwo)" stroke-width="1.2"/>
+  <path d="M64 35 L70 35 M64 38 L68 38 M64 51 L70 51 M64 54 L68 54" stroke="url(#cwo)" stroke-width="1" stroke-linecap="round"/>
+</svg>

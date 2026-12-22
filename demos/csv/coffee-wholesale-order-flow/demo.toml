@@ -1,0 +1,70 @@
+[demo]
+id = "coffee-wholesale-order-flow"
+name = "Coffee Wholesale: Daily ERP Order Exports Kept by a Flow"
+version = "1.0.0"
+author = "DeltaForge Team"
+description = """A coffee roaster's ERP writes the day's wholesale orders to a CSV file each evening, and one FLOW keeps the folder in a Delta table, run once a day for a working week. Each run reads only the files it has not loaded (Monday's file is never read again), and applies their rows by order_id: a new order is inserted, an order whose values changed is updated and now comes from the newer file, and an order sent again unchanged is left exactly as it was. The table's columns follow the files: Tuesday's export brings a new column, discount_pct, which is added with NULL for the orders before it; on Wednesday a distributor's cafés arrive with codes that are words (OSL-7, BGO-2), and cafe_code moves from BIGINT to STRING by a rewrite of the 13 rows already there, which a dry run shows first without writing anything. A run with nothing new changes nothing. On Thursday 'ten' is typed where bags, declared BIGINT, is a count, so the whole file is held and none of its orders reach the table; Friday's corrected export loads. Every run is proven from the table, the files table the flow keeps (a row per file: state, rows, reason) and the changes table (each change to a column and how it was made): 22 orders from 12 cafés, 153 bags, 2,585.50 gross.
+"""
+categories = ["csv", "incremental-load"]
+tags = [
+    "csv",
+    "flow",
+    "incremental",
+    "schema-evolution",
+    "upsert",
+    "keys",
+    "change-detection",
+    "dry-run",
+    "held-file",
+    "idempotent",
+    "delta",
+    "intermediate",
+]
+difficulty = "intermediate"
+estimated_time_minutes = 6
+
+[demo.variables]
+data_subdir = { description = "Zone-relative path to the staged demo data. The flow's SOURCE ... PATH uses this rather than the absolute data_path, because a flow's path is relative to the zone's storage root.", required = true }
+zone_name = { description = "Target zone name (defaults to 'external')", required = false }
+
+[[demo.data_files]]
+path = "data/landing/orders_2026-12-01.csv"
+format = "csv"
+description = "Monday: 8 orders from 5 cafés, the columns order_id, order_date, cafe_code, product_sku, bags, unit_price and status"
+size_bytes = 396
+
+[[demo.data_files]]
+path = "data/landing/orders_2026-12-02.csv"
+format = "csv"
+description = "Tuesday: a new column, discount_pct; 5 new orders, order 1003 shipped, order 1005 sent again unchanged"
+size_bytes = 384
+
+[[demo.data_files]]
+path = "data/landing/orders_2026-12-03.csv"
+format = "csv"
+description = "Wednesday: 5 new orders, 4 of them from cafés whose codes are words (OSL-7, OSL-9, BGO-2); order 1009 shipped"
+size_bytes = 352
+
+[[demo.data_files]]
+path = "data/landing/orders_2026-12-04.csv"
+format = "csv"
+description = "Thursday: 4 orders, one with 'ten' typed for bags"
+size_bytes = 258
+
+[[demo.data_files]]
+path = "data/landing/orders_2026-12-04_resend.csv"
+format = "csv"
+description = "Friday: Thursday's 4 orders again, corrected"
+size_bytes = 257
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.wholesale.orders"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.wholesale.orders_files"
+
+[[demo.target_objects]]
+type = "delta_table"
+name = "{{zone_name}}.wholesale.orders_changes"

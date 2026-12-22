@@ -1,0 +1,8 @@
+order_id,order_date,cafe_code,product_sku,bags,unit_price,status,discount_pct
+1003,2026-12-01,103,ESP-1KG,2,24.50,shipped,
+1005,2026-12-01,104,FIL-1KG,10,19.90,open,
+1009,2026-12-02,106,ESP-1KG,8,24.50,open,5
+1010,2026-12-02,101,FIL-1KG,4,19.90,open,0
+1011,2026-12-02,107,DEC-500G,6,12.40,open,10
+1012,2026-12-02,104,ESP-250G,20,7.80,open,5
+1013,2026-12-02,105,FIL-1KG,3,19.90,open,0

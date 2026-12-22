@@ -1,0 +1,5 @@
+order_id,order_date,cafe_code,product_sku,bags,unit_price,status,discount_pct
+1019,2026-12-04,OSL-7,ESP-1KG,ten,24.50,open,10
+1020,2026-12-04,109,FIL-1KG,6,19.90,open,0
+1021,2026-12-04,101,ESP-250G,8,7.80,open,5
+1022,2026-12-04,BGO-2,DEC-500G,3,12.40,open,0
