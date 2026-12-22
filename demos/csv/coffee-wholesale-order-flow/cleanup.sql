@@ -4,6 +4,7 @@
 DROP DELTA TABLE IF EXISTS {{zone_name}}.wholesale.orders WITH FILES;
 DROP DELTA TABLE IF EXISTS {{zone_name}}.wholesale.orders_files WITH FILES;
 DROP DELTA TABLE IF EXISTS {{zone_name}}.wholesale.orders_changes WITH FILES;
+-- Kept only WITH (PROOF_TABLES = true): dropped if a run left them.
 DROP DELTA TABLE IF EXISTS {{zone_name}}.wholesale.orders_metadata WITH FILES;
 DROP DELTA TABLE IF EXISTS {{zone_name}}.wholesale.orders_proof WITH FILES;
 

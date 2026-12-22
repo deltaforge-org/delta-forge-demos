@@ -22,8 +22,10 @@
 --
 -- This script makes the zone and the schema. The flow makes its own tables
 -- on its first run: the orders, and beside them orders_files (a row per
--- file it looked at), orders_changes (each change it made to a column),
--- orders_metadata and orders_proof.
+-- file it looked at) and orders_changes (each change it made to a column).
+-- Every file's rows are proven before they are committed; the record of it,
+-- orders_metadata and orders_proof, is kept only WITH (PROOF_TABLES = true),
+-- which this demo does not set.
 -- ============================================================================
 
 -- ----------------------------------------------------------------------------
@@ -47,5 +49,6 @@ CREATE SCHEMA IF NOT EXISTS {{zone_name}}.wholesale
 DROP DELTA TABLE IF EXISTS {{zone_name}}.wholesale.orders WITH FILES;
 DROP DELTA TABLE IF EXISTS {{zone_name}}.wholesale.orders_files WITH FILES;
 DROP DELTA TABLE IF EXISTS {{zone_name}}.wholesale.orders_changes WITH FILES;
+-- Kept only WITH (PROOF_TABLES = true): dropped if a run left them.
 DROP DELTA TABLE IF EXISTS {{zone_name}}.wholesale.orders_metadata WITH FILES;
 DROP DELTA TABLE IF EXISTS {{zone_name}}.wholesale.orders_proof WITH FILES;
