@@ -20,12 +20,13 @@
 -- computed by compute_proofs.py, a second model of the flow written on
 -- Python's csv module rather than on the engine.
 --
--- This script makes the zone and the schema. The flow makes its own tables
--- on its first run: the orders, and beside them orders_files (a row per
--- file it looked at) and orders_changes (each change it made to a column).
--- Every file's rows are proven before they are committed; the record of it,
--- orders_metadata and orders_proof, is kept only WITH (PROOF_TABLES = true),
--- which this demo does not set.
+-- This script makes the zone and the schema. The flow makes the orders table
+-- on its first run, and nothing beside it: what it keeps of itself (a row per
+-- file it looked at, each change it made to a column) is metadata, kept in
+-- the catalog and read with flow_files and flow_changes. Every file's rows are
+-- proven before they are committed; the record of it, orders_metadata and
+-- orders_proof, is kept only WITH (PROOF_TABLES = true), which this demo does
+-- not set.
 -- ============================================================================
 
 -- ----------------------------------------------------------------------------
@@ -42,11 +43,15 @@ CREATE SCHEMA IF NOT EXISTS {{zone_name}}.wholesale
 -- ----------------------------------------------------------------------------
 -- STEP 2: Start from nothing
 -- ----------------------------------------------------------------------------
--- A flow remembers every file it has loaded. Tables left by an earlier run of
--- this demo would make Monday's run find nothing new, so they go first.
+-- A flow remembers every file it has loaded. Dropping its table with its
+-- files forgets that, so an earlier run of this demo cannot make Monday's run find nothing
+-- new.
 -- ----------------------------------------------------------------------------
 
 DROP DELTA TABLE IF EXISTS {{zone_name}}.wholesale.orders WITH FILES;
+-- An earlier version of the engine kept the flow's ledger and its column
+-- changes as tables beside the orders; a run would move them into the
+-- catalog, so any left behind go too.
 DROP DELTA TABLE IF EXISTS {{zone_name}}.wholesale.orders_files WITH FILES;
 DROP DELTA TABLE IF EXISTS {{zone_name}}.wholesale.orders_changes WITH FILES;
 -- Kept only WITH (PROOF_TABLES = true): dropped if a run left them.

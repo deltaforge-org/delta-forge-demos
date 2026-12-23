@@ -1,7 +1,10 @@
 -- Cleanup: Coffee Wholesale, Daily ERP Order Exports Kept by a Flow
 
--- The table the flow keeps, and the tables it keeps of itself beside it
+-- The table the flow keeps. Dropping it with its files forgets what the
+-- flow loaded: its
+-- ledger and column changes, which the catalog keeps, go with it.
 DROP DELTA TABLE IF EXISTS {{zone_name}}.wholesale.orders WITH FILES;
+-- Left only by an earlier version of the engine, which kept them beside it.
 DROP DELTA TABLE IF EXISTS {{zone_name}}.wholesale.orders_files WITH FILES;
 DROP DELTA TABLE IF EXISTS {{zone_name}}.wholesale.orders_changes WITH FILES;
 -- Kept only WITH (PROOF_TABLES = true): dropped if a run left them.

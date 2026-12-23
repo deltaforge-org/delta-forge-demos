@@ -60,7 +60,7 @@ class Flow:
         self.columns = {}  # name -> type, in the order they were made
         self.rows = {}  # order_id -> row
         self.ledger = {}  # file -> {"state", "loaded_rows", "reason"}
-        self.changes = []  # (run, column, from, to, how, outcome, rows)
+        self.changes = []  # (run, column, from, to, how, status, rows)
         self.run_number = 0
 
     def run(self, arrived, dry_run=False):

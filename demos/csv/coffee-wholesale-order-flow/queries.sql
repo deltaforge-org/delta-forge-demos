@@ -8,7 +8,8 @@
 --     values changed is updated, an order sent again unchanged is left alone,
 --   * lets the table's columns follow the files (dynamic schema evolution):
 --     a new column is added, and a column whose values turn into words moves
---     to text by a rewrite, with every change kept in orders_changes,
+--     to text by a rewrite, with every change kept in the catalog
+--     (flow_changes),
 --   * holds a file whose declared column has a value that is not one, so
 --     nothing of a broken file reaches the table.
 --
@@ -81,8 +82,9 @@ WHERE order_id = 1001;
 -- ----------------------------------------------------------------------------
 -- 3. The files the flow has seen
 -- ----------------------------------------------------------------------------
--- orders_files keeps a row per file: its state, its rows, its SHA-256. This
--- is what lets the next run skip a file it has already loaded.
+-- The flow keeps a row per file in the catalog: its state, its rows, its
+-- SHA-256. flow_files reads it. This is what lets the next run skip a file it
+-- has already loaded; it is metadata, so it is no table beside the orders.
 
 ASSERT ROW_COUNT = 1
 ASSERT VALUE state = 'loaded' WHERE file_name = 'orders_2026-12-01.csv'
@@ -90,7 +92,7 @@ ASSERT VALUE loaded_rows = 8 WHERE file_name = 'orders_2026-12-01.csv'
 SELECT regexp_replace(replace(file_path, chr(92), '/'), '^.*/', '') AS file_name,
        state,
        loaded_rows
-FROM {{zone_name}}.wholesale.orders_files
+FROM flow_files('{{zone_name}}.wholesale.orders')
 ORDER BY file_name;
 
 
@@ -157,15 +159,16 @@ FROM {{zone_name}}.wholesale.orders;
 -- ----------------------------------------------------------------------------
 -- 6. The column the table gained
 -- ----------------------------------------------------------------------------
--- orders_changes keeps each change a run made to a column, and how.
+-- flow_changes reads each change a run made to a column, and how, from the
+-- catalog.
 
 ASSERT ROW_COUNT = 1
 ASSERT VALUE how = 'added' WHERE column_name = 'discount_pct'
 ASSERT VALUE to_type = 'BIGINT' WHERE column_name = 'discount_pct'
 ASSERT VALUE from_type IS NULL WHERE column_name = 'discount_pct'
-ASSERT VALUE outcome = 'applied' WHERE column_name = 'discount_pct'
-SELECT column_name, from_type, to_type, how, outcome
-FROM {{zone_name}}.wholesale.orders_changes
+ASSERT VALUE status = 'applied' WHERE column_name = 'discount_pct'
+SELECT column_name, from_type, to_type, how, status
+FROM flow_changes('{{zone_name}}.wholesale.orders')
 ORDER BY run, column_name;
 
 
@@ -201,8 +204,8 @@ ASSERT VALUE changes = 1
 SELECT (SELECT COUNT(*) FROM {{zone_name}}.wholesale.orders)                        AS orders,
        (SELECT arrow_typeof(cafe_code) FROM {{zone_name}}.wholesale.orders
          WHERE order_id = 1001)                                                     AS cafe_code_type,
-       (SELECT COUNT(*) FROM {{zone_name}}.wholesale.orders_files)                  AS files,
-       (SELECT COUNT(*) FROM {{zone_name}}.wholesale.orders_changes)                AS changes;
+       (SELECT COUNT(*) FROM flow_files('{{zone_name}}.wholesale.orders'))                AS files,
+       (SELECT COUNT(*) FROM flow_changes('{{zone_name}}.wholesale.orders'))              AS changes;
 
 
 -- ============================================================================
@@ -249,7 +252,7 @@ ORDER BY order_id;
 
 
 -- ----------------------------------------------------------------------------
--- 9. The rewrite, as the changes table keeps it
+-- 9. The rewrite, as the catalog keeps it
 -- ----------------------------------------------------------------------------
 -- 13 rows were there to rewrite: Monday's 8 and Tuesday's 5 new orders.
 
@@ -257,10 +260,10 @@ ASSERT ROW_COUNT = 2
 ASSERT VALUE how = 'rewrite' WHERE column_name = 'cafe_code'
 ASSERT VALUE from_type = 'BIGINT' WHERE column_name = 'cafe_code'
 ASSERT VALUE to_type = 'STRING' WHERE column_name = 'cafe_code'
-ASSERT VALUE outcome = 'applied' WHERE column_name = 'cafe_code'
+ASSERT VALUE status = 'applied' WHERE column_name = 'cafe_code'
 ASSERT VALUE rows_rewritten = 13 WHERE column_name = 'cafe_code'
-SELECT column_name, from_type, to_type, how, outcome, rows AS rows_rewritten
-FROM {{zone_name}}.wholesale.orders_changes
+SELECT column_name, from_type, to_type, how, status, row_count AS rows_rewritten
+FROM flow_changes('{{zone_name}}.wholesale.orders')
 ORDER BY run, column_name;
 
 
@@ -311,9 +314,9 @@ ASSERT VALUE changes = 2
 SELECT (SELECT COUNT(*) FROM {{zone_name}}.wholesale.orders)                        AS orders,
        (SELECT COUNT(*) FROM {{zone_name}}.wholesale.orders
          WHERE df_row_status = 'U')                                                 AS updated,
-       (SELECT COUNT(*) FROM {{zone_name}}.wholesale.orders_files
+       (SELECT COUNT(*) FROM flow_files('{{zone_name}}.wholesale.orders')
          WHERE state = 'loaded')                                                    AS files_loaded,
-       (SELECT COUNT(*) FROM {{zone_name}}.wholesale.orders_changes)                AS changes;
+       (SELECT COUNT(*) FROM flow_changes('{{zone_name}}.wholesale.orders'))              AS changes;
 
 
 -- ============================================================================
@@ -321,7 +324,7 @@ SELECT (SELECT COUNT(*) FROM {{zone_name}}.wholesale.orders)                    
 -- ============================================================================
 -- Someone typed 'ten' for order 1019's bags. bags is declared BIGINT, so the
 -- flow holds the whole file: none of Thursday's four orders reach the table,
--- and the files table says why.
+-- and its row in flow_files says why.
 
 FLOW wholesale_orders
     TYPE csv
@@ -351,7 +354,7 @@ SELECT regexp_replace(replace(file_path, chr(92), '/'), '^.*/', '') AS file_name
        reason LIKE '%''bags''%' AS names_the_column,
        reason LIKE '%''ten''%'  AS names_the_value,
        reason
-FROM {{zone_name}}.wholesale.orders_files
+FROM flow_files('{{zone_name}}.wholesale.orders')
 ORDER BY file_name;
 
 
@@ -412,7 +415,7 @@ ASSERT ROW_COUNT = 2
 ASSERT VALUE files = 4 WHERE state = 'loaded'
 ASSERT VALUE files = 1 WHERE state = 'held'
 SELECT state, COUNT(*) AS files
-FROM {{zone_name}}.wholesale.orders_files
+FROM flow_files('{{zone_name}}.wholesale.orders')
 GROUP BY state
 ORDER BY state;
 

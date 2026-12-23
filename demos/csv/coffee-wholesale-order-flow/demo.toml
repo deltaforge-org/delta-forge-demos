@@ -3,7 +3,7 @@ id = "coffee-wholesale-order-flow"
 name = "Coffee Wholesale: Daily ERP Order Exports Kept by a Flow"
 version = "1.0.0"
 author = "DeltaForge Team"
-description = """A coffee roaster's ERP writes the day's wholesale orders to a CSV file each evening, and one FLOW keeps the folder in a Delta table, run once a day for a working week. Each run reads only the files it has not loaded (Monday's file is never read again), and applies their rows by order_id: a new order is inserted, an order whose values changed is updated and now comes from the newer file, and an order sent again unchanged is left exactly as it was. The table's columns follow the files: Tuesday's export brings a new column, discount_pct, which is added with NULL for the orders before it; on Wednesday a distributor's cafés arrive with codes that are words (OSL-7, BGO-2), and cafe_code moves from BIGINT to STRING by a rewrite of the 13 rows already there, which a dry run shows first without writing anything. A run with nothing new changes nothing. On Thursday 'ten' is typed where bags, declared BIGINT, is a count, so the whole file is held and none of its orders reach the table; Friday's corrected export loads. Every run is proven from the table, the files table the flow keeps (a row per file: state, rows, reason) and the changes table (each change to a column and how it was made): 22 orders from 12 cafés, 153 bags, 2,585.50 gross.
+description = """A coffee roaster's ERP writes the day's wholesale orders to a CSV file each evening, and one FLOW keeps the folder in a Delta table, run once a day for a working week. Each run reads only the files it has not loaded (Monday's file is never read again), and applies their rows by order_id: a new order is inserted, an order whose values changed is updated and now comes from the newer file, and an order sent again unchanged is left exactly as it was. The table's columns follow the files: Tuesday's export brings a new column, discount_pct, which is added with NULL for the orders before it; on Wednesday a distributor's cafés arrive with codes that are words (OSL-7, BGO-2), and cafe_code moves from BIGINT to STRING by a rewrite of the 13 rows already there, which a dry run shows first without writing anything. A run with nothing new changes nothing. On Thursday 'ten' is typed where bags, declared BIGINT, is a count, so the whole file is held and none of its orders reach the table; Friday's corrected export loads. Every run is proven from the table and from what the flow keeps of itself in the catalog, read with flow_files (a row per file: state, rows, reason) and flow_changes (each change to a column and how it was made): 22 orders from 12 cafés, 153 bags, 2,585.50 gross.
 """
 categories = ["csv", "incremental-load"]
 tags = [
@@ -60,11 +60,3 @@ size_bytes = 257
 [[demo.target_objects]]
 type = "delta_table"
 name = "{{zone_name}}.wholesale.orders"
-
-[[demo.target_objects]]
-type = "delta_table"
-name = "{{zone_name}}.wholesale.orders_files"
-
-[[demo.target_objects]]
-type = "delta_table"
-name = "{{zone_name}}.wholesale.orders_changes"
