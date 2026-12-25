@@ -28,7 +28,6 @@
 -- ============================================================================
 
 CREATE ZONE IF NOT EXISTS {{zone_name}}
-    TYPE EXTERNAL
     COMMENT 'External tables — demo datasets and file-backed data';
 -- ============================================================================
 -- STEP 2: Schema

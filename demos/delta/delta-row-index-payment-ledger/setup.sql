@@ -22,7 +22,7 @@
 -- its file.
 -- ============================================================================
 
-CREATE ZONE IF NOT EXISTS {{zone_name}} TYPE EXTERNAL
+CREATE ZONE IF NOT EXISTS {{zone_name}}
     COMMENT 'External and Delta tables - demo datasets';
 
 CREATE SCHEMA IF NOT EXISTS {{zone_name}}.delta_demos

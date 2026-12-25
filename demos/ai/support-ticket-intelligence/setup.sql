@@ -48,7 +48,7 @@ CREATE CREDENTIAL IF NOT EXISTS OpenAIKey
 -- 2. Zone + schema
 -- --------------------------------------------------------------------------
 
-CREATE ZONE IF NOT EXISTS {{zone_name}} TYPE DELTA
+CREATE ZONE IF NOT EXISTS {{zone_name}}
     COMMENT 'Delta tables: support ticket intelligence';
 
 CREATE SCHEMA IF NOT EXISTS {{zone_name}}.support

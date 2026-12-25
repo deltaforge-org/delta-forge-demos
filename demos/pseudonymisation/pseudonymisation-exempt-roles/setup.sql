@@ -24,7 +24,6 @@
 -- ============================================================================
 
 CREATE ZONE IF NOT EXISTS {{zone_name}}
-    TYPE EXTERNAL
     COMMENT 'Demo zone for pseudonymisation exempt-roles demo';
 
 CREATE SCHEMA IF NOT EXISTS {{zone_name}}.pseudonymisation_exempt

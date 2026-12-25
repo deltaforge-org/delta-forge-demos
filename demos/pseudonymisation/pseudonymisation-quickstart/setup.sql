@@ -30,7 +30,6 @@
 -- ============================================================================
 
 CREATE ZONE IF NOT EXISTS {{zone_name}}
-    TYPE EXTERNAL
     COMMENT 'Demo zone for pseudonymisation quickstart';
 
 CREATE SCHEMA IF NOT EXISTS {{zone_name}}.pseudonymisation_demos

@@ -24,7 +24,7 @@
 -- ----------------------------------------------------------------------------
 -- Zone & Schema
 -- ----------------------------------------------------------------------------
-CREATE ZONE IF NOT EXISTS {{zone_name}} TYPE EXTERNAL
+CREATE ZONE IF NOT EXISTS {{zone_name}}
     COMMENT 'External CSV feeds plus consolidated Delta tables';
 
 CREATE SCHEMA IF NOT EXISTS {{zone_name}}.cdr

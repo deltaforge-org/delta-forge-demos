@@ -49,7 +49,7 @@ estimated_time_minutes = 6
 
 [demo.variables]
 api_key = { description = "Provider API token (e.g. an OpenAI sk-... key). Only consumed the FIRST time, when the OpenAIKey vault credential does not yet exist (CREATE CREDENTIAL IF NOT EXISTS). If an admin already created OpenAIKey, leave this unset; the existing key is reused and the token never passes through the demo. Never committed.", required = false }
-zone_name = { description = "Target Delta zone for the demo tables. Defaults to `bronze`.", required = false }
+zone_name = { description = "Target zone for the demo tables. Defaults to `bronze`.", required = false }
 
 [[demo.target_objects]]
 type = "delta_table"

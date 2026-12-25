@@ -12,7 +12,7 @@
 -- ============================================================================
 
 -- STEP 1: Zone & Schema
-CREATE ZONE IF NOT EXISTS {{zone_name}} TYPE DELTA
+CREATE ZONE IF NOT EXISTS {{zone_name}}
     COMMENT 'Delta tables — insurance claim classification demo';
 
 CREATE SCHEMA IF NOT EXISTS {{zone_name}}.delta_demos

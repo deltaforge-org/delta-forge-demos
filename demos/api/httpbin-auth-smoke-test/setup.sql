@@ -40,7 +40,7 @@ CREATE CREDENTIAL IF NOT EXISTS httpbin_smoke_api_key
 -- 2. Zone + schema
 -- --------------------------------------------------------------------------
 
-CREATE ZONE IF NOT EXISTS {{zone_name}} TYPE EXTERNAL
+CREATE ZONE IF NOT EXISTS {{zone_name}}
     COMMENT 'Bronze landing zone for REST API ingests';
 
 CREATE SCHEMA IF NOT EXISTS {{zone_name}}.httpbin_smoke

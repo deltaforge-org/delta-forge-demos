@@ -7,7 +7,7 @@
 -- Zone & Schema
 -- --------------------------------------------------------------------------
 
-CREATE ZONE IF NOT EXISTS {{zone_name}} TYPE DELTA
+CREATE ZONE IF NOT EXISTS {{zone_name}}
     COMMENT 'Delta tables for demo datasets';
 
 CREATE SCHEMA IF NOT EXISTS {{zone_name}}.emergency

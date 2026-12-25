@@ -52,7 +52,7 @@
 -- Zone & Schema
 -- --------------------------------------------------------------------------
 
-CREATE ZONE IF NOT EXISTS {{zone_name}} TYPE DELTA
+CREATE ZONE IF NOT EXISTS {{zone_name}}
     COMMENT 'Pacific Retail Group analytics warehouse (Power BI benchmark)';
 
 CREATE SCHEMA IF NOT EXISTS {{zone_name}}.retail

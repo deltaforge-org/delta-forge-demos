@@ -43,7 +43,7 @@ CREATE CREDENTIAL IF NOT EXISTS holiday_api_token
 -- 2. Zone + schema
 -- --------------------------------------------------------------------------
 
-CREATE ZONE IF NOT EXISTS {{zone_name}} TYPE EXTERNAL
+CREATE ZONE IF NOT EXISTS {{zone_name}}
     COMMENT 'Bronze landing zone for REST API ingests';
 
 CREATE SCHEMA IF NOT EXISTS {{zone_name}}.holiday_calendar

@@ -69,7 +69,7 @@
 -- Zone & Schema
 -- --------------------------------------------------------------------------
 
-CREATE ZONE IF NOT EXISTS {{zone_name}} TYPE DELTA
+CREATE ZONE IF NOT EXISTS {{zone_name}}
     COMMENT 'ACME Corporation production data warehouse';
 
 CREATE SCHEMA IF NOT EXISTS {{zone_name}}.acme

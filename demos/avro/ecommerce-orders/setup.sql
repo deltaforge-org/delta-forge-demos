@@ -8,7 +8,7 @@
 -- Zone & Schema
 -- --------------------------------------------------------------------------
 
-CREATE ZONE IF NOT EXISTS {{zone_name}} TYPE EXTERNAL
+CREATE ZONE IF NOT EXISTS {{zone_name}}
     COMMENT 'E-commerce order analytics with Avro logical types';
 
 CREATE SCHEMA IF NOT EXISTS {{zone_name}}.ecommerce

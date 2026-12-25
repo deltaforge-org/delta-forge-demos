@@ -29,7 +29,6 @@
 -- ============================================================================
 
 CREATE ZONE IF NOT EXISTS {{zone_name}}
-    TYPE EXTERNAL
     COMMENT 'External tables — demo datasets and file-backed data';
 
 CREATE SCHEMA IF NOT EXISTS {{zone_name}}.hl7_demos

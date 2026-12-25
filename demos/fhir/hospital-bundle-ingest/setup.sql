@@ -28,13 +28,13 @@
 -- Zone & Schema
 -- ----------------------------------------------------------------------------
 
-CREATE ZONE IF NOT EXISTS {{zone_name}} TYPE EXTERNAL
+CREATE ZONE IF NOT EXISTS {{zone_name}}
     COMMENT 'External tables — file-backed bronze landing for FHIR Bundles';
 
 CREATE SCHEMA IF NOT EXISTS {{zone_name}}.fhir_bronze
     COMMENT 'Hospital interop bronze — one row per FHIR resource per Bundle';
 
-CREATE ZONE IF NOT EXISTS clinical_silver TYPE DELTA
+CREATE ZONE IF NOT EXISTS clinical_silver
     COMMENT 'Delta tables — clinical silver layer';
 
 CREATE SCHEMA IF NOT EXISTS clinical_silver.fhir_silver

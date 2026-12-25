@@ -25,7 +25,7 @@
 -- STEP 1: Zone and schema
 -- ----------------------------------------------------------------------------
 
-CREATE ZONE IF NOT EXISTS {{zone_name}} TYPE EXTERNAL
+CREATE ZONE IF NOT EXISTS {{zone_name}}
     COMMENT 'External tables - demo datasets and file-backed data';
 
 CREATE SCHEMA IF NOT EXISTS {{zone_name}}.geomodel_wells

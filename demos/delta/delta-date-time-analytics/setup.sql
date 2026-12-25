@@ -16,7 +16,7 @@
 --   3. INSERT 50 rows in 5 batches (10 per employee)
 -- ============================================================================
 
-CREATE ZONE IF NOT EXISTS {{zone_name}} TYPE DELTA
+CREATE ZONE IF NOT EXISTS {{zone_name}}
     COMMENT 'Delta tables — employee attendance tracking demo';
 
 CREATE SCHEMA IF NOT EXISTS {{zone_name}}.delta_demos
