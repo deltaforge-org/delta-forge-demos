@@ -11,9 +11,9 @@ writes Delta tables with `delta.universalFormat.enabledFormats = 'iceberg'`,
 producing Iceberg metadata under `<table>/metadata/`. The Iceberg Spark reader
 loads those tables by path (no catalog registration needed).
 
-Spark 4.0 + Iceberg 1.10.x are the canonical versions for this skill. Iceberg
-1.10.x is compatible with the Spark 4.0 line; iceberg-spark-runtime-4.0 is the
-matching runtime artifact.
+Spark 4.1.x + Iceberg 1.12.x are the canonical versions for this skill, with
+iceberg-spark-runtime-4.1, the artifact built for that Spark line. Iceberg
+1.12.0 has no runtime for Spark 4.2 or 4.3.
 """
 
 import os
@@ -21,10 +21,10 @@ import subprocess
 import sys
 
 
-SPARK_VERSION = "4.1.1"
-ICEBERG_VERSION = "1.10.1"
+SPARK_VERSION = "4.1.4"
+ICEBERG_VERSION = "1.12.0"
 ICEBERG_SPARK_PACKAGE = (
-    f"org.apache.iceberg:iceberg-spark-runtime-4.0_2.13:{ICEBERG_VERSION}"
+    f"org.apache.iceberg:iceberg-spark-runtime-4.1_2.13:{ICEBERG_VERSION}"
 )
 
 
@@ -59,7 +59,7 @@ if not os.environ.get("JAVA_HOME"):
             break
     if not os.environ.get("JAVA_HOME"):
         print("Error: JAVA_HOME is not set and no JDK 17+ found.")
-        print("Spark 4.0 requires JDK 17+.")
+        print("Spark 4.1 requires JDK 17+.")
         sys.exit(1)
 
 

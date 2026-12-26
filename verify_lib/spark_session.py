@@ -15,7 +15,7 @@ Variables are resolved in this order:
 This module is the single source of truth for Spark configuration
 across all Delta demo verification scripts.
 
-Spark 4.0 + Delta 4.0 (on-prem, no cloud dependencies).
+Spark 4.1 + Delta 4.5 (on-prem, no cloud dependencies).
 """
 
 import argparse
@@ -25,10 +25,10 @@ import sys
 
 
 # ---------------------------------------------------------------------------
-# Spark 4.0 / Delta 4.0 versions
+# Spark 4.1 / Delta 4.5 versions
 # ---------------------------------------------------------------------------
-SPARK_VERSION = "4.0.0"
-DELTA_VERSION = "4.0.0"
+SPARK_VERSION = "4.1.4"
+DELTA_VERSION = "4.5.0"
 
 # ---------------------------------------------------------------------------
 # Auto-install missing pip dependencies
@@ -49,7 +49,7 @@ for _import_name, _pip_pkg in _REQUIRED.items():
 
 
 # ---------------------------------------------------------------------------
-# Auto-detect JAVA_HOME if not set (Spark 4.0 requires JDK 17+)
+# Auto-detect JAVA_HOME if not set (Spark 4.1 requires JDK 17+)
 # ---------------------------------------------------------------------------
 if not os.environ.get("JAVA_HOME"):
     _JDK_CANDIDATES = [
@@ -71,7 +71,7 @@ if not os.environ.get("JAVA_HOME"):
             os.environ["JAVA_HOME"] = _jh
         except Exception:
             print("Error: JAVA_HOME is not set and no JDK 17+ found.")
-            print("Spark 4.0 requires JDK 17+.")
+            print("Spark 4.1 requires JDK 17+.")
             print("Install a JDK, set JAVA_HOME, or: pip install install-jdk")
             sys.exit(1)
 
