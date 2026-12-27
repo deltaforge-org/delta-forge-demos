@@ -24,7 +24,7 @@
 --   2. Substitute  {{data_path}}   with the zone's storage_path.
 --   3. Substitute  {{current_user}} with your DF username.
 --   4. Run the substituted script via the GUI SQL editor or:
---        delta-forge-cli run extras/huge_fixed_narrow_200m.sql
+--        deltaforge-cli run extras/huge_fixed_narrow_200m.sql
 --
 -- Closed-form invariants (analytical, no script needed to verify):
 --   COUNT(*)     = 200,000,000

@@ -1,7 +1,7 @@
 # Query Annotation Format
 
 This document describes the comment-based annotation format used in `queries.sql`
-files to define assertions that the CLI (`delta-forge-cli demo-test`) automatically
+files to define assertions that the CLI (`deltaforge-cli demo-test`) automatically
 validates.
 
 ## Query Block Structure

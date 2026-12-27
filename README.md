@@ -80,8 +80,8 @@ Damaged data is part of it. Files that are cut short, records with parts missing
 ## Run any demo
 
 ```bash
-delta-forge-cli demo-test <node> <zone> demos/edi/edi-hipaa-claims-financial
-delta-forge-cli demo-test <node> <zone> demos/subsurface/north-sea-field
+deltaforge-cli demo-test <zone> demos/edi/edi-hipaa-claims-financial
+deltaforge-cli demo-test <zone> demos/subsurface/north-sea-field
 ```
 
 Each `ASSERT` is checked. The runner reports pass / fail per query and a final summary. No fixtures or scaffolding required beyond a running engine.
