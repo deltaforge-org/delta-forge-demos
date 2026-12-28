@@ -1,7 +1,7 @@
 -- ============================================================================
 -- Demo: Customer Loyalty Program — Bloom Filters with UniForm
 -- ============================================================================
--- Tests that BLOOM FILTER COLUMNS (member_id, full_name) are correctly
+-- Tests that delta.bloomFilter.columns = 'member_id,full_name' is correctly
 -- maintained alongside UniForm Iceberg metadata. Point lookups on bloom
 -- filter columns enable efficient data skipping.
 

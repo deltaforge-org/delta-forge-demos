@@ -1,6 +1,6 @@
 -- ==========================================================================
 -- Demo: Customer Loyalty Program — Bloom Filters with UniForm
--- Feature: BLOOM FILTER COLUMNS on UniForm Iceberg tables
+-- Feature: delta.bloomFilter.columns on UniForm Iceberg tables
 -- ==========================================================================
 
 -- --------------------------------------------------------------------------
@@ -26,9 +26,9 @@ CREATE DELTA TABLE IF NOT EXISTS {{zone_name}}.iceberg_demos.members (
 TBLPROPERTIES (
     'delta.universalFormat.enabledFormats' = 'iceberg',
     'delta.universalFormat.icebergVersion' = '2',
-    'delta.columnMapping.mode' = 'id'
-)
-BLOOM FILTER COLUMNS (member_id, full_name);
+    'delta.columnMapping.mode' = 'id',
+    'delta.bloomFilter.columns' = 'member_id,full_name'
+);
 
 
 -- --------------------------------------------------------------------------

@@ -4,7 +4,7 @@ name = "Customer Loyalty Program — Bloom Filters with UniForm"
 version = "1.0.0"
 author = "DeltaForge Team"
 description = """
-Tests BLOOM FILTER COLUMNS on a UniForm Iceberg table. 40 loyalty members
+Tests delta.bloomFilter.columns on a UniForm Iceberg table. 40 loyalty members
 across 4 tiers exercise point lookups by member_id and full_name, which
 benefit from bloom filter indexes. Queries demonstrate tier-based analytics,
 filtered lookups, and verify data fidelity through Iceberg read-back.
