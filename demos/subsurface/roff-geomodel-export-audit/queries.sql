@@ -286,17 +286,21 @@ JOIN {{zone_name}}.handover.grid_export e
 -- ============================================================================
 -- 14. THE ZONES THE MODEL IS DIVIDED INTO
 -- ============================================================================
--- A ROFF subgrids tag gives the layer count of each zone, and the reader turns
--- that into a per-cell zone index in the file's own K direction. The middle
--- zone stops at layer 4 rather than 5 because layer 5 is the excluded shale.
+-- A ROFF subgrids tag gives the layer count of each zone from the top of the
+-- grid down, 3, 3 and 2 here, while the file's own K runs upward: the first
+-- zone has the highest K. It starts at layer 6 rather than 5 because layer 5
+-- is the excluded shale.
 
 ASSERT ROW_COUNT = 3
-ASSERT VALUE cells = 660 WHERE subgrid = 0
-ASSERT VALUE cells = 440 WHERE subgrid = 1
+ASSERT VALUE cells = 440 WHERE subgrid = 0
+ASSERT VALUE cells = 660 WHERE subgrid = 1
 ASSERT VALUE cells = 440 WHERE subgrid = 2
-ASSERT VALUE last_layer = 2 WHERE subgrid = 0
+ASSERT VALUE first_layer = 6 WHERE subgrid = 0
+ASSERT VALUE last_layer = 7 WHERE subgrid = 0
+ASSERT VALUE first_layer = 2 WHERE subgrid = 1
 ASSERT VALUE last_layer = 4 WHERE subgrid = 1
-ASSERT VALUE first_layer = 6 WHERE subgrid = 2
+ASSERT VALUE first_layer = 0 WHERE subgrid = 2
+ASSERT VALUE last_layer = 1 WHERE subgrid = 2
 SELECT subgrid,
        COUNT(*) AS cells,
        MIN(k)   AS first_layer,
@@ -379,19 +383,21 @@ JOIN {{zone_name}}.handover.grid_export e
 -- 18. THE CURATED MODEL, ZONE BY ZONE
 -- ============================================================================
 -- The subgrid index has become the zone the geologist named, and the layer
--- ranges show the excluded shale again from the other side: the middle zone
+-- ranges show the excluded shale again from the other side: the top zone
 -- was given three layers by the subgrids tag and contributes two.
 
 ASSERT ROW_COUNT = 3
-ASSERT VALUE cells = 660 WHERE zone_label = 'Upper Tarbert'
-ASSERT VALUE cells = 440 WHERE zone_label = 'Lower Tarbert'
+ASSERT VALUE cells = 440 WHERE zone_label = 'Upper Tarbert'
+ASSERT VALUE cells = 660 WHERE zone_label = 'Lower Tarbert'
 ASSERT VALUE cells = 440 WHERE zone_label = 'Ness'
-ASSERT VALUE defined_poro = 651 WHERE zone_label = 'Upper Tarbert'
-ASSERT VALUE defined_poro = 434 WHERE zone_label = 'Lower Tarbert'
+ASSERT VALUE defined_poro = 434 WHERE zone_label = 'Upper Tarbert'
+ASSERT VALUE defined_poro = 651 WHERE zone_label = 'Lower Tarbert'
 ASSERT VALUE defined_poro = 434 WHERE zone_label = 'Ness'
-ASSERT VALUE first_layer = 3 WHERE zone_label = 'Lower Tarbert'
+ASSERT VALUE first_layer = 6 WHERE zone_label = 'Upper Tarbert'
+ASSERT VALUE last_layer = 7 WHERE zone_label = 'Upper Tarbert'
+ASSERT VALUE first_layer = 2 WHERE zone_label = 'Lower Tarbert'
 ASSERT VALUE last_layer = 4 WHERE zone_label = 'Lower Tarbert'
-ASSERT VALUE first_layer = 6 WHERE zone_label = 'Ness'
+ASSERT VALUE last_layer = 1 WHERE zone_label = 'Ness'
 SELECT zone_label,
        COUNT(*)    AS cells,
        COUNT(poro) AS defined_poro,
@@ -399,7 +405,7 @@ SELECT zone_label,
        MAX(k)      AS last_layer
 FROM {{zone_name}}.handover.audited_model
 GROUP BY zone_label
-ORDER BY MIN(k);
+ORDER BY MIN(k) DESC;
 
 
 -- ============================================================================

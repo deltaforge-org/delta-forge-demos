@@ -2,7 +2,7 @@
 -- Card Payment Ledger - Row-Index Cost / Benefit - Setup
 -- ============================================================================
 -- A fintech card-payment platform with a LARGE authorization ledger:
--- 20,000,000 card authorizations across ~140 Delta files.
+-- 20,000,000 card authorizations across many Delta files.
 --
 -- The lookup key, txn_id, is a random external reference (not the ingestion
 -- order), so its values are SCATTERED across every file: each file's min/max

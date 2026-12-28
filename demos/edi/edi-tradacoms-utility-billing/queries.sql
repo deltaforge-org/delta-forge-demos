@@ -118,10 +118,10 @@ ORDER BY df_file_name;
 -- segments. Each UTLBIL contains 3 CCD lines representing different charge
 -- components (metered consumption, standing charges, etc.).
 --
--- Note: When multiple CCD segments exist in one message, materialized_paths
--- retains the last non-empty value for each element. Since all three CCDs
--- share the same tariff description and CCD #1 is the only one with volume
--- data in element 12, the values shown reflect the effective extraction.
+-- Note: a table holds the values of one occurrence of a segment, never a
+-- mixture. This one is made with repeating_segment_mode = "first" for CCD, so
+-- both values are of CCD #1, the metered consumption: the only one of the
+-- three with a volume in element 12.
 --
 -- What you'll see:
 --   - tariff:  "CCCCC:DOMESTIC RESTRICTED" (composite: code + description)

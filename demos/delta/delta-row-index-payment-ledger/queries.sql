@@ -1,7 +1,8 @@
 -- ============================================================================
 -- Card Payment Ledger - When a B-tree index helps, and when it does NOT
 -- ============================================================================
--- 20,000,000 authorizations across ~144 Delta files. txn_id is a scattered
+-- 20,000,000 authorizations across many Delta files (four for each core of the
+-- machine that loads them, so 64 on 16 cores). txn_id is a scattered
 -- key (a random reference), so Delta's per-file min/max stats cannot prune a
 -- txn_id lookup: SHOW STATS PLAN reports files_planned = total_files. Even when
 -- runtime stats narrow the read to one file and row group, the engine still
@@ -13,8 +14,10 @@
 --
 -- WHEN IT HELPS (rows_consumed -> NULL): equality point lookup and keyed point
 --   UPDATE on the indexed key. The index reads/locates exactly one row.
--- WHEN IT HAS NO BENEFIT (rows_consumed stays populated): range scans, lookups
---   on a non-indexed column, broad scans, and COUNT. The engine scans anyway.
+-- WHEN IT HAS NO BENEFIT (rows_consumed stays populated): lookups on a
+--   non-indexed column, broad scans, and COUNT. The engine scans anyway.
+-- WHEN IT DEPENDS: a range on the indexed key. The engine weighs reading each
+--   row through the index against scanning, by the number and size of the files.
 -- THE COST: building and maintaining one sorted leaf per row.
 -- ============================================================================
 
@@ -22,11 +25,11 @@
 -- ============================================================================
 -- BASELINE: a point lookup with NO index
 -- ============================================================================
--- The planner cannot prune the scattered key: it plans to scan every file.
+-- The planner cannot prune the scattered key: statistics rule out no file, so
+-- it plans to scan every one (files_planned = total_files).
 
-ASSERT VALUE value = '144' WHERE metric = 'total_files'
-ASSERT VALUE value = '144' WHERE metric = 'files_planned'
-ASSERT VALUE value = '0'   WHERE metric = 'files_pruned_stats'
+ASSERT VALUE value = '0'  WHERE metric = 'files_pruned_stats'
+ASSERT VALUE value <> '0' WHERE metric = 'files_planned'
 SHOW STATS PLAN
 SELECT txn_id, card_id, amount, status
 FROM {{zone_name}}.delta_demos.payments
@@ -103,12 +106,14 @@ DESCRIBE INDEXES ON TABLE {{zone_name}}.delta_demos.payments;
 
 
 -- ============================================================================
--- NO BENEFIT (1): a range on the indexed key
+-- IT DEPENDS: a range on the indexed key
 -- ============================================================================
--- The matching rows are spread across every file (scattered key), so a range
--- still full-scans: rows_consumed stays populated (millions decoded).
+-- The matching rows are spread across every file (scattered key). The engine
+-- compares what reading 2,001 scattered rows through the index costs with what
+-- a scan costs, and the files of this table differ with the machine that loaded
+-- it. rows_consumed says which one it took: NULL for the index, millions of
+-- decoded rows for the scan. The answer is the same.
 
-ASSERT VALUE value IS NOT NULL WHERE metric = 'rows_consumed'
 ASSERT VALUE value = '2,001' WHERE metric = 'rows_returned'
 SHOW STATS ACTUAL
 SELECT txn_id
@@ -117,7 +122,7 @@ WHERE txn_id BETWEEN 654400000 AND 654500000;
 
 
 -- ============================================================================
--- NO BENEFIT (2): a lookup on a column that is NOT indexed
+-- NO BENEFIT (1): a lookup on a column that is NOT indexed
 -- ============================================================================
 -- The index is on txn_id, not card_id, so this is a full scan.
 
@@ -130,7 +135,7 @@ WHERE card_id = 1;
 
 
 -- ============================================================================
--- NO BENEFIT (3): a broad scan that reads most of the table
+-- NO BENEFIT (2): a broad scan that reads most of the table
 -- ============================================================================
 
 ASSERT VALUE value IS NOT NULL WHERE metric = 'rows_consumed'
@@ -142,7 +147,7 @@ WHERE amount > 0;
 
 
 -- ============================================================================
--- NO BENEFIT (4): COUNT(*) is answered from metadata, not the index
+-- NO BENEFIT (3): COUNT(*) is answered from metadata, not the index
 -- ============================================================================
 
 ASSERT VALUE total_rows = 20000000

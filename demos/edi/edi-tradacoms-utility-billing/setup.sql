@@ -86,6 +86,9 @@ OPTIONS (
 --   BCD_8  — Billing period (start:end)
 --   CCD_3  — Tariff description     CCD_12 — Volume
 --   CCD_13 — Volume unit
+--            A bill has several CCD segments. repeating_segments names CCD and
+--            repeating_segment_mode takes the first, the metered consumption;
+--            without them a table holds the values of the last one.
 --   VAT_2  — VAT rate code          VAT_6  — Net amount
 --   VAT_7  — VAT amount             VAT_8  — Gross amount
 --   BTL_2  — Total charges          BTL_3  — Total VAT
@@ -114,7 +117,9 @@ OPTIONS (
             "ttl_1", "ttl_2", "ttl_5",
             "typ_1", "sdt_2", "cdt_2",
             "clo_1"
-        ]
+        ],
+        "repeating_segments": ["CCD"],
+        "repeating_segment_mode": "first"
     }',
     file_metadata = '{"columns":["df_file_name","df_row_number"]}'
 );

@@ -252,10 +252,12 @@ def main():
     def ijk(cell):
         return cell // (nk * nj), (cell // nk) % nj, cell % nk
 
+    # nLayers lists the zones from the top down and K runs upward.
     def subgrid_of(k):
+        from_top = nk - 1 - k
         base = 0
         for index, count in enumerate(layers):
-            if k < base + count:
+            if from_top < base + count:
                 return index
             base += count
         return None

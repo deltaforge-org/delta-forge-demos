@@ -40,7 +40,8 @@ UNDEF_BYTE = 255
 CODE_NAMES = ['shale', 'sand', 'silt']
 CODE_VALUES = [0, 1, 2]
 
-# Three zones, top to bottom, in the file's own K direction.
+# Three zones from the top down, as nLayers lists them. The file's own K runs
+# upward, so the first zone has the highest K.
 SUBGRID_LAYERS = [3, 3, 2]
 ZONE_NAMES = ['Upper Tarbert', 'Lower Tarbert', 'Ness']
 
